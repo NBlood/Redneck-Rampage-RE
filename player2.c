@@ -435,10 +435,10 @@ void displayweapon(short snum)
 #endif
             {
                 short kb_frames[] = { 0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7 };
-                short kb_ox[] = { 310,342,364,418,350,316,282,288,0,0 };
-                short kb_oy[] = { 300,362,320,268,248,248,277,420,0,0 };
                 short x;
                 short y;
+                short kb_ox[] = { 310,342,364,418,350,316,282,288,0,0 };
+                short kb_oy[] = { 300,362,320,268,248,248,277,420,0,0 };
                 x = weapon_xoffset + ((kb_ox[kb_frames[*kb]]>>1) - 12);
                 y = 200 - (244-kb_oy[kb_frames[*kb]]);
                 myospal(x-(p->look_ang>>1),looking_arc+y-gun_pos,
@@ -615,9 +615,9 @@ void displayweapon(short snum)
                 pal = sector[p->cursectnum].floorpal;
 
             {
+                short kb_frames3[] = { 0,0,1,1,2,2,5,5,6,6,7,7,8,8,0,0,0,0,0,0,0 };
                 short x;
                 short y;
-                short kb_frames3[] = { 0,0,1,1,2,2,5,5,6,6,7,7,8,8,0,0,0,0,0,0,0 };
                 short kb_frames2[] = { 0,0,3,3,4,4,5,5,6,6,7,7,8,8,0,0,20,20,21,21,21,21,20,20,20,20,0,0 };
                 short kb_frames[] = { 0,0,1,1,2,2,3,3,4,4,5,5,5,5,6,6,6,6,7,7,7,7,8,8,0,0,20,20,21,21,21,21,20,20,20,20,0,0 };
                 short kb_ox[] = { 300,300,300,300,300,330,320,310,305,306,302 };
@@ -944,8 +944,9 @@ void displayweapon(short snum)
                 }
                 else
                 {
+                    short frm;
                     signed char kb_frames[] = { 1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0 };
-                    short frm = kb_frames[*kb];
+                    frm = kb_frames[*kb];
                     rd2myospal(weapon_xoffset+184-(p->look_ang>>1),
                                looking_arc+240-gun_pos,SHRINKER+frm,gs,o,0);
                 }
