@@ -102,6 +102,11 @@ void computergetinput(long snum, input *syn)
 
     if (p->dead_flag) syn->bits |= (1<<29);
 
+#ifndef RRRA
+    //(RR.EXE) Trick compiler to output correct variable order in stack
+    (void)sintable[(damyang+512)&2047];
+#endif
+
     for(j=headspritestat[4];j>=0;j=nextspritestat[j])
     {
         switch (sprite[j].picnum)
