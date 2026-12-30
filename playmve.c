@@ -12,7 +12,7 @@ int blaster[7]; // fixme
 int hackvar123;
 
 int dword_11A82C = 0;
-HANDLE dword_11A830 = -1;
+HANDLE sosDriverHandle = -1; // dword_11A830
 HANDLE dword_11A834 = -1;
 
 char *cardlist[] = {
@@ -175,7 +175,7 @@ void func_A86DC(char *a1, char *a2)
     sosTIMERInitSystem(_TIMER_DOS_RATE, 0);
     if (v1 == 0xffff)
     {
-        dword_11A830 = -1;
+        sosDriverHandle = -1;
         MVE_SOS_sndInit(-1);
         return;
     }
@@ -208,11 +208,11 @@ void func_A86DC(char *a1, char *a2)
     }
     sosDIGIDetectUnInit();
     sosDIGIInitSystem(a2, 0);
-    v2 = sosDIGIInitDriver(&sosDriver, &dword_11A830);
+    v2 = sosDIGIInitDriver(&sosDriver, &sosDriverHandle);
     if (v2)
     {
         printf("Error: %s", sosGetErrorString(v2));
-        dword_11A830 = -1;
+        sosDriverHandle = -1;
         exit(1);
     }
     v2 = sosTIMERRegisterEvent(120, sosDriver.pfnMixFunction, &dword_11A834);
@@ -222,7 +222,7 @@ void func_A86DC(char *a1, char *a2)
         dword_11A834 = -1;
         exit(1);
     }
-    MVE_SOS_sndInit(dword_11A830);
+    MVE_SOS_sndInit(sosDriverHandle);
 }
 
 void func_A88DC(void)
@@ -230,9 +230,9 @@ void func_A88DC(void)
     if (dword_11A834 != -1)
         sosTIMERRemoveEvent(dword_11A834);
     sosTIMERUnInitSystem(0);
-    if (dword_11A830 != -1)
+    if (sosDriverHandle != -1)
     {
-        sosDIGIUnInitDriver(dword_11A830, 1, 1);
+        sosDIGIUnInitDriver(sosDriverHandle, 1, 1);
         sosDIGIUnInitSystem();
     }
 }
