@@ -298,7 +298,7 @@ void resetplayerstats(short snum)
     p->at59a = 0;
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
-    p->at59b = 0;
+    p->recoil = 0;
     p->at59d = 0;
 #ifdef RRRA
     p->raat605 = 0;
@@ -470,7 +470,7 @@ void resetinventory(short snum)
     p->at59a = 0;
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
-    p->at59b = 0;
+    p->recoil = 0;
     p->at59d = 0;
     resetlanepics();
 
@@ -600,7 +600,7 @@ void resetprestat(short snum,char g)
     p->at59a = 0;
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
-    p->at59b = 0;
+    p->recoil = 0;
     p->at59d = 0;
     resetlanepics();
 

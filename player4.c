@@ -2223,12 +2223,12 @@ void processinput(short snum)
             if( sb_snum&(1<<5) ) p->horiz -= 6;
             p->horiz -= 6;
         }
-        if (p->at59b && p->kickback_pic == 0)
+        if (p->recoil && p->kickback_pic == 0)
         {
-            short d = p->at59b >> 1;
+            short d = p->recoil >> 1;
             if (!d)
                 d = 1;
-            p->at59b -= d;
+            p->recoil -= d;
             p->horiz -= d;
         }
         else if(p->return_to_center > 0)
@@ -2246,7 +2246,7 @@ void processinput(short snum)
 
         if(p->aim_mode)
             p->horiz += sync[snum].horz>>1;
-        else if (!p->at59b)
+        else if (!p->recoil)
         {
              if( p->horiz > 95 && p->horiz < 105) p->horiz = 100;
              if( p->horizoff > -5 && p->horizoff < 5) p->horizoff = 0;
@@ -2774,7 +2774,7 @@ void processinput(short snum)
 
                 (*kb)++;
                 p->horiz++;
-                p->at59b++;
+                p->recoil++;
 
                 if( (*kb) <= 12 )
                 {
@@ -2956,7 +2956,7 @@ void processinput(short snum)
                     p->posxv -= sintable[(p->ang+512)&2047]<<4;
                     p->posyv -= sintable[p->ang&2047]<<4;
                     p->horiz += 20;
-                    p->at59b += 20;
+                    p->recoil += 20;
                 }
                 if ((*kb) > 20)
                     (*kb) = 0;
