@@ -162,7 +162,7 @@ void func_A8688(void)
     exit(1);
 }
 
-void func_A86DC(char *a1, char *a2)
+void func_A86DC(char *cardname, char *a2)
 {
     unsigned short v1;
     unsigned short v2;
@@ -170,7 +170,7 @@ void func_A86DC(char *a1, char *a2)
     sosDriver.wDriverRate = 22050;
     sosDriver.wDMABufferSize = 8192;
 
-    v1 = func_A85F0(a1);
+    v1 = func_A85F0(cardname);
 
     sosTIMERInitSystem(_TIMER_DOS_RATE, 0);
     if (v1 == 0xffff)
