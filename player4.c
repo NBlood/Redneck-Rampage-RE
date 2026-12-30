@@ -1869,11 +1869,11 @@ void processinput(short snum)
 #ifdef RRRA
             if (p->OnMotorcycle)
             {
-                short damage, var108, var10c; // var104
+                short damage, wall_ang, var10c; // var104, var108
                 damage = 0;
                 j &= (MAXWALLS-1);
-                var108 = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
-                var10c = abs(p->ang-var108);
+                wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
+                var10c = abs(p->ang-wall_ang);
                 switch (TRAND&1)
                 {
                     case 0:
