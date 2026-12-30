@@ -350,7 +350,7 @@ void processinput(short snum)
     else if (p->OnBoat && s->extra > 0)
     {
         int slow, accel, brake, reverse, left_key, turnl, right_key, turnr, reversing; // vara8, varac, varb0, varb4, varb8, varbc, varc0, varc4, varc8
-        short varcc;
+        short ch; // varcc
         if (p->NotOnWater)
         {
             if (p->MotoSpeed > 0)
@@ -453,18 +453,18 @@ void processinput(short snum)
         {
             if (p->drink_amt > 88 && p->MotoDrink == 0)
             {
-                varcc = TRAND & 63;
-                if (varcc == 1)
+                ch = TRAND & 63;
+                if (ch == 1)
                     p->MotoDrink = -10;
-                else if (varcc == 2)
+                else if (ch == 2)
                     p->MotoDrink = 10;
             }
             else if (p->drink_amt > 99 && p->MotoDrink == 0)
             {
-                varcc = TRAND & 31;
-                if (varcc == 1)
+                ch = TRAND & 31;
+                if (ch == 1)
                     p->MotoDrink = -20;
-                else if (varcc == 2)
+                else if (ch == 2)
                     p->MotoDrink = 20;
             }
         }
