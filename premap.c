@@ -538,7 +538,7 @@ void resetprestat(short snum,char g)
     WindTime = 0;
     WindDir = 0;
     FakeBubbaCnt = 0;
-    word_119BE2 = 0;
+    RAendLevel = 0;
     BellTime = 0;
     BellSprite = 0;
 #endif
@@ -1121,7 +1121,7 @@ void prelevel(char g)
     p->raat609 = 0;
     MamaSpawnCnt = 15;
     BanjoSong = 0;
-    word_119BE2 = 0;
+    RAendLevel = 0;
     if (ud.level_number == 3 && ud.volume_number == 0)
         MamaSpawnCnt = 5;
     else if (ud.level_number == 2 && ud.volume_number == 1)
@@ -1166,7 +1166,7 @@ void prelevel(char g)
     WindTime = 0;
     WindDir = 0;
     FakeBubbaCnt = 0;
-    word_119BE2 = 0;
+    RAendLevel = 0;
     MamaSpawnCnt = 15;
     BellTime = 0;
     BellSprite = 0;

@@ -671,6 +671,6 @@ extern short MamaSpawnCnt;
 extern short BanjoSong;
 extern short BellTime;
 extern short BellSprite;
-extern short word_119BE2;
+extern short RAendLevel;
 extern short word_119BE4;
 #endif

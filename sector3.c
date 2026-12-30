@@ -1592,7 +1592,7 @@ void checksectors(short snum)
                 ps[i].gm = MODE_EOL;
             sector[p->cursectnum].lotag = 0;
 #ifdef RRRA
-            if (!word_119BE2)
+            if (!RAendLevel)
             {
                 if(ud.from_bonus)
                 {
@@ -1609,7 +1609,7 @@ void checksectors(short snum)
                         ud.level_number = 0;
                     ud.m_level_number = ud.level_number;
                 }
-                word_119BE2 = 1;
+                RAendLevel = 1;
             }
 #else
             if(ud.from_bonus)
