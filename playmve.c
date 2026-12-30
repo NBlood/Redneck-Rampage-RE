@@ -251,13 +251,13 @@ unsigned int cdecl func_A8930(int a1, void *a2, unsigned int a3)
 
 int cdecl func_A8984(void)
 {
-    static int dword_11A948 = 0;
+    static int poll_count = 0; // dword_11A948
     if (kbhit())
     {
         getch();
         return 1;
     }
-    ++dword_11A948;
+    ++poll_count;
     return 0;
 }
 
