@@ -129,7 +129,7 @@ void setblaster(unsigned short port, unsigned short irq, unsigned short dma) // 
     blaster[4] = dma;
 }
 
-unsigned short func_A85F0(char *cardname)
+unsigned short findcardid(char *cardname) // func_A85F0
 {
     int i;
     char *endptr;
@@ -170,7 +170,7 @@ void func_A86DC(char *cardname, char *driverdir)
     sosDriver.wDriverRate = 22050;
     sosDriver.wDMABufferSize = 8192;
 
-    card = func_A85F0(cardname);
+    card = findcardid(cardname);
 
     sosTIMERInitSystem(_TIMER_DOS_RATE, 0);
     if (card == 0xffff)
