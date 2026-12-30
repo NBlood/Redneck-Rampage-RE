@@ -164,16 +164,16 @@ void func_A8688(void)
 
 void func_A86DC(char *cardname, char *driverdir)
 {
-    unsigned short v1;
+    unsigned short card;
     unsigned short v2;
 
     sosDriver.wDriverRate = 22050;
     sosDriver.wDMABufferSize = 8192;
 
-    v1 = func_A85F0(cardname);
+    card = func_A85F0(cardname);
 
     sosTIMERInitSystem(_TIMER_DOS_RATE, 0);
-    if (v1 == 0xffff)
+    if (card == 0xffff)
     {
         sosDriverHandle = -1;
         MVE_SOS_sndInit(-1);
@@ -186,10 +186,10 @@ void func_A86DC(char *cardname, char *driverdir)
         printf("Error: %s", sosGetErrorString(v2));
         exit(1);
     }
-    if (v1 == 0)
+    if (card == 0)
         v2 = sosDIGIDetectFindFirst(&sosDriver);
     else
-        v2 = sosDIGIDetectFindHardware(v1, &sosDriver);
+        v2 = sosDIGIDetectFindHardware(card, &sosDriver);
     if (v2)
     {
         printf("Error: %s", sosGetErrorString(v2));
