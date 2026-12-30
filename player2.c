@@ -665,7 +665,7 @@ void displayweapon(short snum)
                 {
                     if ((*kb) < 16)
                     {
-                        if (p->at599)
+                        if (p->shotgun_state0)
                         {
                             if (kb_frames2[*kb] == 3 || kb_frames2[*kb] == 4)
                                 gs = 0;
@@ -684,7 +684,7 @@ void displayweapon(short snum)
                                     y+looking_arc-gun_pos,SHOTGUN+kb_frames3[*kb],gs,0,pal);
                         }
                     }
-                    else if (p->at599)
+                    else if (p->shotgun_state0)
                     {
                         if (kb_frames2[*kb] > 0)
                         {

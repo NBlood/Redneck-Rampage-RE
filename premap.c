@@ -294,7 +294,7 @@ void resetplayerstats(short snum)
     p->drink_changed = 1;
     p->eat_changed = 1;
     p->drunk = 0;
-    p->at599 = 0;
+    p->shotgun_state0 = 0;
     p->at59a = 0;
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
@@ -466,7 +466,7 @@ void resetinventory(short snum)
     p->drink_changed = 1;
     p->eat_changed = 1;
     p->drunk = 0;
-    p->at599 = 0;
+    p->shotgun_state0 = 0;
     p->at59a = 0;
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
@@ -596,7 +596,7 @@ void resetprestat(short snum,char g)
     p->drink_changed = 1;
     p->eat_changed = 1;
     p->drunk = 0;
-    p->at599 = 0;
+    p->shotgun_state0 = 0;
     p->at59a = 0;
     p->hbomb_time = 0;
     p->hbomb_offset = 0;

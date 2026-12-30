@@ -2661,7 +2661,7 @@ void processinput(short snum)
                 (*kb)++;
 
                 if ((*kb) == 6)
-                    if (p->at599 == 0)
+                    if (p->shotgun_state0 == 0)
                         if (p->ammo_amount[SHOTGUN_WEAPON] > 1)
                             if (sb_snum & 4)
                     p->at59a = 1;
@@ -2722,7 +2722,7 @@ void processinput(short snum)
                     }
                 }
 
-                if (p->at599)
+                if (p->shotgun_state0)
                 {
                     switch (*kb)
                     {
@@ -2734,7 +2734,7 @@ void processinput(short snum)
                             break;
                         case 28:
                             *kb = 0;
-                            p->at599 = 0;
+                            p->shotgun_state0 = 0;
                             p->at59a = 0;
                             return;
                     }
@@ -2751,7 +2751,7 @@ void processinput(short snum)
                             break;
                         case 38:
                             *kb = 0;
-                            p->at599 = 0;
+                            p->shotgun_state0 = 0;
                             p->at59a = 0;
                             return;
                     }
@@ -2763,7 +2763,7 @@ void processinput(short snum)
                         case 16:
                             checkavailweapon(p);
                             (*kb)=0;
-                            p->at599 = 1;
+                            p->shotgun_state0 = 1;
                             p->at59a = 0;
                             return;
                     }
