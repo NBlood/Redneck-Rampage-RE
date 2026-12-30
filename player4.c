@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int slow, accel, brake, reverse, left_key, varbc, right_key, varc4, reversing; // vara8, varac, varb0, varb4, varb8, varc0, varc8
+        int slow, accel, brake, reverse, left_key, turnl, right_key, varc4, reversing; // vara8, varac, varb0, varb4, varb8, varbc, varc0, varc8
         short varcc;
         if (p->NotOnWater)
         {
@@ -425,7 +425,7 @@ void processinput(short snum)
         if (sb_snum & 16)
         {
             left_key = 1;
-            varbc = 1;
+            turnl = 1;
             sb_snum &= ~16;
             if (Sound[91].num == 0 && p->MotoSpeed > 30 && !p->NotOnWater)
                 spritesound(91,pi);
@@ -433,7 +433,7 @@ void processinput(short snum)
         else
         {
             left_key = 0;
-            varbc = 0;
+            turnl = 0;
         }
         if (sb_snum & 64)
         {
@@ -522,8 +522,8 @@ void processinput(short snum)
                 else
                     p->MotoSpeed = -20;
                 vard0 = varc4;
-                varc4 = varbc;
-                varbc = vard0;
+                varc4 = turnl;
+                turnl = vard0;
                 reversing = 1;
             }
         }
@@ -532,7 +532,7 @@ void processinput(short snum)
             if (!p->VBumpNow)
                 if ((TRAND & 15) == 14)
                     p->VBumpTarget = (p->MotoSpeed>>4)*((TRAND&3)-2);
-            if (varbc || p->MotoDrink < 0)
+            if (turnl || p->MotoDrink < 0)
             {
                 if (p->MotoDrink < 0)
                     p->MotoDrink++;
@@ -584,12 +584,12 @@ void processinput(short snum)
             p->VBumpTarget = 0;
             p->MotoBumpFast = 0;
         }
-        if (p->MotoSpeed > 0 && p->on_ground == 1 && (varbc || varc4))
+        if (p->MotoSpeed > 0 && p->on_ground == 1 && (turnl || varc4))
         {
             short vard4, vard8, vardc, vare0;
             vard4 = p->MotoSpeed;
             vard8 = p->ang;
-            if (varbc)
+            if (turnl)
                 vardc = -10;
             else
                 vardc = 10;
