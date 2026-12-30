@@ -1925,10 +1925,10 @@ void processinput(short snum)
             }
             else if (p->OnBoat)
             {
-                short wall_ang, var118, var11c; // var114
+                short wall_ang, dang, var11c; // var114, var118
                 j &= (MAXWALLS-1);
                 wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
-                var118 = abs(p->ang-wall_ang);
+                dang = abs(p->ang-wall_ang);
                 switch (TRAND&1)
                 {
                     case 0:
@@ -1938,21 +1938,21 @@ void processinput(short snum)
                         p->ang -= p->MotoSpeed>>2;
                         break;
                 }
-                if (var118 >= 441 && var118 <= 581)
+                if (dang >= 441 && dang <= 581)
                 {
                     p->MotoSpeed = ((p->MotoSpeed>>1)+(p->MotoSpeed>>2))>>2;
                     if (psectlotag == 1)
                         if (Sound[178].num == 0)
                             spritesound(178,p->i);
                 }
-                else if (var118 >= 311 && var118 <= 711)
+                else if (dang >= 311 && dang <= 711)
                 {
                     p->MotoSpeed -= ((p->MotoSpeed>>1)+(p->MotoSpeed>>2))>>3;
                     if (psectlotag == 1)
                         if (Sound[179].num == 0)
                             spritesound(179,p->i);
                 }
-                else if (var118 >= 111 && var118 <= 911)
+                else if (dang >= 111 && dang <= 911)
                 {
                     p->MotoSpeed -= (p->MotoSpeed>>4);
                     if (psectlotag == 1)
