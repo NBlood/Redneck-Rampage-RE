@@ -71,17 +71,17 @@ void processinput(short snum)
 #ifdef RRRA
     if (p->OnMotorcycle && s->extra > 0)
     {
-        int var64, var68, var6c, var70, var74, var78, var7c, var80;
+        int brake, var68, var6c, var70, var74, var78, var7c, var80; // var64
         short var84;
         if (p->MotoSpeed < 0)
             p->MotoSpeed = 0;
         if (sb_snum & 2)
         {
-            var64 = 1;
+            brake = 1;
             sb_snum &= ~2;
         }
         else
-            var64 = 0;
+            brake = 0;
 
         if (sb_snum & 1)
         {
@@ -89,7 +89,7 @@ void processinput(short snum)
             sb_snum &= ~1;
             if (p->on_ground)
             {
-                if (p->MotoSpeed == 0 && var64)
+                if (p->MotoSpeed == 0 && brake)
                 {
                     if (Sound[187].num == 0)
                         spritesound(187,pi);
@@ -176,7 +176,7 @@ void processinput(short snum)
         }
         if (p->on_ground == 1)
         {
-            if (var64 && p->MotoSpeed > 0)
+            if (brake && p->MotoSpeed > 0)
             {
                 if (p->MotoOnOil)
                     p->MotoSpeed -= 2;
@@ -187,7 +187,7 @@ void processinput(short snum)
                 p->VBumpTarget = -30;
                 p->MotoDoBump = 1;
             }
-            else if (var68 && !var64)
+            else if (var68 && !brake)
             {
                 if (p->MotoSpeed < 40)
                 {
@@ -203,12 +203,12 @@ void processinput(short snum)
             }
             else if (p->MotoSpeed > 0)
                 p->MotoSpeed--;
-            if (p->MotoDoBump && (!var64 || p->MotoSpeed == 0))
+            if (p->MotoDoBump && (!brake || p->MotoSpeed == 0))
             {
                 p->VBumpTarget = 0;
                 p->MotoDoBump = 0;
             }
-            if (var6c && p->MotoSpeed <= 0 && !var64)
+            if (var6c && p->MotoSpeed <= 0 && !brake)
             {
                 int var88;
                 p->MotoSpeed = -15;
