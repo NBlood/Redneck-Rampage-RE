@@ -516,14 +516,14 @@ void processinput(short snum)
             }
             if (reverse && p->MotoSpeed == 0 && !brake)
             {
-                int vard0;
+                int swap; // vard0
                 if (!p->NotOnWater)
                     p->MotoSpeed = -25;
                 else
                     p->MotoSpeed = -20;
-                vard0 = turnr;
+                swap = turnr;
                 turnr = turnl;
-                turnl = vard0;
+                turnl = swap;
                 reversing = 1;
             }
         }
