@@ -544,7 +544,7 @@ void readsavenames(void)
 */
 
 #ifdef RRRA
-void func_A85B0(unsigned short port, unsigned short a2, unsigned short a3);
+void func_A85B0(unsigned short port, unsigned short irq, unsigned short a3);
 #endif
 
 void CONFIG_ReadSetup( void )
