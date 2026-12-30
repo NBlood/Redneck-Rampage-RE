@@ -667,7 +667,7 @@ extern short cddrives;
 extern long WindTime;
 extern long WindDir;
 extern short FakeBubbaCnt;
-extern short word_119BDA;
+extern short MamaSpawnCnt;
 extern short word_119BDC;
 extern short BellTime;
 extern short word_119BE0;

@@ -33,7 +33,7 @@ extern short otherp;
 extern long WindTime;
 extern long WindDir;
 extern short FakeBubbaCnt;
-extern short word_119BDA;
+extern short MamaSpawnCnt;
 extern short word_119BDC;
 #endif
 
@@ -749,9 +749,9 @@ char parse(void)
             insptr++;
             break;
         case 138:
-            if (word_119BDA)
+            if (MamaSpawnCnt)
             {
-                word_119BDA--;
+                MamaSpawnCnt--;
                 spawn(g_i, RABBIT);
             }
             insptr++;

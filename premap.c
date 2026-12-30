@@ -1119,15 +1119,15 @@ void prelevel(char g)
     p->SlotWin = 0;
     p->raat607 = 0;
     p->raat609 = 0;
-    word_119BDA = 15;
+    MamaSpawnCnt = 15;
     word_119BDC = 0;
     word_119BE2 = 0;
     if (ud.level_number == 3 && ud.volume_number == 0)
-        word_119BDA = 5;
+        MamaSpawnCnt = 5;
     else if (ud.level_number == 2 && ud.volume_number == 1)
-        word_119BDA = 10;
+        MamaSpawnCnt = 10;
     else if (ud.level_number == 6 && ud.volume_number == 1)
-        word_119BDA = 15;
+        MamaSpawnCnt = 15;
     else if (ud.level_number == 4 && ud.volume_number == 1)
         ps[myconnectindex].steroids_amount = 0;
 #endif
@@ -1167,7 +1167,7 @@ void prelevel(char g)
     WindDir = 0;
     FakeBubbaCnt = 0;
     word_119BE2 = 0;
-    word_119BDA = 15;
+    MamaSpawnCnt = 15;
     BellTime = 0;
     word_119BE0 = 0;
 
