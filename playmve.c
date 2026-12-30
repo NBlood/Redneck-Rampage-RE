@@ -129,21 +129,21 @@ void func_A85B0(unsigned short port, unsigned short irq, unsigned short dma)
     blaster[4] = dma;
 }
 
-unsigned short func_A85F0(char *a1)
+unsigned short func_A85F0(char *cardname)
 {
     int i;
     char *vc;
     int v8;
-    if (!*a1)
+    if (!*cardname)
         return 0xffff;
 
-    v8 = strtol(a1, &vc, 0);
+    v8 = strtol(cardname, &vc, 0);
     if (!*vc)
         return v8;
 
     for (i = 0; i < 44; ++i)
     {
-        if (!strcmpi(a1, cardlist[i]))
+        if (!strcmpi(cardname, cardlist[i]))
         {
             return cardid[i];
         }
