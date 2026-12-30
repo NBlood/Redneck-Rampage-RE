@@ -132,13 +132,13 @@ void func_A85B0(unsigned short port, unsigned short irq, unsigned short dma)
 unsigned short func_A85F0(char *cardname)
 {
     int i;
-    char *vc;
+    char *endptr;
     int v8;
     if (!*cardname)
         return 0xffff;
 
-    v8 = strtol(cardname, &vc, 0);
-    if (!*vc)
+    v8 = strtol(cardname, &endptr, 0);
+    if (!*endptr)
         return v8;
 
     for (i = 0; i < 44; ++i)
