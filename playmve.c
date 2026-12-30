@@ -152,7 +152,7 @@ unsigned short findcardid(char *cardname) // func_A85F0
     return 0xffff;
 }
 
-void func_A8688(void)
+void listcards(void) // func_A8688
 {
     int i;
     for (i = 0; i < 44; ++i)
