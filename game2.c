@@ -322,17 +322,17 @@ void ShowBoat(long x, long y, short tilenum, signed char shade, char orientation
     rotatesprite(x<<16,y<<16,66048L,a,tilenum,shade,p,2|orientation,windowx1,windowy1,windowx2,windowy2);
 }
 
-void OnBoat(struct player_struct *p, int unk)
+void OnBoat(struct player_struct *p, int sprite_num)
 {
     if (!p->OnBoat)
     {
-        if (unk)
+        if (sprite_num)
         {
-            p->posx = sprite[unk].x;
-            p->posy = sprite[unk].y;
-            p->ang = sprite[unk].ang;
-            p->ammo_amount[RA14_WEAPON] = sprite[unk].owner;
-            deletesprite(unk);
+            p->posx = sprite[sprite_num].x;
+            p->posy = sprite[sprite_num].y;
+            p->ang = sprite[sprite_num].ang;
+            p->ammo_amount[RA14_WEAPON] = sprite[sprite_num].owner;
+            deletesprite(sprite_num);
         }
         p->over_shoulder_on = 0;
         p->OnBoat = 1;
