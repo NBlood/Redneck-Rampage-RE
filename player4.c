@@ -1925,10 +1925,10 @@ void processinput(short snum)
             }
             else if (p->OnBoat)
             {
-                short var114, var118, var11c;
+                short wall_ang, var118, var11c; // var114
                 j &= (MAXWALLS-1);
-                var114 = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
-                var118 = abs(p->ang-var114);
+                wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
+                var118 = abs(p->ang-wall_ang);
                 switch (TRAND&1)
                 {
                     case 0:
