@@ -318,7 +318,7 @@ void resetplayerstats(short snum)
     p->MotoDrink = 0;
     p->VBumpTarget = 0;
     p->VBumpNow  =0;
-    p->raat5c7 = 0;
+    p->MotoBumpFast = 0;
     p->TurbCount = 0;
     p->raat5cd = 0;
     p->raat5cf = 0;

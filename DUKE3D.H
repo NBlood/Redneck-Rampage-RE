@@ -440,7 +440,7 @@ typedef struct player_struct
     short MotoDrink; // raat5c1
     short VBumpTarget;
     short VBumpNow;
-    long raat5c7;
+    long MotoBumpFast; // raat5c7
     short TurbCount;
     short raat5cd;
     short raat5cf;

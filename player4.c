@@ -192,7 +192,7 @@ void processinput(short snum)
                 if (p->MotoSpeed < 40)
                 {
                     p->VBumpTarget = 70;
-                    p->raat5c7 = 1;
+                    p->MotoBumpFast = 1;
                 }
                 p->MotoSpeed += 2;
                 if (p->MotoSpeed > 120)
@@ -252,7 +252,7 @@ void processinput(short snum)
         }
         else if (p->VBumpTarget > p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow += 6;
             else
                 p->VBumpNow++;
@@ -262,7 +262,7 @@ void processinput(short snum)
         }
         else if (p->VBumpTarget < p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow -= 6;
             else
                 p->VBumpNow--;
@@ -273,7 +273,7 @@ void processinput(short snum)
         else
         {
             p->VBumpTarget = 0;
-            p->raat5c7 = 0;
+            p->MotoBumpFast = 0;
         }
         if (p->MotoSpeed >= 20 && p->on_ground == 1 && (var74 || var7c))
         {
@@ -501,7 +501,7 @@ void processinput(short snum)
                     if (!p->NotOnWater)
                     {
                         p->VBumpTarget = -30;
-                        p->raat5c7 = 1;
+                        p->MotoBumpFast = 1;
                     }
                 p->MotoSpeed++;
                 if (p->MotoSpeed > 120)
@@ -561,7 +561,7 @@ void processinput(short snum)
         }
         else if (p->VBumpTarget > p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow += 6;
             else
                 p->VBumpNow++;
@@ -571,7 +571,7 @@ void processinput(short snum)
         }
         else if (p->VBumpTarget < p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow -= 6;
             else
                 p->VBumpNow--;
@@ -582,7 +582,7 @@ void processinput(short snum)
         else
         {
             p->VBumpTarget = 0;
-            p->raat5c7 = 0;
+            p->MotoBumpFast = 0;
         }
         if (p->MotoSpeed > 0 && p->on_ground == 1 && (varbc || varc4))
         {
@@ -1387,7 +1387,7 @@ void processinput(short snum)
                     if (p->MotoOnGround)
                     {
                         p->VBumpTarget = 80;
-                        p->raat5c7 = 1;
+                        p->MotoBumpFast = 1;
                         p->poszv -= gc*(p->MotoSpeed>>4);
                         p->MotoOnGround = 0;
                         if (Sound[188].num > 0)
