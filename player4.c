@@ -72,7 +72,7 @@ void processinput(short snum)
     if (p->OnMotorcycle && s->extra > 0)
     {
         int brake, accel, reverse, var70, turnl, var78, turnr, var80; // var64, var68, var6c, var74, var7c
-        short var84;
+        short ch; // var84
         if (p->MotoSpeed < 0)
             p->MotoSpeed = 0;
         if (sb_snum & 2)
@@ -160,18 +160,18 @@ void processinput(short snum)
         var80 = 0;
         if (p->drink_amt > 88 && p->MotoDrink == 0)
         {
-            var84 = TRAND & 63;
-            if (var84 == 1)
+            ch = TRAND & 63;
+            if (ch == 1)
                 p->MotoDrink = -10;
-            else if (var84 == 2)
+            else if (ch == 2)
                 p->MotoDrink = 10;
         }
         else if (p->drink_amt > 99 && p->MotoDrink == 0)
         {
-            var84 = TRAND & 31;
-            if (var84 == 1)
+            ch = TRAND & 31;
+            if (ch == 1)
                 p->MotoDrink = -20;
-            else if (var84 == 2)
+            else if (ch == 2)
                 p->MotoDrink = 20;
         }
         if (p->on_ground == 1)
@@ -332,10 +332,10 @@ void processinput(short snum)
             short var9c, vara0, vara4, vara8;
             var9c = p->MotoSpeed;
             vara0 = p->ang;
-            var84 = TRAND&1;
-            if (var84 == 0)
+            ch = TRAND&1;
+            if (ch == 0)
                 vara4 = -10;
-            else if (var84 == 1)
+            else if (ch == 1)
                 vara4 = 10;
             if (p->MotoOnOil)
                 var9c *= 10;
