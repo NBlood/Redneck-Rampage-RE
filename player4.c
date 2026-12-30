@@ -71,7 +71,7 @@ void processinput(short snum)
 #ifdef RRRA
     if (p->OnMotorcycle && s->extra > 0)
     {
-        int brake, accel, reverse, left_key, turnl, right_key, turnr, var80; // var64, var68, var6c, var70, var74, var78, var7c
+        int brake, accel, reverse, left_key, turnl, right_key, turnr, reversing; // var64, var68, var6c, var70, var74, var78, var7c, var80
         short ch; // var84
         if (p->MotoSpeed < 0)
             p->MotoSpeed = 0;
@@ -157,7 +157,7 @@ void processinput(short snum)
             right_key = 0;
             turnr = 0;
         }
-        var80 = 0;
+        reversing = 0;
         if (p->drink_amt > 88 && p->MotoDrink == 0)
         {
             ch = TRAND & 63;
@@ -215,7 +215,7 @@ void processinput(short snum)
                 swap = turnr;
                 turnr = turnl;
                 turnl = swap;
-                var80 = 1;
+                reversing = 1;
             }
         }
         if (p->MotoSpeed != 0 && p->on_ground == 1)
