@@ -427,7 +427,7 @@ typedef struct player_struct
     long hbomb_offset; // at57e
     long at582; // unused ?
     short drunkang, eatang, drink_amt, eat;
-    long drink_timer, at592; // at58e, eat timer
+    long drink_timer, eat_timer; // at58e, at592
     char at596, at597, at598, at599, at59a; // justdrunk, justeat, unused, shotstate[2]
     short at59b, at59d; // recoil, yehaa
 #ifdef RRRA

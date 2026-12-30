@@ -944,11 +944,11 @@ char doincrements(struct player_struct *p)
             p->at598 = 0;
         }
     }
-    p->at592--;
-    if (p->at592 <= 0)
+    p->eat_timer--;
+    if (p->eat_timer <= 0)
     {
         p->at597 = 1;
-        p->at592 = 1024;
+        p->eat_timer = 1024;
         if (p->eat)
             p->eat--;
     }
