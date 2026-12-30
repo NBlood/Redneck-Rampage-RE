@@ -112,7 +112,7 @@ unsigned short cardid[] = {
 int dword_11A940 = 1;
 int dword_11A944 = 1;
 
-void * cdecl func_A8570(unsigned int size)
+void * cdecl mvealloc(unsigned int size) // func_A8570
 {
     return malloc(size);
 }
@@ -275,7 +275,7 @@ void playmve(char *filename, char *exepath, char uninit)
         char drive[4];
         char buf[144];
         char dir[132];
-        MVE_memCallbacks(func_A8570, func_A8594);
+        MVE_memCallbacks(mvealloc, func_A8594);
         _splitpath(exepath, drive, dir, NULL, NULL);
         strcpy(buf, drive);
         strcat(buf, dir);
