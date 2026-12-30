@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int vara8, varac, varb0, varb4, varb8, varbc, varc0, varc4, varc8;
+        int vara8, varac, varb0, varb4, left_key, varbc, varc0, varc4, varc8; // varb8
         short varcc;
         if (p->NotOnWater)
         {
@@ -424,7 +424,7 @@ void processinput(short snum)
         else varb4 = 0;
         if (sb_snum & 16)
         {
-            varb8 = 1;
+            left_key = 1;
             varbc = 1;
             sb_snum &= ~16;
             if (Sound[91].num == 0 && p->MotoSpeed > 30 && !p->NotOnWater)
@@ -432,7 +432,7 @@ void processinput(short snum)
         }
         else
         {
-            varb8 = 0;
+            left_key = 0;
             varbc = 0;
         }
         if (sb_snum & 64)
