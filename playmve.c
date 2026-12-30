@@ -133,13 +133,13 @@ unsigned short func_A85F0(char *cardname)
 {
     int i;
     char *endptr;
-    int v8;
+    int num;
     if (!*cardname)
         return 0xffff;
 
-    v8 = strtol(cardname, &endptr, 0);
+    num = strtol(cardname, &endptr, 0);
     if (!*endptr)
-        return v8;
+        return num;
 
     for (i = 0; i < 44; ++i)
     {
