@@ -445,7 +445,7 @@ typedef struct player_struct
     short MotoOnMud; // raat5cd
     short MotoOnOil; // raat5cf
     long OnBoat, NotOnWater, ShowDebugInfo, SeaSickStat, raat5e1, SeaSick, nocheat, DrugMode; // raat5d9, raat5dd
-    short raat5f1, raat5f3, raat5f5;
+    short DrugStat0, raat5f3, raat5f5; // raat5f1
     long raat5f7;
     short SlotWin;
     long raat5fd, raat601;

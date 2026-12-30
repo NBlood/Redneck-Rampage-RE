@@ -833,7 +833,7 @@ void displayrooms(short snum,long smoothratio)
                 if (!(p->gm & MODE_TYPE) && !ud.pause_on)
             {
                 int var_8c;
-                if (p->raat5f1 == 0)
+                if (p->DrugStat0 == 0)
                 {
                     p->raat5f3++;
                     var_8c = oyrepeat + p->raat5f3 * 5000;
@@ -841,7 +841,7 @@ void displayrooms(short snum,long smoothratio)
                     {
                         setaspect(oyrepeat * 3, yxaspect);
                         p->raat5f7 = oyrepeat * 3;
-                        p->raat5f1 = 2;
+                        p->DrugStat0 = 2;
                     }
                     else
                     {
@@ -850,7 +850,7 @@ void displayrooms(short snum,long smoothratio)
                     }
                     setpal(p);
                 }
-                else if (p->raat5f1 == 3)
+                else if (p->DrugStat0 == 3)
                 {
                     p->raat5f3--;
                     var_8c = oyrepeat + p->raat5f3 * 5000;
@@ -858,7 +858,7 @@ void displayrooms(short snum,long smoothratio)
                     {
                         setaspect(oyrepeat, yxaspect);
                         p->DrugMode = 0;
-                        p->raat5f1 = 0;
+                        p->DrugStat0 = 0;
                         p->raat5f5 = 0;
                         p->raat5f3 = 0;
                     }
@@ -869,11 +869,11 @@ void displayrooms(short snum,long smoothratio)
                     }
                     setpal(p);
                 }
-                else if (p->raat5f1 == 2)
+                else if (p->DrugStat0 == 2)
                 {
                     if (p->raat5f5 > 30)
                     {
-                        p->raat5f1 = 1;
+                        p->DrugStat0 = 1;
                     }
                     else
                     {
@@ -887,10 +887,10 @@ void displayrooms(short snum,long smoothratio)
                 {
                     if (p->raat5f5 < 1)
                     {
-                        p->raat5f1 = 2;
+                        p->DrugStat0 = 2;
                         p->DrugMode--;
                         if (p->DrugMode == 1)
-                            p->raat5f1 = 3;
+                            p->DrugStat0 = 3;
                     }
                     else
                     {

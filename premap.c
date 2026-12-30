@@ -335,7 +335,7 @@ void resetplayerstats(short snum)
     p->raat5e1 = 0;
     p->nocheat = 0;
     p->DrugMode = 0;
-    p->raat5f1 = 0;
+    p->DrugStat0 = 0;
     p->raat5f3 = 0;
     p->raat5f5 = 0;
     p->raat5f7 = 0;
