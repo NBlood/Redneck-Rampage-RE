@@ -631,9 +631,9 @@ char checkhitswitch(short snum,long w,char switchtype)
                     picnum == MULTISWITCH2 || picnum == (MULTISWITCH2+1) ||
                     picnum == (MULTISWITCH2+2) || picnum == (MULTISWITCH2+3) )
                 {
-                    int chitsw[3], var54, j; // var6c
+                    int chitsw[3], count, j; // var6c, var54
                     short jpn, jht;
-                    var54 = 0;
+                    count = 0;
                     xyzsound(SWITCH_ON,w,sx,sy,ps[snum].posz);
                     for (j = 0; j < MAXSPRITES; j++)
                     {
@@ -641,17 +641,17 @@ char checkhitswitch(short snum,long w,char switchtype)
                         jht = sprite[j].hitag;
                         if ((jpn == MULTISWITCH || jpn == MULTISWITCH2) && jht == 10000)
                         {
-                            if (var54 < 3)
+                            if (count < 3)
                             {
-                                chitsw[var54] = j;
-                                var54++;
+                                chitsw[count] = j;
+                                count++;
                             }
                         }
                     }
-                    if (var54 == 3)
+                    if (count == 3)
                     {
                         xyzsound(78,w,sx,sy,ps[snum].posz);
-                        for (j = 0; j < var54; j++)
+                        for (j = 0; j < count; j++)
                         {
                             sprite[chitsw[j]].hitag = 0;
                             if (picnum >= MULTISWITCH2)
