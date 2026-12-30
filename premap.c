@@ -299,7 +299,7 @@ void resetplayerstats(short snum)
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
     p->recoil = 0;
-    p->at59d = 0;
+    p->yehaa_timer = 0;
 #ifdef RRRA
     p->raat605 = 0;
     if (p->OnMotorcycle)
@@ -471,7 +471,7 @@ void resetinventory(short snum)
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
     p->recoil = 0;
-    p->at59d = 0;
+    p->yehaa_timer = 0;
     resetlanepics();
 
     if (numplayers < 2)
@@ -601,7 +601,7 @@ void resetprestat(short snum,char g)
     p->hbomb_time = 0;
     p->hbomb_offset = 0;
     p->recoil = 0;
-    p->at59d = 0;
+    p->yehaa_timer = 0;
     resetlanepics();
 
     if (numplayers < 2)

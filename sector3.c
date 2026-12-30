@@ -1471,9 +1471,9 @@ void cheatkeys(short snum)
         }
 
         if( (sb_snum&(1<<15)) && p->newowner == -1)
-            if (p->at59d == 0)
+            if (p->yehaa_timer == 0)
         {
-            p->at59d = 126;
+            p->yehaa_timer = 126;
             spritesound(390,p->i);
             p->noise_radius = 16384;
             madenoise(snum);

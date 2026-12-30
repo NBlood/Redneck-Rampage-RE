@@ -429,7 +429,7 @@ typedef struct player_struct
     short drunkang, eatang, drink_amt, eat;
     long drink_timer, eat_timer; // at58e, at592
     char at596, at597, at598, at599, at59a; // justdrunk, justeat, unused, shotstate[2]
-    short recoil, at59d; // at59b, yehaa
+    short recoil, yehaa_timer; // at59b, at59d
 #ifdef RRRA
     long OnMotorcycle;
     long MotoOnGround;

@@ -907,8 +907,8 @@ char doincrements(struct player_struct *p)
 //    p->weapon_ang = -(j/5);
 
     p->player_par++;
-    if (p->at59d)
-        p->at59d--;
+    if (p->yehaa_timer)
+        p->yehaa_timer--;
 
 
 #ifdef RRRA
