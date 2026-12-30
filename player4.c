@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int vara8, varac, varb0, varb4, left_key, varbc, right_key, varc4, varc8; // varb8, varc0
+        int vara8, varac, varb0, varb4, left_key, varbc, right_key, varc4, reversing; // varb8, varc0, varc8
         short varcc;
         if (p->NotOnWater)
         {
@@ -448,7 +448,7 @@ void processinput(short snum)
             right_key = 0;
             varc4 = 0;
         }
-        varc8 = 0;
+        reversing = 0;
         if (!p->NotOnWater)
         {
             if (p->drink_amt > 88 && p->MotoDrink == 0)
@@ -524,7 +524,7 @@ void processinput(short snum)
                 vard0 = varc4;
                 varc4 = varbc;
                 varbc = vard0;
-                varc8 = 1;
+                reversing = 1;
             }
         }
         if (p->MotoSpeed != 0 && p->on_ground == 1)
