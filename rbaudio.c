@@ -187,7 +187,7 @@ unsigned long mtol(unsigned long a);
 
 void rbPlayTrack(long track)
 {
-    long tm, hi, mi, v4;
+    long tm, hi, mi, frames;
     if (!cdon)
         return;
     if (!rbCheckMediaChange())
@@ -202,7 +202,7 @@ void rbPlayTrack(long track)
     tm %= 4500;
     mi = tm / 75;
     tm %= 75;
-    v4 = tm;
+    frames = tm;
     cdromtime = (hi * 60 + mi) * 30;
     rbSendRequest((char*)&PlayReq,0,0);
 }
