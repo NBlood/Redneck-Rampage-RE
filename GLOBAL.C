@@ -185,7 +185,7 @@ short FakeBubbaCnt = 0; // word_119BD8
 short MamaSpawnCnt = 0; // word_119BDA
 short BanjoSong = 0; // word_119BDC
 short BellTime = 0;
-short word_119BE0 = 0;
+short BellSprite = 0; // word_119BE0
 short word_119BE2 = 0;
 short word_119BE4 = 0;
 #endif

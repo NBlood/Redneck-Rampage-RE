@@ -540,7 +540,7 @@ void resetprestat(short snum,char g)
     FakeBubbaCnt = 0;
     word_119BE2 = 0;
     BellTime = 0;
-    word_119BE0 = 0;
+    BellSprite = 0;
 #endif
 
     numinterpolations = 0;
@@ -1169,7 +1169,7 @@ void prelevel(char g)
     word_119BE2 = 0;
     MamaSpawnCnt = 15;
     BellTime = 0;
-    word_119BE0 = 0;
+    BellSprite = 0;
 
     for (j = 0; j < MAXSPRITES; j++)
     {

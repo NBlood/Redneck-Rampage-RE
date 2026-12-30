@@ -670,7 +670,7 @@ extern short FakeBubbaCnt;
 extern short MamaSpawnCnt;
 extern short BanjoSong;
 extern short BellTime;
-extern short word_119BE0;
+extern short BellSprite;
 extern short word_119BE2;
 extern short word_119BE4;
 #endif

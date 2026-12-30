@@ -890,7 +890,7 @@ char doincrements(struct player_struct *p)
     {
         BellTime--;
         if (BellTime == 0)
-            sprite[word_119BE0].picnum++;
+            sprite[BellSprite].picnum++;
     }
     if (p->raat605 > 0)
         p->raat605--;

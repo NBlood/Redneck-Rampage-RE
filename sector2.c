@@ -405,7 +405,7 @@ char checkhitswitch(short snum,long w,char switchtype)
                 if (PN == RRTILE8660)
                 {
                     BellTime = 132;
-                    word_119BE0 = i;
+                    BellSprite = i;
                 }
 #endif
                 sprite[i].picnum++;
@@ -608,7 +608,7 @@ char checkhitswitch(short snum,long w,char switchtype)
             if (picnum == RRTILE8660)
             {
                 BellTime = 132;
-                word_119BE0 = w;
+                BellSprite = w;
                 sprite[w].picnum++;
             }
             else if (picnum == RRTILE8464)
