@@ -1002,7 +1002,7 @@ void shoot(short i,short atwith)
         case RPG2:
         case RRTILE1790:
             {
-            short var90 = 0;
+            short target_sprite = 0; // var90
 #endif
             if( s->extra >= 0 ) s->shade = -96;
 
@@ -1020,9 +1020,9 @@ void shoot(short i,short atwith)
                     if (atwith == RPG2)
                     {
                         if (sprite[j].picnum == HEN || sprite[j].picnum == HENSTAYPUT)
-                            var90 = ps[screenpeek].i;
+                            target_sprite = ps[screenpeek].i;
                         else
-                            var90 = j;
+                            target_sprite = j;
                     }
 #endif
                     dal = ((sprite[j].xrepeat*tilesizy[sprite[j].picnum])<<1)+(8<<8);
@@ -1085,7 +1085,7 @@ void shoot(short i,short atwith)
             }
             else if (atwith == RPG2)
             {
-                sprite[j].lotag = var90;
+                sprite[j].lotag = target_sprite;
                 sprite[j].hitag = 0;
                 lotsofmoney(&sprite[j],(TRAND&3)+1);
             }
