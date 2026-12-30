@@ -2027,7 +2027,7 @@ void dofurniture(short wl, short sect, short snum)
     short startwall;
     short endwall;
     short i;
-    short var_C;
+    short inside_check; // var_C
     long x;
     long y;
     long max_x;
@@ -2040,7 +2040,7 @@ void dofurniture(short wl, short sect, short snum)
     short startwall;
     short endwall;
     short i;
-    short var_C;
+    short inside_check; // var_C
     long x; 
     long y;
     long min_x;
@@ -2053,7 +2053,7 @@ void dofurniture(short wl, short sect, short snum)
 
     startwall = sector[wall[wl].nextsector].wallptr;;
     endwall = startwall + sector[wall[wl].nextsector].wallnum;
-    var_C = 1;
+    inside_check = 1;
     max_x = max_y = -0x20000;
     min_x = min_y = 0x20000;
     var_cx = sector[sect].hitag;
@@ -2080,17 +2080,17 @@ void dofurniture(short wl, short sect, short snum)
     min_y -= var_cx+1;
     ins = inside(max_x, max_y, sect);
     if (!ins)
-        var_C = 0;
+        inside_check = 0;
     ins = inside(max_x, min_y, sect);
     if (!ins)
-        var_C = 0;
+        inside_check = 0;
     ins = inside(min_x, min_y, sect);
     if (!ins)
-        var_C = 0;
+        inside_check = 0;
     ins = inside(min_x, max_y, sect);
     if (!ins)
-        var_C = 0;
-    if (var_C)
+        inside_check = 0;
+    if (inside_check)
     {
         if (Sound[389].num == 0)
             callsound2(389,snum);
