@@ -238,7 +238,7 @@ short spawn( short j, short pn )
             case RRTILE7936:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                sub_86730(2);
+                setfog(2);
                 ps[screenpeek].fogtype = 2;
                 break;
             case RRTILE6144:

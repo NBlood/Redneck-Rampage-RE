@@ -439,9 +439,9 @@ loadplayer(signed char spot)
      kdfread(&FakeBubbaCnt,2,1,fil);
      kdfread(&MamaSpawnCnt,2,1,fil);
      if (ps[myconnectindex].fogtype > 1)
-         sub_86730(ps[myconnectindex].fogtype);
+         setfog(ps[myconnectindex].fogtype);
      else if (ps[myconnectindex].fogtype == 0)
-         sub_86730(0);
+         setfog(0);
 #endif
 
      kclose(fil);

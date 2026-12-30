@@ -1111,7 +1111,7 @@ void prelevel(char g)
 #endif
 
 #ifdef RRRA
-    sub_86730(0);
+    setfog(0);
     p->fogtype = 0;
     p->SeaSickStat = 0;
     p->UfoSpawnMinion = 0;

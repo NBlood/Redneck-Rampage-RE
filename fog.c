@@ -9,7 +9,7 @@ signed char byte_11A3E0[] = {
 }; // fixme
 #include "duke3d.h"
 
-void sub_86730(short fogtype)
+void setfog(short fogtype) // sub_86730
 {
     static char make_tables = 0; // byte_11A3FA
     if (!make_tables)
