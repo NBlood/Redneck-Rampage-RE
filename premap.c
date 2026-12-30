@@ -1870,7 +1870,7 @@ void genspriteremaps(void)
 #ifdef RRRA
     long j, fp;
     signed char look_pos;
-    short unk;
+    short col;
     char* lookfn = "lookup.dat";
     char numl;
     char table[768];
@@ -1880,7 +1880,7 @@ void genspriteremaps(void)
     char *lookfn = "lookup.dat";
     char numl;
     char table[768];
-    short unk;
+    short col;
 #endif
 
     fp = kopen4load(lookfn,loadfromgrouponly);
@@ -1928,11 +1928,11 @@ void genspriteremaps(void)
 #ifdef RRRA
     makepalookup(105,table,0,0,0,1);
 #endif
-    unk = 63;
+    col = 63;
     for (j = 64; j < 80; j++)
     {
-        unk--;
-        table[j] = unk;
+        col--;
+        table[j] = col;
         table[j + 16] = j - 24;
     }
     table[80] = 80;
