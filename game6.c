@@ -568,10 +568,10 @@ void cheats(void)
                         KB_FlushKeyboardQueue();
                         return;
                     case 35:
-                        if (ps[myconnectindex].raat5d9)
-                            ps[myconnectindex].raat5d9 = 0;
+                        if (ps[myconnectindex].ShowDebugInfo)
+                            ps[myconnectindex].ShowDebugInfo = 0;
                         else
-                            ps[myconnectindex].raat5d9 = 1;
+                            ps[myconnectindex].ShowDebugInfo = 1;
                         ps[myconnectindex].cheat_phase = 0;
                         KB_FlushKeyboardQueue();
                         return;

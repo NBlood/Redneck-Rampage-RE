@@ -330,7 +330,7 @@ void resetplayerstats(short snum)
         checkavailweapon(p);
     }
     p->NotOnWater = 0;
-    p->raat5d9 = 0;
+    p->ShowDebugInfo = 0;
     p->SeaSick = 0;
     p->raat5e1 = 0;
     p->nocheat = 0;
