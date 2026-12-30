@@ -933,11 +933,11 @@ char doincrements(struct player_struct *p)
         p->hbomb_offset++;
         p->hbomb_time--;
     }
-    p->at58e--;
-    if (p->at58e <= 0)
+    p->drink_timer--;
+    if (p->drink_timer <= 0)
     {
         p->at596 = 1;
-        p->at58e = 1024;
+        p->drink_timer = 1024;
         if (p->drink_amt)
         {
             p->drink_amt--;

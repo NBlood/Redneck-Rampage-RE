@@ -289,7 +289,7 @@ void resetplayerstats(short snum)
     p->eatang = 1647;
     p->drink_amt = 0;
     p->eat = 0;
-    p->at58e = 4096;
+    p->drink_timer = 4096;
     p->at592 = 4096;
     p->at596 = 1;
     p->at597 = 1;
@@ -461,7 +461,7 @@ void resetinventory(short snum)
     p->eatang = 1647;
     p->drink_amt = 0;
     p->eat = 0;
-    p->at58e = 0;
+    p->drink_timer = 0;
     p->at592 = 0;
     p->at596 = 1;
     p->at597 = 1;
@@ -591,7 +591,7 @@ void resetprestat(short snum,char g)
     p->eatang = 1647;
     p->drink_amt = 0;
     p->eat = 0;
-    p->at58e = 0;
+    p->drink_timer = 0;
     p->at592 = 0;
     p->at596 = 1;
     p->at597 = 1;
