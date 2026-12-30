@@ -122,9 +122,9 @@ void cdecl func_A8594(void* ptr)
     free(ptr);
 }
 
-void func_A85B0(unsigned short a1, unsigned short a2, unsigned short a3)
+void func_A85B0(unsigned short port, unsigned short a2, unsigned short a3)
 {
-    blaster[0] = a1;
+    blaster[0] = port;
     blaster[2] = a2;
     blaster[4] = a3;
 }
