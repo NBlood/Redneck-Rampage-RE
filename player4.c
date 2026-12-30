@@ -71,7 +71,7 @@ void processinput(short snum)
 #ifdef RRRA
     if (p->OnMotorcycle && s->extra > 0)
     {
-        int brake, accel, reverse, var70, var74, var78, var7c, var80; // var64, var68, var6c
+        int brake, accel, reverse, var70, turnl, var78, var7c, var80; // var64, var68, var6c, var74
         short var84;
         if (p->MotoSpeed < 0)
             p->MotoSpeed = 0;
@@ -138,13 +138,13 @@ void processinput(short snum)
         if (sb_snum & 16)
         {
             var70 = 1;
-            var74 = 1;
+            turnl = 1;
             sb_snum &= ~16;
         }
         else
         {
             var70 = 0;
-            var74 = 0;
+            turnl = 0;
         }
         if (sb_snum & 64)
         {
@@ -213,8 +213,8 @@ void processinput(short snum)
                 int var88;
                 p->MotoSpeed = -15;
                 var88 = var7c;
-                var7c = var74;
-                var74 = var88;
+                var7c = turnl;
+                turnl = var88;
                 var80 = 1;
             }
         }
@@ -223,7 +223,7 @@ void processinput(short snum)
             if (!p->VBumpNow)
                 if ((TRAND & 3) == 2)
                     p->VBumpTarget = (p->MotoSpeed>>4)*((TRAND&7)-4);
-            if (var74 || p->MotoDrink < 0)
+            if (turnl || p->MotoDrink < 0)
             {
                 if (p->MotoDrink < 0)
                     p->MotoDrink++;
@@ -275,12 +275,12 @@ void processinput(short snum)
             p->VBumpTarget = 0;
             p->MotoBumpFast = 0;
         }
-        if (p->MotoSpeed >= 20 && p->on_ground == 1 && (var74 || var7c))
+        if (p->MotoSpeed >= 20 && p->on_ground == 1 && (turnl || var7c))
         {
             short var8c, var90, var94, var98;
             var8c = p->MotoSpeed;
             var90 = p->ang;
-            if (var74)
+            if (turnl)
                 var94 = -10;
             else
                 var94 = 10;
