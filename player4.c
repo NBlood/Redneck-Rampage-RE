@@ -40,7 +40,7 @@ extern short fakejval;
 
 void processinput(short snum)
 {
-    long j, i, k, doubvel, fz, cz, hz, lz, truefdist, x, y, var60;
+    long j, i, k, doubvel, fz, cz, hz, lz, truefdist, x, y, sprite_num; // var60
     char shrunk;
     unsigned long sb_snum;
     short psect, psectlotag,*kb, tempsect, pi;
@@ -732,7 +732,7 @@ void processinput(short snum)
         j = lz&(MAXSPRITES-1);
 
 #ifdef RRRA
-        var60 = j&(MAXSPRITES-1);
+        sprite_num = j&(MAXSPRITES-1);
 #endif
 
         if( (sprite[j].cstat&33) == 33 )
@@ -743,18 +743,18 @@ void processinput(short snum)
         }
 #ifdef RRRA
         if (p->OnMotorcycle)
-            if (badguy(&sprite[var60]))
+            if (badguy(&sprite[sprite_num]))
             {
-                hittype[var60].picnum = MOTOHIT;
-                hittype[var60].extra = 2+(p->MotoSpeed>>1);
+                hittype[sprite_num].picnum = MOTOHIT;
+                hittype[sprite_num].extra = 2+(p->MotoSpeed>>1);
                 p->MotoSpeed -= p->MotoSpeed>>4;
             }
         if (p->OnBoat)
         {
-            if (badguy(&sprite[var60]))
+            if (badguy(&sprite[sprite_num]))
             {
-                hittype[var60].picnum = MOTOHIT;
-                hittype[var60].extra = 2+(p->MotoSpeed>>1);
+                hittype[sprite_num].picnum = MOTOHIT;
+                hittype[sprite_num].extra = 2+(p->MotoSpeed>>1);
                 p->MotoSpeed -= p->MotoSpeed>>4;
             }
         }
@@ -1861,8 +1861,8 @@ void processinput(short snum)
             p->hurt_delay2--;
 #endif
 
-        var60 = j&(MAXWALLS-1);
-        var60 = wall[j&(MAXWALLS-1)].lotag;
+        sprite_num = j&(MAXWALLS-1);
+        sprite_num = wall[j&(MAXWALLS-1)].lotag;
 
         if ((j & 49152) == 32768)
         {
@@ -1987,40 +1987,40 @@ void processinput(short snum)
 
         if ((j & 49152) == 49152)
         {
-            var60 = j&(MAXSPRITES-1);
+            sprite_num = j&(MAXSPRITES-1);
 #ifdef RRRA
             if (p->OnMotorcycle)
             {
-                if (badguy(&sprite[var60]) || sprite[var60].picnum == APLAYER)
+                if (badguy(&sprite[sprite_num]) || sprite[sprite_num].picnum == APLAYER)
                 {
-                    if (sprite[var60].picnum != APLAYER)
+                    if (sprite[sprite_num].picnum != APLAYER)
                     {
                         if (numplayers == 1)
                         {
-                            movesprite(var60,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>8,
-                                sintable[(p->ang+p->TiltStatus*20)&2047]>>8,sprite[var60].zvel,CLIPMASK0);
+                            movesprite(sprite_num,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>8,
+                                sintable[(p->ang+p->TiltStatus*20)&2047]>>8,sprite[sprite_num].zvel,CLIPMASK0);
                         }
                     }
                     else
-                        hittype[var60].owner = p->i;
-                    hittype[var60].picnum = MOTOHIT;
-                    hittype[var60].extra = p->MotoSpeed>>1;
+                        hittype[sprite_num].owner = p->i;
+                    hittype[sprite_num].picnum = MOTOHIT;
+                    hittype[sprite_num].extra = p->MotoSpeed>>1;
                     p->MotoSpeed -= p->MotoSpeed>>2;
                     p->TurbCount = 6;
                 }
-                else if ((sprite[var60].picnum == RRTILE2431 || sprite[var60].picnum == RRTILE2443 || sprite[var60].picnum == RRTILE2451 || sprite[var60].picnum == RRTILE2455)
-                    && (sprite[var60].picnum != ACTIVATORLOCKED && p->MotoSpeed > 45))
+                else if ((sprite[sprite_num].picnum == RRTILE2431 || sprite[sprite_num].picnum == RRTILE2443 || sprite[sprite_num].picnum == RRTILE2451 || sprite[sprite_num].picnum == RRTILE2455)
+                    && (sprite[sprite_num].picnum != ACTIVATORLOCKED && p->MotoSpeed > 45))
                 {
-                    spritesound(SQUISHED,var60);
-                    if (sprite[var60].picnum == RRTILE2431 || sprite[var60].picnum == RRTILE2451)
+                    spritesound(SQUISHED,sprite_num);
+                    if (sprite[sprite_num].picnum == RRTILE2431 || sprite[sprite_num].picnum == RRTILE2451)
                     {
-                        if (sprite[var60].lotag != 0)
+                        if (sprite[sprite_num].lotag != 0)
                         {
                             for(j = 0; j < MAXSPRITES; j++)
                             {
                                 if ((sprite[j].picnum == RRTILE2431 || sprite[j].picnum == RRTILE2451) && sprite[j].pal == 4)
                                 {
-                                    if (sprite[var60].lotag == sprite[j].lotag)
+                                    if (sprite[sprite_num].lotag == sprite[j].lotag)
                                     {
                                         sprite[j].xrepeat = 0;
                                         sprite[j].yrepeat = 0;
@@ -2028,62 +2028,62 @@ void processinput(short snum)
                                 }
                             }
                         }
-                        guts(&sprite[var60],RRTILE2460,12,myconnectindex);
-                        guts(&sprite[var60],RRTILE2465,3,myconnectindex);
+                        guts(&sprite[sprite_num],RRTILE2460,12,myconnectindex);
+                        guts(&sprite[sprite_num],RRTILE2465,3,myconnectindex);
                     }
                     else
-                        guts(&sprite[var60],RRTILE2465,3,myconnectindex);
-                    guts(&sprite[var60],RRTILE2465,3,myconnectindex);
-                    sprite[var60].xrepeat = 0;
-                    sprite[var60].yrepeat = 0;
+                        guts(&sprite[sprite_num],RRTILE2465,3,myconnectindex);
+                    guts(&sprite[sprite_num],RRTILE2465,3,myconnectindex);
+                    sprite[sprite_num].xrepeat = 0;
+                    sprite[sprite_num].yrepeat = 0;
                 }
             }
             else if (p->OnBoat)
             {
-                if (badguy(&sprite[var60]) || sprite[var60].picnum == APLAYER)
+                if (badguy(&sprite[sprite_num]) || sprite[sprite_num].picnum == APLAYER)
                 {
-                    if (sprite[var60].picnum != APLAYER)
+                    if (sprite[sprite_num].picnum != APLAYER)
                     {
                         if (numplayers == 1)
                         {
-                            movesprite(var60,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>9,
-                                sintable[(p->ang+p->TiltStatus*20)&2047]>>9,sprite[var60].zvel,CLIPMASK0);
+                            movesprite(sprite_num,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>9,
+                                sintable[(p->ang+p->TiltStatus*20)&2047]>>9,sprite[sprite_num].zvel,CLIPMASK0);
                         }
                     }
                     else
-                        hittype[var60].owner = p->i;
-                    hittype[var60].picnum = MOTOHIT;
-                    hittype[var60].extra = p->MotoSpeed>>2;
+                        hittype[sprite_num].owner = p->i;
+                    hittype[sprite_num].picnum = MOTOHIT;
+                    hittype[sprite_num].extra = p->MotoSpeed>>2;
                     p->MotoSpeed -= p->MotoSpeed>>2;
                     p->TurbCount = 6;
                 }
             }
             else
 #endif
-            if (badguy(&sprite[var60]))
+            if (badguy(&sprite[sprite_num]))
             {
-                if (sprite[var60].statnum != 1)
+                if (sprite[sprite_num].statnum != 1)
                 {
-                    hittype[var60].timetosleep = 0;
-                    if (sprite[var60].picnum == BILLYRAY)
-                        spritesound(404,var60);
+                    hittype[sprite_num].timetosleep = 0;
+                    if (sprite[sprite_num].picnum == BILLYRAY)
+                        spritesound(404,sprite_num);
                     else
-                        check_fta_sounds(var60);
-                    changespritestat(var60,1);
+                        check_fta_sounds(sprite_num);
+                    changespritestat(sprite_num,1);
                 }
             }
 #ifndef RRRA
             else
 #endif
-            if(sprite[var60].picnum == RRTILE3410)
+            if(sprite[sprite_num].picnum == RRTILE3410)
             {
                 quickkill(p);
                 spritesound(446,pi);
             }
 #ifdef RRRA
-            else if (sprite[var60].picnum == RRTILE2443 && sprite[var60].pal == 19)
+            else if (sprite[sprite_num].picnum == RRTILE2443 && sprite[sprite_num].pal == 19)
             {
-                sprite[var60].pal = 0;
+                sprite[sprite_num].pal = 0;
                 p->DrugMode = 5;
                 sprite[ps[snum].i].extra = max_player_health;
             }
