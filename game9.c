@@ -254,9 +254,9 @@ void dobonus2(char bonusonly)
     long i, y,xfragtotal,yfragtotal;
     short bonuscnt;
     short bg_tile;
-    long var24;
+    long show_map; // var24
 
-    var24 = 0;
+    show_map = 0;
     bonuscnt = 0;
 
     for(t=0;t<64;t++) palto(0,0,0,t);
@@ -274,7 +274,7 @@ void dobonus2(char bonusonly)
         if (ud.eog == 0 || ud.volume_number != 1)
             if (ud.volume_number <= 1)
         {
-            var24 = 1;
+            show_map = 1;
             MUSIC_StopSong();
             KB_FlushKeyboardQueue();
             ShowMapFrame();
@@ -401,13 +401,13 @@ void dobonus2(char bonusonly)
 
     if (boardfilename[0])
     {
-        if (!var24)
+        if (!show_map)
         {
             rotatesprite(0,0,65536L,0,403,0,0,2+8+16+64+128,0,0,xdim-1,ydim-1);
             endlvlmenutext(80,16,0,0,boardfilename);
         }
     }
-    else if (!var24)
+    else if (!show_map)
     {
         rotatesprite(0,0,65536L,0,bg_tile,0,0,2+8+16+64+128,0,0,xdim-1,ydim-1);
         if ((lastlevel && ud.volume_number == 2) || vixenlevel)
@@ -424,7 +424,7 @@ void dobonus2(char bonusonly)
 
     endlvlmenutext(15,192,0,0,"PRESS ANY KEY TO CONTINUE");
     KB_FlushKeyboardQueue();
-    if (!var24)
+    if (!show_map)
     {
         nextpage();
         for(t=0;t<64;t++) palto(0,0,0,63-t);
@@ -438,10 +438,10 @@ void dobonus2(char bonusonly)
         {
             if (boardfilename[0])
             {
-                if (!var24)
+                if (!show_map)
                     rotatesprite(0,0,65536L,0,403,0,0,2+8+16+64+128,0,0,xdim-1,ydim-1);
             }
-            else if (!var24)
+            else if (!show_map)
                 rotatesprite(0,0,65536L,0,bg_tile,0,0,2+8+16+64+128,0,0,xdim-1,ydim-1);
 
             if( totalclock > (1000000000L) && totalclock < (1000000730L) )
@@ -492,13 +492,13 @@ void dobonus2(char bonusonly)
 
             if (boardfilename[0])
             {
-                if (!var24)
+                if (!show_map)
                 {
                     rotatesprite(0,0,65536L,0,403,0,0,2+8+16+64+128,0,0,xdim-1,ydim-1);
                     endlvlmenutext(80,16,0,0,boardfilename);
                 }
             }
-            else if (!var24)
+            else if (!show_map)
             {
                 rotatesprite(0,0,65536L,0,bg_tile,0,0,2+8+16+64+128,0,0,xdim-1,ydim-1);
                 if ((lastlevel && ud.volume_number == 2) || vixenlevel)
@@ -608,7 +608,7 @@ void dobonus2(char bonusonly)
 
             if( KB_KeyWaiting() && totalclock > (60*2) )
             {
-                if (var24)
+                if (show_map)
                 {
                     if (bonuscnt == 7)
                     {
@@ -631,7 +631,7 @@ void dobonus2(char bonusonly)
                     screencapture("rdnk0000.pcx",0);
                 }
 
-                if (var24)
+                if (show_map)
                 {
                     if( totalclock < (60*13) )
                     {
@@ -654,7 +654,7 @@ void dobonus2(char bonusonly)
             }
         }
         else break;
-        if (!var24 || bonuscnt != 8)
+        if (!show_map || bonuscnt != 8)
             nextpage();
     }
     if (ud.eog)
