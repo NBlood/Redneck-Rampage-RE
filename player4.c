@@ -277,7 +277,7 @@ void processinput(short snum)
         }
         if (p->MotoSpeed >= 20 && p->on_ground == 1 && (turnl || turnr))
         {
-            short speed, slide_ang, slide_dir, var98; // var8c, var90, var94
+            short speed, slide_ang, slide_dir, dang; // var8c, var90, var94, var98
             speed = p->MotoSpeed;
             slide_ang = p->ang;
             if (turnl)
@@ -285,9 +285,9 @@ void processinput(short snum)
             else
                 slide_dir = 10;
             if (slide_dir < 0)
-                var98 = 350;
+                dang = 350;
             else
-                var98 = -350;
+                dang = -350;
             if (p->MotoOnMud || p->MotoOnOil || !p->NotOnWater)
             {
                 if (p->MotoOnOil)
@@ -298,13 +298,13 @@ void processinput(short snum)
                 {
                     p->posxv += (speed>>5)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
                     p->posyv += (speed>>5)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
-                    p->ang = (slide_ang-(var98>>2))&2047;
+                    p->ang = (slide_ang-(dang>>2))&2047;
                 }
                 else
                 {
                     p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
                     p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
-                    p->ang = (slide_ang-(var98>>6))&2047;
+                    p->ang = (slide_ang-(dang>>6))&2047;
                 }
                 p->MotoOnMud = 0;
                 p->MotoOnOil = 0;
@@ -315,7 +315,7 @@ void processinput(short snum)
                 {
                     p->posxv += (speed>>5)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
                     p->posyv += (speed>>5)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
-                    p->ang = (slide_ang-(var98>>4))&2047;
+                    p->ang = (slide_ang-(dang>>4))&2047;
                     if (Sound[220].num == 0)
                         spritesound(220,p->i);
                 }
@@ -323,7 +323,7 @@ void processinput(short snum)
                 {
                     p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
                     p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
-                    p->ang = (slide_ang-(var98>>7))&2047;
+                    p->ang = (slide_ang-(dang>>7))&2047;
                 }
             }
         }
