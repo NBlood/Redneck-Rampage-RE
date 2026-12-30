@@ -433,7 +433,7 @@ typedef struct player_struct
 #ifdef RRRA
     long OnMotorcycle;
     long MotoOnGround;
-    long raat5b5;
+    long MotoDoBump; // raat5b5
     long raat5b9;
     short MotoSpeed;
     short TiltStatus;

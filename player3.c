@@ -1238,7 +1238,7 @@ void checkweapons(struct player_struct *p)
         p->OnMotorcycle = 0;
         p->gotweapon[RA13_WEAPON] = 0;
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
         p->raat5c1 = 0;
@@ -1254,7 +1254,7 @@ void checkweapons(struct player_struct *p)
         p->OnBoat = 0;
         p->gotweapon[RA14_WEAPON] = 0;
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
         p->raat5c1 = 0;

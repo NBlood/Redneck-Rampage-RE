@@ -185,7 +185,7 @@ void processinput(short snum)
                 if (p->MotoSpeed < 0)
                     p->MotoSpeed = 0;
                 p->VBumpTarget = -30;
-                p->raat5b5 = 1;
+                p->MotoDoBump = 1;
             }
             else if (var68 && !var64)
             {
@@ -203,10 +203,10 @@ void processinput(short snum)
             }
             else if (p->MotoSpeed > 0)
                 p->MotoSpeed--;
-            if (p->raat5b5 && (!var64 || p->MotoSpeed == 0))
+            if (p->MotoDoBump && (!var64 || p->MotoSpeed == 0))
             {
                 p->VBumpTarget = 0;
-                p->raat5b5 = 0;
+                p->MotoDoBump = 0;
             }
             if (var6c && p->MotoSpeed <= 0 && !var64)
             {
@@ -294,7 +294,7 @@ void processinput(short snum)
                     var8c <<= 3;
                 else
                     var8c <<= 2;
-                if (p->raat5b5)
+                if (p->MotoDoBump)
                 {
                     p->posxv += (var8c>>5)*(sintable[(var90+512+var94*-51)&2047]<<4);
                     p->posyv += (var8c>>5)*(sintable[(var90+var94*-51)&2047]<<4);
@@ -311,7 +311,7 @@ void processinput(short snum)
             }
             else
             {
-                if (p->raat5b5)
+                if (p->MotoDoBump)
                 {
                     p->posxv += (var8c>>5)*(sintable[(var90+512+var94*-51)&2047]<<4);
                     p->posyv += (var8c>>5)*(sintable[(var90+var94*-51)&2047]<<4);
@@ -484,7 +484,7 @@ void processinput(short snum)
                     if (p->MotoSpeed < 0)
                         p->MotoSpeed = 0;
                     p->VBumpTarget = 30;
-                    p->raat5b5 = 1;
+                    p->MotoDoBump = 1;
                 }
             }
             else if (varb0 && p->MotoSpeed > 0)
@@ -493,7 +493,7 @@ void processinput(short snum)
                 if (p->MotoSpeed < 0)
                     p->MotoSpeed = 0;
                 p->VBumpTarget = 30;
-                p->raat5b5 = 1;
+                p->MotoDoBump = 1;
             }
             else if (varac)
             {
@@ -509,10 +509,10 @@ void processinput(short snum)
             }
             else if (p->MotoSpeed > 0)
                 p->MotoSpeed--;
-            if (p->raat5b5 && (!varb0 || p->MotoSpeed == 0))
+            if (p->MotoDoBump && (!varb0 || p->MotoSpeed == 0))
             {
                 p->VBumpTarget = 0;
-                p->raat5b5 = 0;
+                p->MotoDoBump = 0;
             }
             if (varb4 && p->MotoSpeed == 0 && !varb0)
             {
@@ -598,7 +598,7 @@ void processinput(short snum)
             else
                 vare0 = -350;
             vard4 <<= 2;
-            if (p->raat5b5)
+            if (p->MotoDoBump)
             {
                 p->posxv += (vard4>>6)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
                 p->posyv += (vard4>>6)*(sintable[(vard8+vardc*-51)&2047]<<4);

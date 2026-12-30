@@ -294,7 +294,7 @@ void OffMotorcycle(struct player_struct *p)
         p->curr_weapon = p->last_full_weapon;
         checkavailweapon(p);
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
         p->raat5c1 = 0;
@@ -355,7 +355,7 @@ void OffBoat(struct player_struct *p)
         p->curr_weapon = p->last_full_weapon;
         checkavailweapon(p);
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
         p->raat5c1 = 0;

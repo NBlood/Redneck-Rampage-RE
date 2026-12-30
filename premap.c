@@ -310,7 +310,7 @@ void resetplayerstats(short snum)
         checkavailweapon(p);
     }
     p->raat60b = 0;
-    p->raat5b5 = 0;
+    p->MotoDoBump = 0;
     p->MotoOnGround = 1;
     p->raat5b9 = 0;
     p->MotoSpeed = 0;
