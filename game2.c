@@ -249,17 +249,17 @@ void ShowMotorcycle(long x, long y, short tilenum, signed char shade, char orien
     rotatesprite(x<<16,y<<16,34816L,a,tilenum,shade,p,2|orientation,windowx1,windowy1,windowx2,windowy2);
 }
 
-void OnMotorcycle(struct player_struct *p, int unk)
+void OnMotorcycle(struct player_struct *p, int sprite_num)
 {
     if (!p->OnMotorcycle && !(sector[p->cursectnum].lotag == 2))
     {
-        if (unk)
+        if (sprite_num)
         {
-            p->posx = sprite[unk].x;
-            p->posy = sprite[unk].y;
-            p->ang = sprite[unk].ang;
-            p->ammo_amount[RA13_WEAPON] = sprite[unk].owner;
-            deletesprite(unk);
+            p->posx = sprite[sprite_num].x;
+            p->posy = sprite[sprite_num].y;
+            p->ang = sprite[sprite_num].ang;
+            p->ammo_amount[RA13_WEAPON] = sprite[sprite_num].owner;
+            deletesprite(sprite_num);
         }
         p->over_shoulder_on = 0;
         p->OnMotorcycle = 1;
