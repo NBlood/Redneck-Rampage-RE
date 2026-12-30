@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int slow, accel, brake, reverse, left_key, turnl, right_key, varc4, reversing; // vara8, varac, varb0, varb4, varb8, varbc, varc0, varc8
+        int slow, accel, brake, reverse, left_key, turnl, right_key, turnr, reversing; // vara8, varac, varb0, varb4, varb8, varbc, varc0, varc4, varc8
         short varcc;
         if (p->NotOnWater)
         {
@@ -438,7 +438,7 @@ void processinput(short snum)
         if (sb_snum & 64)
         {
             right_key = 1;
-            varc4 = 1;
+            turnr = 1;
             sb_snum &= ~64;
             if (Sound[91].num == 0 && p->MotoSpeed > 30 && !p->NotOnWater)
                 spritesound(91,pi);
@@ -446,7 +446,7 @@ void processinput(short snum)
         else
         {
             right_key = 0;
-            varc4 = 0;
+            turnr = 0;
         }
         reversing = 0;
         if (!p->NotOnWater)
@@ -521,8 +521,8 @@ void processinput(short snum)
                     p->MotoSpeed = -25;
                 else
                     p->MotoSpeed = -20;
-                vard0 = varc4;
-                varc4 = turnl;
+                vard0 = turnr;
+                turnr = turnl;
                 turnl = vard0;
                 reversing = 1;
             }
@@ -537,7 +537,7 @@ void processinput(short snum)
                 if (p->MotoDrink < 0)
                     p->MotoDrink++;
             }
-            else if (varc4 || p->MotoDrink > 0)
+            else if (turnr || p->MotoDrink > 0)
             {
                 if (p->MotoDrink > 0)
                     p->MotoDrink--;
@@ -584,7 +584,7 @@ void processinput(short snum)
             p->VBumpTarget = 0;
             p->MotoBumpFast = 0;
         }
-        if (p->MotoSpeed > 0 && p->on_ground == 1 && (turnl || varc4))
+        if (p->MotoSpeed > 0 && p->on_ground == 1 && (turnl || turnr))
         {
             short vard4, vard8, vardc, vare0;
             vard4 = p->MotoSpeed;
