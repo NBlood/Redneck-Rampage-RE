@@ -34,7 +34,7 @@ int madenoise(short snum)
     p = &ps[snum];
     p->at28e = 1;
     p->noise_x = p->posx;
-    p->at28a = p->posy;
+    p->noise_y = p->posy;
     return 1;
 }
 
@@ -55,7 +55,7 @@ int wakeup(short i, short snum)
     radius = p->at290;
 
     if (sprite[i].x > p->noise_x - radius && sprite[i].x < p->noise_x + radius
-        && sprite[i].y > p->at28a - radius && sprite[i].y < p->at28a + radius)
+        && sprite[i].y > p->noise_y - radius && sprite[i].y < p->noise_y + radius)
         return 1;
     return 0;
 }

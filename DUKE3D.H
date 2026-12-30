@@ -376,7 +376,7 @@ typedef struct player_struct
     long pals_time,randomflamex,crack_time;
     long stairs; // at280
     short fogtype; // unused
-    long noise_x, at28a; // at286, noisepos
+    long noise_x, noise_y; // at286, at28a
     short at28e; // donoise
     long at290; // noiseradius
 
