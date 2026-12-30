@@ -33,7 +33,7 @@ int madenoise(short snum)
     struct player_struct *p;
     p = &ps[snum];
     p->at28e = 1;
-    p->at286 = p->posx;
+    p->noise_x = p->posx;
     p->at28a = p->posy;
     return 1;
 }
@@ -54,7 +54,7 @@ int wakeup(short i, short snum)
 
     radius = p->at290;
 
-    if (sprite[i].x > p->at286 - radius && sprite[i].x < p->at286 + radius
+    if (sprite[i].x > p->noise_x - radius && sprite[i].x < p->noise_x + radius
         && sprite[i].y > p->at28a - radius && sprite[i].y < p->at28a + radius)
         return 1;
     return 0;

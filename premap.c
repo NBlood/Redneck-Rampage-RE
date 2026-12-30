@@ -263,7 +263,7 @@ void resetplayerstats(short snum)
 #ifndef RRRA
     p->fogtype = 0;
 #endif
-    p->at286 = 0;
+    p->noise_x = 0;
     p->at28a = 0;
     p->at28e = 0;
     p->at290 = 0;
@@ -564,7 +564,7 @@ void resetprestat(short snum,char g)
 #ifndef RRRA
     p->fogtype = 0;
 #endif
-    p->at286 = 131072;
+    p->noise_x = 131072;
     p->at28a = 131072;
     p->at28e = 0;
     p->at290 = 0;
