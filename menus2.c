@@ -55,7 +55,7 @@ extern short lastsavedpos;
 long quittimer = 0;
 
 #ifdef RRRA
-short word_1D7EF8;
+short cdmenuopened; // word_1D7EF8
 #endif
 
 void menus(void)
@@ -1314,9 +1314,9 @@ void menus(void)
             menutext(320>>1,24,0,0,"8 TRACK PLAYER");
             rotatesprite(320<<15,200<<15,32768L,0,CDPLAYER,16,0,10,0,0,xdim-1,ydim-1);
 #ifdef RRRA
-            if (word_1D7EF8 == 0)
+            if (cdmenuopened == 0)
             {
-                word_1D7EF8 = 1;
+                cdmenuopened = 1;
                 x = 9;
             }
 #endif

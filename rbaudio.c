@@ -280,7 +280,7 @@ static unsigned long mtol(unsigned long a)
 }
 
 #ifdef RRRA
-extern short word_1D7EF8;
+extern short cdmenuopened;
 #endif
 
 void initcdrom(void)
@@ -306,7 +306,7 @@ void initcdrom(void)
         oldtrack = -1;
 #ifdef RRRA
         cdon = 0;
-        word_1D7EF8 = 0;
+        cdmenuopened = 0;
 #else
         cdon = 1;
 #endif
