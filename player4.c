@@ -210,11 +210,11 @@ void processinput(short snum)
             }
             if (reverse && p->MotoSpeed <= 0 && !brake)
             {
-                int var88;
+                int swap; // var88
                 p->MotoSpeed = -15;
-                var88 = turnr;
+                swap = turnr;
                 turnr = turnl;
-                turnl = var88;
+                turnl = swap;
                 var80 = 1;
             }
         }
