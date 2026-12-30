@@ -450,7 +450,7 @@ typedef struct player_struct
     short SlotWin;
     long UfoSpawnMinion, PistonSound; // raat5fd, raat601
     short ChickenWeaponTimer, ChangeEnemySize, LevelEndTimer; // raat605, raat607, raat609
-    long raat60b;
+    long Lotag800Kill; // raat60b
 #endif
 };
 

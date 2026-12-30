@@ -2119,13 +2119,13 @@ void processinput(short snum)
         setsprite(pi,p->posx,p->posy,p->posz+PHEIGHT);
 
 #ifdef RRRA
-        if (psectlotag == 800 && !p->raat60b)
+        if (psectlotag == 800 && !p->Lotag800Kill)
 #else
         if (psectlotag == 800)
 #endif
         {
 #ifdef RRRA
-            p->raat60b = 1;
+            p->Lotag800Kill = 1;
 #endif
             quickkill(p);
             return;

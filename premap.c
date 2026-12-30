@@ -309,7 +309,7 @@ void resetplayerstats(short snum)
         p->curr_weapon = RA15_WEAPON;
         checkavailweapon(p);
     }
-    p->raat60b = 0;
+    p->Lotag800Kill = 0;
     p->MotoDoBump = 0;
     p->MotoOnGround = 1;
     p->MotoUnderwater = 0;
@@ -416,7 +416,7 @@ void resetweapons(short snum)
     p->OnMotorcycle = 0;
     p->MotoUnderwater = 0;
     p->OnBoat = 0;
-    p->raat60b = 0;
+    p->Lotag800Kill = 0;
 #endif
 }
 
