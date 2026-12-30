@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int slow, accel, brake, varb4, left_key, varbc, right_key, varc4, reversing; // vara8, varac, varb0, varb8, varc0, varc8
+        int slow, accel, brake, reverse, left_key, varbc, right_key, varc4, reversing; // vara8, varac, varb0, varb4, varb8, varc0, varc8
         short varcc;
         if (p->NotOnWater)
         {
@@ -418,10 +418,10 @@ void processinput(short snum)
             brake = 0;
         if (sb_snum & 8)
         {
-            varb4 = 1;
+            reverse = 1;
             sb_snum &= ~8;
         }
-        else varb4 = 0;
+        else reverse = 0;
         if (sb_snum & 16)
         {
             left_key = 1;
@@ -514,7 +514,7 @@ void processinput(short snum)
                 p->VBumpTarget = 0;
                 p->MotoDoBump = 0;
             }
-            if (varb4 && p->MotoSpeed == 0 && !brake)
+            if (reverse && p->MotoSpeed == 0 && !brake)
             {
                 int vard0;
                 if (!p->NotOnWater)
