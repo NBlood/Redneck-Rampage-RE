@@ -377,7 +377,7 @@ typedef struct player_struct
     long stairs; // at280
     short fogtype; // unused
     long noise_x, noise_y; // at286, at28a
-    short at28e; // donoise
+    short make_noise; // at28e
     long at290; // noiseradius
 
     short ang,oang,angvel,cursectnum,look_ang,last_extra;

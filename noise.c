@@ -32,7 +32,7 @@ int madenoise(short snum)
 {
     struct player_struct *p;
     p = &ps[snum];
-    p->at28e = 1;
+    p->make_noise = 1;
     p->noise_x = p->posx;
     p->noise_y = p->posy;
     return 1;
@@ -43,7 +43,7 @@ int wakeup(short i, short snum)
     struct player_struct *p;
     long radius;
     p = &ps[snum];
-    if (!p->at28e)
+    if (!p->make_noise)
         return 0;
 #ifdef RRRA
     if (sprite[i].pal == 30 || sprite[i].pal == 32 || sprite[i].pal == 33 || sprite[i].pal == 8)
