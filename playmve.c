@@ -238,13 +238,13 @@ void func_A88DC(void)
 }
 
 
-unsigned int cdecl func_A8930(int handle, void *buf, unsigned int a3)
+unsigned int cdecl func_A8930(int handle, void *buf, unsigned int count)
 {
     unsigned int v2;
     int v1;
-    v1 = _dos_read(handle, buf, a3, &v2);
+    v1 = _dos_read(handle, buf, count, &v2);
 
-    if (v1 || v2 != a3)
+    if (v1 || v2 != count)
         return 0;
     return 1;
 }
