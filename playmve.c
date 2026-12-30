@@ -117,9 +117,9 @@ void * cdecl func_A8570(unsigned int size)
     return malloc(size);
 }
 
-void cdecl func_A8594(void* a1)
+void cdecl func_A8594(void* ptr)
 {
-    free(a1);
+    free(ptr);
 }
 
 void func_A85B0(unsigned short a1, unsigned short a2, unsigned short a3)
