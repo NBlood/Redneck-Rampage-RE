@@ -263,12 +263,12 @@ int cdecl func_A8984(void)
 
 extern int FXDevice;
 
-void playmve(char *a1, char *a2, char a3)
+void playmve(char *filename, char *a2, char a3)
 {
     int v1;
     int v2;
     static int sound_initialized = 0; // dword_11A94C
-    if (_dos_open(a1, 512, &v1))
+    if (_dos_open(filename, 512, &v1))
         return;
 
     {
