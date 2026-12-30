@@ -320,7 +320,7 @@ void resetplayerstats(short snum)
     p->VBumpNow  =0;
     p->MotoBumpFast = 0;
     p->TurbCount = 0;
-    p->raat5cd = 0;
+    p->MotoOnMud = 0;
     p->raat5cf = 0;
     if (p->OnBoat)
     {

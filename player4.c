@@ -288,7 +288,7 @@ void processinput(short snum)
                 var98 = 350;
             else
                 var98 = -350;
-            if (p->raat5cd || p->raat5cf || !p->NotOnWater)
+            if (p->MotoOnMud || p->raat5cf || !p->NotOnWater)
             {
                 if (p->raat5cf)
                     var8c <<= 3;
@@ -306,7 +306,7 @@ void processinput(short snum)
                     p->posyv += (var8c>>7)*(sintable[(var90+var94*-51)&2047]<<4);
                     p->ang = (var90-(var98>>6))&2047;
                 }
-                p->raat5cd = 0;
+                p->MotoOnMud = 0;
                 p->raat5cf = 0;
             }
             else
@@ -327,7 +327,7 @@ void processinput(short snum)
                 }
             }
         }
-        else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->raat5cd || p->raat5cf))
+        else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->MotoOnMud || p->raat5cf))
         {
             short var9c, vara0, vara4, vara8;
             var9c = p->MotoSpeed;
@@ -344,7 +344,7 @@ void processinput(short snum)
             p->posxv += (var9c>>7)*(sintable[(vara0+512+vara4*-51)&2047]<<4);
             p->posyv += (var9c>>7)*(sintable[(vara0+vara4*-51)&2047]<<4);
         }
-        p->raat5cd = 0;
+        p->MotoOnMud = 0;
         p->raat5cf = 0;
     }
     else if (p->OnBoat && s->extra > 0)
@@ -1783,7 +1783,7 @@ void processinput(short snum)
             if (p->OnMotorcycle)
             {
                 if (p->on_ground)
-                    p->raat5cd = 1;
+                    p->MotoOnMud = 1;
             }
             else if (p->boot_amount > 0)
                 p->boot_amount--;
