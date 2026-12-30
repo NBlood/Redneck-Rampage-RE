@@ -1869,11 +1869,11 @@ void processinput(short snum)
 #ifdef RRRA
             if (p->OnMotorcycle)
             {
-                short damage, wall_ang, var10c; // var104, var108
+                short damage, wall_ang, dang; // var104, var108, var10c
                 damage = 0;
                 j &= (MAXWALLS-1);
                 wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
-                var10c = abs(p->ang-wall_ang);
+                dang = abs(p->ang-wall_ang);
                 switch (TRAND&1)
                 {
                     case 0:
@@ -1883,21 +1883,21 @@ void processinput(short snum)
                         p->ang -= p->MotoSpeed>>1;
                         break;
                 }
-                if (var10c >= 441 && var10c <= 581)
+                if (dang >= 441 && dang <= 581)
                 {
                     damage = (p->MotoSpeed*p->MotoSpeed)>>8;
                     p->MotoSpeed = 0;
                     if (Sound[238].num == 0)
                         spritesound(238,p->i);
                 }
-                else if (var10c >= 311 && var10c <= 711)
+                else if (dang >= 311 && dang <= 711)
                 {
                     damage = (p->MotoSpeed*p->MotoSpeed)>>11;
                     p->MotoSpeed -= (p->MotoSpeed>>1)+(p->MotoSpeed>>2);
                     if (Sound[238].num == 0)
                         spritesound(238,p->i);
                 }
-                else if (var10c >= 111 && var10c <= 911)
+                else if (dang >= 111 && dang <= 911)
                 {
                     damage = (p->MotoSpeed*p->MotoSpeed)>>14;
                     p->MotoSpeed -= (p->MotoSpeed>>1);
