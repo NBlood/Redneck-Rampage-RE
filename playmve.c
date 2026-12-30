@@ -162,7 +162,7 @@ void listcards(void) // func_A8688
     exit(1);
 }
 
-void func_A86DC(char *cardname, char *driverdir)
+void initsound(char *cardname, char *driverdir) // func_A86DC
 {
     unsigned short card;
     unsigned short err;
@@ -285,10 +285,10 @@ void playmve(char *filename, char *exepath, char uninit)
             switch (FXDevice)
             {
             case 0:
-                func_A86DC("SB", buf);
+                initsound("SB", buf);
                 break;
             case 6:
-                func_A86DC("SB16-16", buf);
+                initsound("SB16-16", buf);
                 break;
             case 1:
             case 2:
@@ -301,7 +301,7 @@ void playmve(char *filename, char *exepath, char uninit)
             case 10:
             case 11:
             default:
-                func_A86DC("", buf);
+                initsound("", buf);
                 break;
             }
 
