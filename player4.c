@@ -277,14 +277,14 @@ void processinput(short snum)
         }
         if (p->MotoSpeed >= 20 && p->on_ground == 1 && (turnl || turnr))
         {
-            short speed, slide_ang, var94, var98; // var8c, var90
+            short speed, slide_ang, slide_dir, var98; // var8c, var90, var94
             speed = p->MotoSpeed;
             slide_ang = p->ang;
             if (turnl)
-                var94 = -10;
+                slide_dir = -10;
             else
-                var94 = 10;
-            if (var94 < 0)
+                slide_dir = 10;
+            if (slide_dir < 0)
                 var98 = 350;
             else
                 var98 = -350;
@@ -296,14 +296,14 @@ void processinput(short snum)
                     speed <<= 2;
                 if (p->MotoDoBump)
                 {
-                    p->posxv += (speed>>5)*(sintable[(slide_ang+512+var94*-51)&2047]<<4);
-                    p->posyv += (speed>>5)*(sintable[(slide_ang+var94*-51)&2047]<<4);
+                    p->posxv += (speed>>5)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>5)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
                     p->ang = (slide_ang-(var98>>2))&2047;
                 }
                 else
                 {
-                    p->posxv += (speed>>7)*(sintable[(slide_ang+512+var94*-51)&2047]<<4);
-                    p->posyv += (speed>>7)*(sintable[(slide_ang+var94*-51)&2047]<<4);
+                    p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
                     p->ang = (slide_ang-(var98>>6))&2047;
                 }
                 p->MotoOnMud = 0;
@@ -313,16 +313,16 @@ void processinput(short snum)
             {
                 if (p->MotoDoBump)
                 {
-                    p->posxv += (speed>>5)*(sintable[(slide_ang+512+var94*-51)&2047]<<4);
-                    p->posyv += (speed>>5)*(sintable[(slide_ang+var94*-51)&2047]<<4);
+                    p->posxv += (speed>>5)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>5)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
                     p->ang = (slide_ang-(var98>>4))&2047;
                     if (Sound[220].num == 0)
                         spritesound(220,p->i);
                 }
                 else
                 {
-                    p->posxv += (speed>>7)*(sintable[(slide_ang+512+var94*-51)&2047]<<4);
-                    p->posyv += (speed>>7)*(sintable[(slide_ang+var94*-51)&2047]<<4);
+                    p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
                     p->ang = (slide_ang-(var98>>7))&2047;
                 }
             }
