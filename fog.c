@@ -1,9 +1,5 @@
-
-
-#define dword_1DC1CC dword_b
-
 char* lut0; // dword_1DC1C8
-char* dword_1DC1CC;
+char* lut30; // dword_1DC1CC
 char* lut33; // dword_1DC1D0
 char* lut23; // dword_1DC1D4
 char* lut8_store; // dword_1DC1D8
@@ -22,7 +18,7 @@ void sub_86730(short unk)
         char table[768];
         byte_11A3FA = 1;
         lut0 = palookup[0];
-        dword_1DC1CC = palookup[30];
+        lut30 = palookup[30];
         lut33 = palookup[33];
         lut23 = palookup[23];
         lut8_store = palookup[8];
@@ -36,7 +32,7 @@ void sub_86730(short unk)
     if (!unk)
     {
         palookup[0] = lut0;
-        palookup[30] = dword_1DC1CC;
+        palookup[30] = lut30;
         palookup[33] = lut33;
         palookup[23] = lut23;
         palookup[8] = lut8_store;
