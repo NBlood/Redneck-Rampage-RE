@@ -942,7 +942,7 @@ char parse(void)
 #ifdef RRRA
         case 141:
             insptr++;
-            ps[myconnectindex].raat609 = 150;
+            ps[myconnectindex].LevelEndTimer = 150;
             break;
 #endif
         case 119:

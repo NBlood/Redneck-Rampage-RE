@@ -1118,7 +1118,7 @@ void prelevel(char g)
     p->PistonSound = 0;
     p->SlotWin = 0;
     p->ChangeEnemySize = 0;
-    p->raat609 = 0;
+    p->LevelEndTimer = 0;
     MamaSpawnCnt = 15;
     BanjoSong = 0;
     RAendLevel = 0;

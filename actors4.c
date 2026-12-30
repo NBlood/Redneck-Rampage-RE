@@ -103,10 +103,10 @@ void moveactors(void)
         i = nexti;
     }
 
-    if (ps[screenpeek].raat609 > 0)
+    if (ps[screenpeek].LevelEndTimer > 0)
     {
-        ps[screenpeek].raat609--;
-        if (ps[screenpeek].raat609 == 0)
+        ps[screenpeek].LevelEndTimer--;
+        if (ps[screenpeek].LevelEndTimer == 0)
         {
             ps[screenpeek].gm = MODE_EOL;
             ud.eog = 1;
