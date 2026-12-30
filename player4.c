@@ -178,7 +178,7 @@ void processinput(short snum)
         {
             if (var64 && p->MotoSpeed > 0)
             {
-                if (p->raat5cf)
+                if (p->MotoOnOil)
                     p->MotoSpeed -= 2;
                 else
                     p->MotoSpeed -= 4;
@@ -288,9 +288,9 @@ void processinput(short snum)
                 var98 = 350;
             else
                 var98 = -350;
-            if (p->MotoOnMud || p->raat5cf || !p->NotOnWater)
+            if (p->MotoOnMud || p->MotoOnOil || !p->NotOnWater)
             {
-                if (p->raat5cf)
+                if (p->MotoOnOil)
                     var8c <<= 3;
                 else
                     var8c <<= 2;
@@ -307,7 +307,7 @@ void processinput(short snum)
                     p->ang = (var90-(var98>>6))&2047;
                 }
                 p->MotoOnMud = 0;
-                p->raat5cf = 0;
+                p->MotoOnOil = 0;
             }
             else
             {
@@ -327,7 +327,7 @@ void processinput(short snum)
                 }
             }
         }
-        else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->MotoOnMud || p->raat5cf))
+        else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->MotoOnMud || p->MotoOnOil))
         {
             short var9c, vara0, vara4, vara8;
             var9c = p->MotoSpeed;
@@ -337,7 +337,7 @@ void processinput(short snum)
                 vara4 = -10;
             else if (var84 == 1)
                 vara4 = 10;
-            if (p->raat5cf)
+            if (p->MotoOnOil)
                 var9c *= 10;
             else
                 var9c *= 5;
@@ -345,7 +345,7 @@ void processinput(short snum)
             p->posyv += (var9c>>7)*(sintable[(vara0+vara4*-51)&2047]<<4);
         }
         p->MotoOnMud = 0;
-        p->raat5cf = 0;
+        p->MotoOnOil = 0;
     }
     else if (p->OnBoat && s->extra > 0)
     {
@@ -1776,7 +1776,7 @@ void processinput(short snum)
         {
             if (p->OnMotorcycle)
                 if (p->on_ground)
-                    p->raat5cf = 1;
+                    p->MotoOnOil = 1;
         }
         else if (sector[psect].floorpicnum == RRTILE7889)
         {
