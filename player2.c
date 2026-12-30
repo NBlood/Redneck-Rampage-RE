@@ -624,7 +624,7 @@ void displayweapon(short snum)
                 short kb_oy[] = { 315,300,302,305,302,302,303,306,302,404,384 };
                 short tm;
                 tm = 180;
-                if (p->at59a)
+                if (p->shotgun_state1)
                 {
                     if ((*kb) < 26)
                     {
