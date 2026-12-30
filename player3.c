@@ -892,8 +892,8 @@ char doincrements(struct player_struct *p)
         if (BellTime == 0)
             sprite[BellSprite].picnum++;
     }
-    if (p->raat605 > 0)
-        p->raat605--;
+    if (p->ChickenWeaponTimer > 0)
+        p->ChickenWeaponTimer--;
     if (p->SeaSick)
     {
         p->SeaSick--;

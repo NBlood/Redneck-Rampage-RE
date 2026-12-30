@@ -449,7 +449,7 @@ typedef struct player_struct
     long DrugAspect; // raat5f7
     short SlotWin;
     long UfoSpawnMinion, PistonSound; // raat5fd, raat601
-    short raat605, raat607, raat609;
+    short ChickenWeaponTimer, raat607, raat609; // raat605
     long raat60b;
 #endif
 };

@@ -301,7 +301,7 @@ void resetplayerstats(short snum)
     p->recoil = 0;
     p->yehaa_timer = 0;
 #ifdef RRRA
-    p->raat605 = 0;
+    p->ChickenWeaponTimer = 0;
     if (p->OnMotorcycle)
     {
         p->OnMotorcycle = 0;
@@ -393,7 +393,7 @@ void resetweapons(short snum)
         p->ammo_amount[weapon] = 0;
 
 #ifdef RRRA
-    p->raat605 = 0;
+    p->ChickenWeaponTimer = 0;
 #endif
     p->weapon_pos = 6;
     p->kickback_pic = 5;

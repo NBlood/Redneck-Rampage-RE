@@ -572,7 +572,7 @@ void displayweapon(short snum)
                 {
                     if (ud.multimode < 2)
                     {
-                        if (p->raat605)
+                        if (p->ChickenWeaponTimer)
                         {
                             rdmyospal((weapon_xoffset+210)-(p->look_ang>>1),
                                       looking_arc+222-gun_pos,RPGGUN2+7,gs,o,pal);
@@ -582,7 +582,7 @@ void displayweapon(short snum)
                             spritesound(327,p->i);
                             rdmyospal((weapon_xoffset+210)-(p->look_ang>>1),
                                       looking_arc+222-gun_pos,RPGGUN2+7,gs,o,pal);
-                            p->raat605 = 6;
+                            p->ChickenWeaponTimer = 6;
                         }
                         else
                         {
