@@ -249,7 +249,7 @@ unsigned int cdecl mveread(int handle, void *buf, unsigned int count) // func_A8
     return 1;
 }
 
-int cdecl func_A8984(void)
+int cdecl mvecheckkey(void) // func_A8984
 {
     static int poll_count = 0; // dword_11A948
     if (kbhit())
@@ -310,7 +310,7 @@ void playmve(char *filename, char *exepath, char uninit)
     }
 
     MVE_ioCallbacks(mveread);
-    MVE_rmCallbacks(func_A8984);
+    MVE_rmCallbacks(mvecheckkey);
 
     dword_32D3A0[4] = 0;
 
