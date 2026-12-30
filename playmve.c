@@ -112,9 +112,9 @@ unsigned short cardid[] = {
 int dword_11A940 = 1;
 int dword_11A944 = 1;
 
-void * cdecl func_A8570(unsigned int a1)
+void * cdecl func_A8570(unsigned int size)
 {
-    return malloc(a1);
+    return malloc(size);
 }
 
 void cdecl func_A8594(void* a1)
