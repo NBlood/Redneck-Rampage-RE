@@ -941,7 +941,7 @@ char doincrements(struct player_struct *p)
         if (p->drink_amt)
         {
             p->drink_amt--;
-            p->at598 = 0;
+            p->drunk = 0;
         }
     }
     p->eat_timer--;
@@ -955,7 +955,7 @@ char doincrements(struct player_struct *p)
     if (p->drink_amt > 89)
         if (p->drink_amt == 100)
     {
-        p->at598 = 1;
+        p->drunk = 1;
         if (Sound[420].num == 0)
             spritesound(420, p->i);
         p->drink_amt -= 9;
