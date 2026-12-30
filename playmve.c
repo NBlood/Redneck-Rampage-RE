@@ -225,7 +225,7 @@ void initsound(char *cardname, char *driverdir) // func_A86DC
     MVE_SOS_sndInit(sosDriverHandle);
 }
 
-void func_A88DC(void)
+void uninitsound(void) // func_A88DC
 {
     if (sosTimerHandle != -1)
         sosTIMERRemoveEvent(sosTimerHandle);
@@ -317,6 +317,6 @@ void playmve(char *filename, char *exepath, char uninit)
     result = MVE_RunMovie(handle, -1, -1, 0);
     MVE_ReleaseMem();
     if (uninit)
-        func_A88DC();
+        uninitsound();
     _dos_close(handle);
 }
