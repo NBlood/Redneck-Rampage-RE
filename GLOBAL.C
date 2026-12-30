@@ -187,6 +187,6 @@ short BanjoSong = 0; // word_119BDC
 short BellTime = 0;
 short BellSprite = 0; // word_119BE0
 short RAendLevel = 0; // word_119BE2
-short word_119BE4 = 0;
+short RAendEpisode = 0; // word_119BE4
 #endif
 //long wupass = 0;

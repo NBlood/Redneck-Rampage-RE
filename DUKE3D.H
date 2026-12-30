@@ -672,5 +672,5 @@ extern short BanjoSong;
 extern short BellTime;
 extern short BellSprite;
 extern short RAendLevel;
-extern short word_119BE4;
+extern short RAendEpisode;
 #endif

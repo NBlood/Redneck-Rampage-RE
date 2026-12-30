@@ -687,9 +687,9 @@ void dobonus2(char bonusonly)
             if (Sound[35].num == 0) break;
         }
     }
-    if (word_119BE4)
+    if (RAendEpisode)
     {
-        word_119BE4 = 0;
+        RAendEpisode = 0;
         ud.m_volume_number = ud.volume_number = 1;
         ud.m_level_number = ud.level_number = 0;
         ud.eog = 0;

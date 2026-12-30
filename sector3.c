@@ -1603,7 +1603,7 @@ void checksectors(short snum)
                 else
                 {
                     if (ud.level_number == 6 && ud.volume_number == 0)
-                        word_119BE4 = 1;
+                        RAendEpisode = 1;
                     ud.level_number++;
                     if( ud.level_number > 6 )
                         ud.level_number = 0;
