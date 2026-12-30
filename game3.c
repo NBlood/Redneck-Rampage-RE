@@ -859,7 +859,7 @@ void displayrooms(short snum,long smoothratio)
                         setaspect(oyrepeat, yxaspect);
                         p->DrugMode = 0;
                         p->DrugStat0 = 0;
-                        p->raat5f5 = 0;
+                        p->DrugStat2 = 0;
                         p->DrugStat1 = 0;
                     }
                     else
@@ -871,21 +871,21 @@ void displayrooms(short snum,long smoothratio)
                 }
                 else if (p->DrugStat0 == 2)
                 {
-                    if (p->raat5f5 > 30)
+                    if (p->DrugStat2 > 30)
                     {
                         p->DrugStat0 = 1;
                     }
                     else
                     {
-                        p->raat5f5++;
-                        setaspect(oyrepeat * 3 + p->raat5f5 * 500, yxaspect);
-                        p->raat5f7 = oyrepeat * 3 + p->raat5f5 * 500;
+                        p->DrugStat2++;
+                        setaspect(oyrepeat * 3 + p->DrugStat2 * 500, yxaspect);
+                        p->raat5f7 = oyrepeat * 3 + p->DrugStat2 * 500;
                         setpal(p);
                     }
                 }
                 else
                 {
-                    if (p->raat5f5 < 1)
+                    if (p->DrugStat2 < 1)
                     {
                         p->DrugStat0 = 2;
                         p->DrugMode--;
@@ -894,9 +894,9 @@ void displayrooms(short snum,long smoothratio)
                     }
                     else
                     {
-                        p->raat5f5--;
-                        setaspect(oyrepeat * 3 + p->raat5f5 * 500, yxaspect);
-                        p->raat5f7 = oyrepeat * 3 + p->raat5f5 * 500;
+                        p->DrugStat2--;
+                        setaspect(oyrepeat * 3 + p->DrugStat2 * 500, yxaspect);
+                        p->raat5f7 = oyrepeat * 3 + p->DrugStat2 * 500;
                         setpal(p);
                     }
                 }

@@ -337,7 +337,7 @@ void resetplayerstats(short snum)
     p->DrugMode = 0;
     p->DrugStat0 = 0;
     p->DrugStat1 = 0;
-    p->raat5f5 = 0;
+    p->DrugStat2 = 0;
     p->raat5f7 = 0;
 #endif
     resetlanepics();
