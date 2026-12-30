@@ -2035,7 +2035,7 @@ void dofurniture(short wl, short sect, short snum)
     long min_x;
     long min_y;
     long ins;
-    long var_cx;
+    long speed; // var_cx
 #else
     short startwall;
     short endwall;
@@ -2048,7 +2048,7 @@ void dofurniture(short wl, short sect, short snum)
     long max_x;
     long max_y;
     long ins;
-    long var_cx;
+    long speed; // var_cx
 #endif
 
     startwall = sector[wall[wl].nextsector].wallptr;;
@@ -2056,11 +2056,11 @@ void dofurniture(short wl, short sect, short snum)
     inside_check = 1;
     max_x = max_y = -0x20000;
     min_x = min_y = 0x20000;
-    var_cx = sector[sect].hitag;
-    if (var_cx > 16)
-        var_cx = 16;
-    else if (var_cx == 0)
-        var_cx = 4;
+    speed = sector[sect].hitag;
+    if (speed > 16)
+        speed = 16;
+    else if (speed == 0)
+        speed = 4;
     for (i = startwall; i < endwall; i++)
     {
         x = wall[i].x;
@@ -2074,10 +2074,10 @@ void dofurniture(short wl, short sect, short snum)
         if (y < min_y)
             min_y = y;
     }
-    max_x += var_cx+1;
-    max_y += var_cx+1;
-    min_x -= var_cx+1;
-    min_y -= var_cx+1;
+    max_x += speed+1;
+    max_y += speed+1;
+    min_x -= speed+1;
+    min_y -= speed+1;
     ins = inside(max_x, max_y, sect);
     if (!ins)
         inside_check = 0;
@@ -2101,19 +2101,19 @@ void dofurniture(short wl, short sect, short snum)
             switch (wall[wl].lotag)
             {
                 case 42:
-                    y = wall[i].y + var_cx;
+                    y = wall[i].y + speed;
                     dragpoint(i,x,y);
                     break;
                 case 41:
-                    x = wall[i].x - var_cx;
+                    x = wall[i].x - speed;
                     dragpoint(i,x,y);
                     break;
                 case 40:
-                    y = wall[i].y - var_cx;
+                    y = wall[i].y - speed;
                     dragpoint(i,x,y);
                     break;
                 case 43:
-                    x = wall[i].x + var_cx;
+                    x = wall[i].x + speed;
                     dragpoint(i,x,y);
                     break;
             }
@@ -2128,19 +2128,19 @@ void dofurniture(short wl, short sect, short snum)
             switch (wall[wl].lotag)
             {
                 case 42:
-                    y = wall[i].y - (var_cx-2);
+                    y = wall[i].y - (speed-2);
                     dragpoint(i,x,y);
                     break;
                 case 41:
-                    x = wall[i].x + (var_cx-2);
+                    x = wall[i].x + (speed-2);
                     dragpoint(i,x,y);
                     break;
                 case 40:
-                    y = wall[i].y + (var_cx-2);
+                    y = wall[i].y + (speed-2);
                     dragpoint(i,x,y);
                     break;
                 case 43:
-                    x = wall[i].x - (var_cx-2);
+                    x = wall[i].x - (speed-2);
                     dragpoint(i,x,y);
                     break;
             }
