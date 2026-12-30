@@ -165,7 +165,7 @@ void func_A8688(void)
 void func_A86DC(char *cardname, char *driverdir)
 {
     unsigned short card;
-    unsigned short v2;
+    unsigned short err;
 
     sosDriver.wDriverRate = 22050;
     sosDriver.wDMABufferSize = 8192;
@@ -180,19 +180,19 @@ void func_A86DC(char *cardname, char *driverdir)
         return;
     }
 
-    v2 = sosDIGIDetectInit(driverdir);
-    if (v2)
+    err = sosDIGIDetectInit(driverdir);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         exit(1);
     }
     if (card == 0)
-        v2 = sosDIGIDetectFindFirst(&sosDriver);
+        err = sosDIGIDetectFindFirst(&sosDriver);
     else
-        v2 = sosDIGIDetectFindHardware(card, &sosDriver);
-    if (v2)
+        err = sosDIGIDetectFindHardware(card, &sosDriver);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         sosDIGIDetectUnInit();
         exit(1);
     }
@@ -200,25 +200,25 @@ void func_A86DC(char *cardname, char *driverdir)
     sosDriver.sHardware.wIRQ = blaster[2];
     sosDriver.sHardware.wDMA = blaster[4];
     sosDriver.sHardware.wParam = -1;
-    if (v2)
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         sosDIGIDetectUnInit();
         exit(1);
     }
     sosDIGIDetectUnInit();
     sosDIGIInitSystem(driverdir, 0);
-    v2 = sosDIGIInitDriver(&sosDriver, &sosDriverHandle);
-    if (v2)
+    err = sosDIGIInitDriver(&sosDriver, &sosDriverHandle);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         sosDriverHandle = -1;
         exit(1);
     }
-    v2 = sosTIMERRegisterEvent(120, sosDriver.pfnMixFunction, &sosTimerHandle);
-    if (v2)
+    err = sosTIMERRegisterEvent(120, sosDriver.pfnMixFunction, &sosTimerHandle);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         sosTimerHandle = -1;
         exit(1);
     }
