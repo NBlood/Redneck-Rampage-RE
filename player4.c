@@ -586,7 +586,7 @@ void processinput(short snum)
         }
         if (p->MotoSpeed > 0 && p->on_ground == 1 && (turnl || turnr))
         {
-            short speed, slide_ang, slide_dir, vare0; // vard4, vard8, vardc
+            short speed, slide_ang, slide_dir, dang; // vard4, vard8, vardc, vare0
             speed = p->MotoSpeed;
             slide_ang = p->ang;
             if (turnl)
@@ -594,21 +594,21 @@ void processinput(short snum)
             else
                 slide_dir = 10;
             if (slide_dir < 0)
-                vare0 = 350;
+                dang = 350;
             else
-                vare0 = -350;
+                dang = -350;
             speed <<= 2;
             if (p->MotoDoBump)
             {
                 p->posxv += (speed>>6)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
                 p->posyv += (speed>>6)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
-                p->ang = (slide_ang-(vare0>>5))&2047;
+                p->ang = (slide_ang-(dang>>5))&2047;
             }
             else
             {
                 p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
                 p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
-                p->ang = (slide_ang-(vare0>>6))&2047;
+                p->ang = (slide_ang-(dang>>6))&2047;
             }
         }
         if (p->NotOnWater)
