@@ -3,10 +3,10 @@
 #define dword_1DC1CC dword_b
 #define dword_1DC1D0 dword_c
 #define dword_1DC1D4 dword_d
-#define dword_1DC1D8 dword_e
 
 char* lut0; // dword_1DC1C8
-char* dword_1DC1CC, * dword_1DC1D0, * dword_1DC1D4, * dword_1DC1D8;
+char* dword_1DC1CC, * dword_1DC1D0, * dword_1DC1D4;
+char* lut8_store; // dword_1DC1D8
 signed char byte_11A3E0[] = {
     0, 0, 1, 1, 1, 32, 16, 24, 12, 12, 12, 24, 24, 24, 32,
     32, 32, 32, 0, 0, 0, 0, 0, 0, 0, 0
@@ -25,7 +25,7 @@ void sub_86730(short unk)
         dword_1DC1CC = palookup[30];
         dword_1DC1D0 = palookup[33];
         dword_1DC1D4 = palookup[23];
-        dword_1DC1D8 = palookup[8];
+        lut8_store = palookup[8];
         for (i = 0; i < 256; i++)
         {
             table[i] = i;
@@ -39,7 +39,7 @@ void sub_86730(short unk)
         palookup[30] = dword_1DC1CC;
         palookup[33] = dword_1DC1D0;
         palookup[23] = dword_1DC1D4;
-        palookup[8] = dword_1DC1D8;
+        palookup[8] = lut8_store;
     }
     else if (unk == 2)
     {
