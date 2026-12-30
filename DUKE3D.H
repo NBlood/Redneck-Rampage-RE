@@ -374,11 +374,11 @@ typedef struct player_struct
     long player_par,visibility;
     long bobcounter,weapon_sway;
     long pals_time,randomflamex,crack_time;
-    long at280; // stairs
+    long stairs; // at280
     short fogtype; // unused
-    long at286, at28a; // noisepos
-    short at28e; // donoise
-    long at290; // noiseradius
+    long noise_x, noise_y; // at286, at28a
+    short make_noise; // at28e
+    long noise_radius; // at290
 
     short ang,oang,angvel,cursectnum,look_ang,last_extra;
     short ammo_amount[MAX_WEAPONS],wackedbyactor,frag,fraggedself;
@@ -423,34 +423,34 @@ typedef struct player_struct
     short max_actors_killed,actors_killed;
     char return_to_center;
     short keys[5];
-    short at57c; // hbomb_time
-    long at57e; // hbomb_offset
+    short hbomb_time; // at57c
+    long hbomb_offset; // at57e
     long at582; // unused ?
     short drunkang, eatang, drink_amt, eat;
-    long at58e, at592; // drunk, eat timer
-    char at596, at597, at598, at599, at59a; // justdrunk, justeat, unused, shotstate[2]
-    short at59b, at59d; // recoil, yehaa
+    long drink_timer, eat_timer; // at58e, at592
+    char drink_changed, eat_changed, drunk, shotgun_state0, shotgun_state1; // at596, at597, at598, at599, at59a
+    short recoil, yehaa_timer; // at59b, at59d
 #ifdef RRRA
     long OnMotorcycle;
     long MotoOnGround;
-    long raat5b5;
-    long raat5b9;
+    long MotoDoBump; // raat5b5
+    long MotoUnderwater; // raat5b9
     short MotoSpeed;
     short TiltStatus;
-    short raat5c1;
+    short MotoDrink; // raat5c1
     short VBumpTarget;
     short VBumpNow;
-    long raat5c7;
+    long MotoBumpFast; // raat5c7
     short TurbCount;
-    short raat5cd;
-    short raat5cf;
-    long OnBoat, NotOnWater, raat5d9, raat5dd, raat5e1, SeaSick, nocheat, DrugMode;
-    short raat5f1, raat5f3, raat5f5;
-    long raat5f7;
+    short MotoOnMud; // raat5cd
+    short MotoOnOil; // raat5cf
+    long OnBoat, NotOnWater, ShowDebugInfo, SeaSickStat, raat5e1, SeaSick, nocheat, DrugMode; // raat5d9, raat5dd
+    short DrugStat0, DrugStat1, DrugStat2; // raat5f1, raat5f3, raat5f5
+    long DrugAspect; // raat5f7
     short SlotWin;
-    long raat5fd, raat601;
-    short raat605, raat607, raat609;
-    long raat60b;
+    long UfoSpawnMinion, PistonSound; // raat5fd, raat601
+    short ChickenWeaponTimer, ChangeEnemySize, LevelEndTimer; // raat605, raat607, raat609
+    long Lotag800Kill; // raat60b
 #endif
 };
 
@@ -666,11 +666,11 @@ extern short cddrives;
 #ifdef RRRA
 extern long WindTime;
 extern long WindDir;
-extern short word_119BD8;
-extern short word_119BDA;
-extern short word_119BDC;
+extern short FakeBubbaCnt;
+extern short MamaSpawnCnt;
+extern short BanjoSong;
 extern short BellTime;
-extern short word_119BE0;
-extern short word_119BE2;
-extern short word_119BE4;
+extern short BellSprite;
+extern short RAendLevel;
+extern short RAendEpisode;
 #endif

@@ -544,7 +544,7 @@ void readsavenames(void)
 */
 
 #ifdef RRRA
-void func_A85B0(unsigned short a1, unsigned short a2, unsigned short a3);
+void setblaster(unsigned short port, unsigned short irq, unsigned short dma);
 #endif
 
 void CONFIG_ReadSetup( void )
@@ -654,9 +654,9 @@ void CONFIG_ReadSetup( void )
    ReverseStereo = dummy;
 #ifdef RRRA
    if (FXDevice == SoundBlaster)
-       func_A85B0(BlasterConfig.Address, BlasterConfig.Interrupt, BlasterConfig.Dma8);
+       setblaster(BlasterConfig.Address, BlasterConfig.Interrupt, BlasterConfig.Dma8);
    else
-       func_A85B0(BlasterConfig.Address, BlasterConfig.Interrupt, BlasterConfig.Dma16);
+       setblaster(BlasterConfig.Address, BlasterConfig.Interrupt, BlasterConfig.Dma16);
 #endif
 
    SCRIPT_GetNumber( scripthandle, "Controls","ControllerType",&ControllerType);

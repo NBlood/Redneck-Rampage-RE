@@ -181,12 +181,12 @@ short chickenplant, thunderon, ufospawn, ufocnt, cdon, hulkspawn;
 #ifdef RRRA
 long WindTime = 0;
 long WindDir = 0;
-short word_119BD8 = 0;
-short word_119BDA = 0;
-short word_119BDC = 0;
+short FakeBubbaCnt = 0; // word_119BD8
+short MamaSpawnCnt = 0; // word_119BDA
+short BanjoSong = 0; // word_119BDC
 short BellTime = 0;
-short word_119BE0 = 0;
-short word_119BE2 = 0;
-short word_119BE4 = 0;
+short BellSprite = 0; // word_119BE0
+short RAendLevel = 0; // word_119BE2
+short RAendEpisode = 0; // word_119BE4
 #endif
 //long wupass = 0;

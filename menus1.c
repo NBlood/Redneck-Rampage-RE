@@ -436,12 +436,12 @@ loadplayer(signed char spot)
 #ifdef RRRA
      kdfread(&WindTime,4,1,fil);
      kdfread(&WindDir,4,1,fil);
-     kdfread(&word_119BD8,2,1,fil);
-     kdfread(&word_119BDA,2,1,fil);
+     kdfread(&FakeBubbaCnt,2,1,fil);
+     kdfread(&MamaSpawnCnt,2,1,fil);
      if (ps[myconnectindex].fogtype > 1)
-         sub_86730(ps[myconnectindex].fogtype);
+         setfog(ps[myconnectindex].fogtype);
      else if (ps[myconnectindex].fogtype == 0)
-         sub_86730(0);
+         setfog(0);
 #endif
 
      kclose(fil);
@@ -771,8 +771,8 @@ saveplayer(signed char spot)
 #ifdef RRRA
      dfwrite(&WindTime,4,1,fil);
      dfwrite(&WindDir,4,1,fil);
-     dfwrite(&word_119BD8,2,1,fil);
-     dfwrite(&word_119BDA,2,1,fil);
+     dfwrite(&FakeBubbaCnt,2,1,fil);
+     dfwrite(&MamaSpawnCnt,2,1,fil);
 #endif
 
          fclose(fil);

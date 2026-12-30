@@ -779,7 +779,7 @@ void movetransports(void)
                             ps[p].oposz = ps[p].posz =
                                 sector[sprite[OW].sectnum].ceilingz+(7<<8);
                             if (ps[p].OnMotorcycle)
-                                ps[p].raat5b9 = 1;
+                                ps[p].MotoUnderwater = 1;
                         }
 
                         if( onfloorz && sectlotag == 2 && ps[p].posz < (sector[sect].ceilingz+(6<<8)) )

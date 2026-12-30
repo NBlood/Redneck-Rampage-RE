@@ -32,9 +32,9 @@ extern short otherp;
 #ifdef RRRA
 extern long WindTime;
 extern long WindDir;
-extern short word_119BD8;
-extern short word_119BDA;
-extern short word_119BDC;
+extern short FakeBubbaCnt;
+extern short MamaSpawnCnt;
+extern short BanjoSong;
 #endif
 
 static short g_i,g_p;
@@ -718,8 +718,8 @@ char parse(void)
             insptr++;
             break;
         case 136:
-            word_119BD8++;
-            switch (word_119BD8)
+            FakeBubbaCnt++;
+            switch (FakeBubbaCnt)
             {
             default:
                 break;
@@ -749,9 +749,9 @@ char parse(void)
             insptr++;
             break;
         case 138:
-            if (word_119BDA)
+            if (MamaSpawnCnt)
             {
-                word_119BDA--;
+                MamaSpawnCnt--;
                 spawn(g_i, RABBIT);
             }
             insptr++;
@@ -764,34 +764,34 @@ char parse(void)
             insptr++;
             break;
         case 143:
-            if (word_119BDC == 0)
+            if (BanjoSong == 0)
             {
                 short rnum = (TRAND&3)+1;
                 if (rnum == 4)
                 {
                     spritesound(262, g_i);
-                    word_119BDC = 262;
+                    BanjoSong = 262;
                 }
                 else if (rnum == 1)
                 {
                     spritesound(272, g_i);
-                    word_119BDC = 272;
+                    BanjoSong = 272;
                 }
                 else if (rnum == 2)
                 {
                     spritesound(273, g_i);
-                    word_119BDC = 273;
+                    BanjoSong = 273;
                 }
                 else
                 {
                     spritesound(273, g_i);
-                    word_119BDC = 273;
+                    BanjoSong = 273;
                 }
             }
             else
             {
-                if (Sound[word_119BDC].num == 0)
-                    spritesound(word_119BDC, g_i);
+                if (Sound[BanjoSong].num == 0)
+                    spritesound(BanjoSong, g_i);
             }
             insptr++;
             break;
@@ -942,7 +942,7 @@ char parse(void)
 #ifdef RRRA
         case 141:
             insptr++;
-            ps[myconnectindex].raat609 = 150;
+            ps[myconnectindex].LevelEndTimer = 150;
             break;
 #endif
         case 119:
@@ -1286,7 +1286,7 @@ char parse(void)
             }
             if (ps[g_p].drink_amt > 100)
                 ps[g_p].drink_amt = 100;
-            ps[g_p].at596 = 1;
+            ps[g_p].drink_changed = 1;
 
             if (sprite[ps[g_p].i].extra >= max_player_health)
             {

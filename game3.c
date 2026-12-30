@@ -832,71 +832,71 @@ void displayrooms(short snum,long smoothratio)
             if (p->DrugMode > 0)
                 if (!(p->gm & MODE_TYPE) && !ud.pause_on)
             {
-                int var_8c;
-                if (p->raat5f1 == 0)
+                int aspect; // var_8c
+                if (p->DrugStat0 == 0)
                 {
-                    p->raat5f3++;
-                    var_8c = oyrepeat + p->raat5f3 * 5000;
-                    if (oyrepeat * 3 < var_8c)
+                    p->DrugStat1++;
+                    aspect = oyrepeat + p->DrugStat1 * 5000;
+                    if (oyrepeat * 3 < aspect)
                     {
                         setaspect(oyrepeat * 3, yxaspect);
-                        p->raat5f7 = oyrepeat * 3;
-                        p->raat5f1 = 2;
+                        p->DrugAspect = oyrepeat * 3;
+                        p->DrugStat0 = 2;
                     }
                     else
                     {
-                        setaspect(var_8c, yxaspect);
-                        p->raat5f7 = var_8c;
+                        setaspect(aspect, yxaspect);
+                        p->DrugAspect = aspect;
                     }
                     setpal(p);
                 }
-                else if (p->raat5f1 == 3)
+                else if (p->DrugStat0 == 3)
                 {
-                    p->raat5f3--;
-                    var_8c = oyrepeat + p->raat5f3 * 5000;
-                    if (var_8c < oyrepeat)
+                    p->DrugStat1--;
+                    aspect = oyrepeat + p->DrugStat1 * 5000;
+                    if (aspect < oyrepeat)
                     {
                         setaspect(oyrepeat, yxaspect);
                         p->DrugMode = 0;
-                        p->raat5f1 = 0;
-                        p->raat5f5 = 0;
-                        p->raat5f3 = 0;
+                        p->DrugStat0 = 0;
+                        p->DrugStat2 = 0;
+                        p->DrugStat1 = 0;
                     }
                     else
                     {
-                        setaspect(var_8c, yxaspect);
-                        p->raat5f7 = var_8c;
+                        setaspect(aspect, yxaspect);
+                        p->DrugAspect = aspect;
                     }
                     setpal(p);
                 }
-                else if (p->raat5f1 == 2)
+                else if (p->DrugStat0 == 2)
                 {
-                    if (p->raat5f5 > 30)
+                    if (p->DrugStat2 > 30)
                     {
-                        p->raat5f1 = 1;
+                        p->DrugStat0 = 1;
                     }
                     else
                     {
-                        p->raat5f5++;
-                        setaspect(oyrepeat * 3 + p->raat5f5 * 500, yxaspect);
-                        p->raat5f7 = oyrepeat * 3 + p->raat5f5 * 500;
+                        p->DrugStat2++;
+                        setaspect(oyrepeat * 3 + p->DrugStat2 * 500, yxaspect);
+                        p->DrugAspect = oyrepeat * 3 + p->DrugStat2 * 500;
                         setpal(p);
                     }
                 }
                 else
                 {
-                    if (p->raat5f5 < 1)
+                    if (p->DrugStat2 < 1)
                     {
-                        p->raat5f1 = 2;
+                        p->DrugStat0 = 2;
                         p->DrugMode--;
                         if (p->DrugMode == 1)
-                            p->raat5f1 = 3;
+                            p->DrugStat0 = 3;
                     }
                     else
                     {
-                        p->raat5f5--;
-                        setaspect(oyrepeat * 3 + p->raat5f5 * 500, yxaspect);
-                        p->raat5f7 = oyrepeat * 3 + p->raat5f5 * 500;
+                        p->DrugStat2--;
+                        setaspect(oyrepeat * 3 + p->DrugStat2 * 500, yxaspect);
+                        p->DrugAspect = oyrepeat * 3 + p->DrugStat2 * 500;
                         setpal(p);
                     }
                 }
@@ -904,7 +904,7 @@ void displayrooms(short snum,long smoothratio)
         }
         else if (p->DrugMode > 0)
         {
-            setaspect(p->raat5f7, yxaspect);
+            setaspect(p->DrugAspect, yxaspect);
             setpal(p);
         }
 #endif

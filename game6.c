@@ -568,10 +568,10 @@ void cheats(void)
                         KB_FlushKeyboardQueue();
                         return;
                     case 35:
-                        if (ps[myconnectindex].raat5d9)
-                            ps[myconnectindex].raat5d9 = 0;
+                        if (ps[myconnectindex].ShowDebugInfo)
+                            ps[myconnectindex].ShowDebugInfo = 0;
                         else
-                            ps[myconnectindex].raat5d9 = 1;
+                            ps[myconnectindex].ShowDebugInfo = 1;
                         ps[myconnectindex].cheat_phase = 0;
                         KB_FlushKeyboardQueue();
                         return;
@@ -607,11 +607,11 @@ void cheats(void)
                     case 39:
                         if (k == 27)
                         {
-                            ps[myconnectindex].raat607 = 2;
+                            ps[myconnectindex].ChangeEnemySize = 2;
                         }
                         else if (k == 39)
                         {
-                            ps[myconnectindex].raat607 = 3;
+                            ps[myconnectindex].ChangeEnemySize = 3;
                         }
                         else
                         {
@@ -675,14 +675,14 @@ void cheats(void)
                         KB_FlushKeyboardQueue();
                         return;
                     case 34:
-                        if (ps[myconnectindex].raat5dd)
+                        if (ps[myconnectindex].SeaSickStat)
                         {
-                            ps[myconnectindex].raat5dd = 0;
+                            ps[myconnectindex].SeaSickStat = 0;
                             FTA(129,&ps[myconnectindex]);
                         }
                         else
                         {
-                            ps[myconnectindex].raat5dd = 1;
+                            ps[myconnectindex].SeaSickStat = 1;
                             FTA(137, &ps[myconnectindex]);
                         }
                         ps[myconnectindex].cheat_phase = 0;

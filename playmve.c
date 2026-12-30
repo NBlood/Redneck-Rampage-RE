@@ -12,8 +12,8 @@ int blaster[7]; // fixme
 int hackvar123;
 
 int dword_11A82C = 0;
-HANDLE dword_11A830 = -1;
-HANDLE dword_11A834 = -1;
+HANDLE sosDriverHandle = -1; // dword_11A830
+HANDLE sosTimerHandle = -1; // dword_11A834
 
 char *cardlist[] = {
     "SB",
@@ -112,38 +112,38 @@ unsigned short cardid[] = {
 int dword_11A940 = 1;
 int dword_11A944 = 1;
 
-void * cdecl func_A8570(unsigned int a1)
+void * cdecl mvealloc(unsigned int size) // func_A8570
 {
-    return malloc(a1);
+    return malloc(size);
 }
 
-void cdecl func_A8594(void* a1)
+void cdecl mvefree(void* ptr) // func_A8594
 {
-    free(a1);
+    free(ptr);
 }
 
-void func_A85B0(unsigned short a1, unsigned short a2, unsigned short a3)
+void setblaster(unsigned short port, unsigned short irq, unsigned short dma) // func_A85B0
 {
-    blaster[0] = a1;
-    blaster[2] = a2;
-    blaster[4] = a3;
+    blaster[0] = port;
+    blaster[2] = irq;
+    blaster[4] = dma;
 }
 
-unsigned short func_A85F0(char *a1)
+unsigned short findcardid(char *cardname) // func_A85F0
 {
     int i;
-    char *vc;
-    int v8;
-    if (!*a1)
+    char *endptr;
+    int num;
+    if (!*cardname)
         return 0xffff;
 
-    v8 = strtol(a1, &vc, 0);
-    if (!*vc)
-        return v8;
+    num = strtol(cardname, &endptr, 0);
+    if (!*endptr)
+        return num;
 
     for (i = 0; i < 44; ++i)
     {
-        if (!strcmpi(a1, cardlist[i]))
+        if (!strcmpi(cardname, cardlist[i]))
         {
             return cardid[i];
         }
@@ -152,7 +152,7 @@ unsigned short func_A85F0(char *a1)
     return 0xffff;
 }
 
-void func_A8688(void)
+void listcards(void) // func_A8688
 {
     int i;
     for (i = 0; i < 44; ++i)
@@ -162,37 +162,37 @@ void func_A8688(void)
     exit(1);
 }
 
-void func_A86DC(char *a1, char *a2)
+void initsound(char *cardname, char *driverdir) // func_A86DC
 {
-    unsigned short v1;
-    unsigned short v2;
+    unsigned short card;
+    unsigned short err;
 
     sosDriver.wDriverRate = 22050;
     sosDriver.wDMABufferSize = 8192;
 
-    v1 = func_A85F0(a1);
+    card = findcardid(cardname);
 
     sosTIMERInitSystem(_TIMER_DOS_RATE, 0);
-    if (v1 == 0xffff)
+    if (card == 0xffff)
     {
-        dword_11A830 = -1;
+        sosDriverHandle = -1;
         MVE_SOS_sndInit(-1);
         return;
     }
 
-    v2 = sosDIGIDetectInit(a2);
-    if (v2)
+    err = sosDIGIDetectInit(driverdir);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         exit(1);
     }
-    if (v1 == 0)
-        v2 = sosDIGIDetectFindFirst(&sosDriver);
+    if (card == 0)
+        err = sosDIGIDetectFindFirst(&sosDriver);
     else
-        v2 = sosDIGIDetectFindHardware(v1, &sosDriver);
-    if (v2)
+        err = sosDIGIDetectFindHardware(card, &sosDriver);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         sosDIGIDetectUnInit();
         exit(1);
     }
@@ -200,95 +200,95 @@ void func_A86DC(char *a1, char *a2)
     sosDriver.sHardware.wIRQ = blaster[2];
     sosDriver.sHardware.wDMA = blaster[4];
     sosDriver.sHardware.wParam = -1;
-    if (v2)
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
+        printf("Error: %s", sosGetErrorString(err));
         sosDIGIDetectUnInit();
         exit(1);
     }
     sosDIGIDetectUnInit();
-    sosDIGIInitSystem(a2, 0);
-    v2 = sosDIGIInitDriver(&sosDriver, &dword_11A830);
-    if (v2)
+    sosDIGIInitSystem(driverdir, 0);
+    err = sosDIGIInitDriver(&sosDriver, &sosDriverHandle);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
-        dword_11A830 = -1;
+        printf("Error: %s", sosGetErrorString(err));
+        sosDriverHandle = -1;
         exit(1);
     }
-    v2 = sosTIMERRegisterEvent(120, sosDriver.pfnMixFunction, &dword_11A834);
-    if (v2)
+    err = sosTIMERRegisterEvent(120, sosDriver.pfnMixFunction, &sosTimerHandle);
+    if (err)
     {
-        printf("Error: %s", sosGetErrorString(v2));
-        dword_11A834 = -1;
+        printf("Error: %s", sosGetErrorString(err));
+        sosTimerHandle = -1;
         exit(1);
     }
-    MVE_SOS_sndInit(dword_11A830);
+    MVE_SOS_sndInit(sosDriverHandle);
 }
 
-void func_A88DC(void)
+void uninitsound(void) // func_A88DC
 {
-    if (dword_11A834 != -1)
-        sosTIMERRemoveEvent(dword_11A834);
+    if (sosTimerHandle != -1)
+        sosTIMERRemoveEvent(sosTimerHandle);
     sosTIMERUnInitSystem(0);
-    if (dword_11A830 != -1)
+    if (sosDriverHandle != -1)
     {
-        sosDIGIUnInitDriver(dword_11A830, 1, 1);
+        sosDIGIUnInitDriver(sosDriverHandle, 1, 1);
         sosDIGIUnInitSystem();
     }
 }
 
 
-unsigned int cdecl func_A8930(int a1, void *a2, unsigned int a3)
+unsigned int cdecl mveread(int handle, void *buf, unsigned int count) // func_A8930
 {
-    unsigned int v2;
-    int v1;
-    v1 = _dos_read(a1, a2, a3, &v2);
+    unsigned int bytesread;
+    int err;
+    err = _dos_read(handle, buf, count, &bytesread);
 
-    if (v1 || v2 != a3)
+    if (err || bytesread != count)
         return 0;
     return 1;
 }
 
-int cdecl func_A8984(void)
+int cdecl mvecheckkey(void) // func_A8984
 {
-    static int dword_11A948 = 0;
+    static int poll_count = 0; // dword_11A948
     if (kbhit())
     {
         getch();
         return 1;
     }
-    ++dword_11A948;
+    ++poll_count;
     return 0;
 }
 
 extern int FXDevice;
 
-void playmve(char *a1, char *a2, char a3)
+void playmve(char *filename, char *exepath, char uninit)
 {
-    int v1;
-    int v2;
-    static int dword_11A94C = 0;
-    if (_dos_open(a1, 512, &v1))
+    int handle;
+    int result;
+    static int sound_initialized = 0; // dword_11A94C
+    if (_dos_open(filename, 512, &handle))
         return;
 
     {
         char drive[4];
         char buf[144];
         char dir[132];
-        MVE_memCallbacks(func_A8570, func_A8594);
-        _splitpath(a2, drive, dir, NULL, NULL);
+        MVE_memCallbacks(mvealloc, mvefree);
+        _splitpath(exepath, drive, dir, NULL, NULL);
         strcpy(buf, drive);
         strcat(buf, dir);
 
-        if (!dword_11A94C)
+        if (!sound_initialized)
         {
             switch (FXDevice)
             {
             case 0:
-                func_A86DC("SB", buf);
+                initsound("SB", buf);
                 break;
             case 6:
-                func_A86DC("SB16-16", buf);
+                initsound("SB16-16", buf);
                 break;
             case 1:
             case 2:
@@ -301,22 +301,22 @@ void playmve(char *a1, char *a2, char a3)
             case 10:
             case 11:
             default:
-                func_A86DC("", buf);
+                initsound("", buf);
                 break;
             }
 
-            dword_11A94C = 1;
+            sound_initialized = 1;
         }
     }
 
-    MVE_ioCallbacks(func_A8930);
-    MVE_rmCallbacks(func_A8984);
+    MVE_ioCallbacks(mveread);
+    MVE_rmCallbacks(mvecheckkey);
 
     dword_32D3A0[4] = 0;
 
-    v2 = MVE_RunMovie(v1, -1, -1, 0);
+    result = MVE_RunMovie(handle, -1, -1, 0);
     MVE_ReleaseMem();
-    if (a3)
-        func_A88DC();
-    _dos_close(v1);
+    if (uninit)
+        uninitsound();
+    _dos_close(handle);
 }

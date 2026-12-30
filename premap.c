@@ -59,7 +59,7 @@ void xyzmirror(short i,short wn)
 
 void vscrn(void)
 {
-     long i, j, ss, x1, x2, y1, y2, unk;
+     long i, j, ss, x1, x2, y1, y2, margin;
 
 	 if(ud.screen_size < 0) ud.screen_size = 0;
 	 else if(ud.screen_size > 63) ud.screen_size = 64;
@@ -69,14 +69,14 @@ void vscrn(void)
      if(ud.screen_size == 12)
      {
 	    ss = max(ud.screen_size-10,0);
-        unk = 0;
+        margin = 0;
      }
      else
 	    ss = max(ud.screen_size-8,0);
 
 
      if (ud.screen_size == 12)
-         x1 = scale(unk,xdim,160);
+         x1 = scale(margin,xdim,160);
      else
 	     x1 = scale(ss,xdim,160);
 	 x2 = xdim-x1;
@@ -259,14 +259,14 @@ void resetplayerstats(short snum)
     p->knee_incs         = 0;
     p->jetpack_on        = 0;
     setpal(p);
-    p->at280 = 0;
+    p->stairs = 0;
 #ifndef RRRA
     p->fogtype = 0;
 #endif
-    p->at286 = 0;
-    p->at28a = 0;
-    p->at28e = 0;
-    p->at290 = 0;
+    p->noise_x = 0;
+    p->noise_y = 0;
+    p->make_noise = 0;
+    p->noise_radius = 0;
     if (ud.multimode > 1 && ud.coop != 1)
     {
         p->keys[0] = 1;
@@ -289,19 +289,19 @@ void resetplayerstats(short snum)
     p->eatang = 1647;
     p->drink_amt = 0;
     p->eat = 0;
-    p->at58e = 4096;
-    p->at592 = 4096;
-    p->at596 = 1;
-    p->at597 = 1;
-    p->at598 = 0;
-    p->at599 = 0;
-    p->at59a = 0;
-    p->at57c = 0;
-    p->at57e = 0;
-    p->at59b = 0;
-    p->at59d = 0;
+    p->drink_timer = 4096;
+    p->eat_timer = 4096;
+    p->drink_changed = 1;
+    p->eat_changed = 1;
+    p->drunk = 0;
+    p->shotgun_state0 = 0;
+    p->shotgun_state1 = 0;
+    p->hbomb_time = 0;
+    p->hbomb_offset = 0;
+    p->recoil = 0;
+    p->yehaa_timer = 0;
 #ifdef RRRA
-    p->raat605 = 0;
+    p->ChickenWeaponTimer = 0;
     if (p->OnMotorcycle)
     {
         p->OnMotorcycle = 0;
@@ -309,19 +309,19 @@ void resetplayerstats(short snum)
         p->curr_weapon = RA15_WEAPON;
         checkavailweapon(p);
     }
-    p->raat60b = 0;
-    p->raat5b5 = 0;
+    p->Lotag800Kill = 0;
+    p->MotoDoBump = 0;
     p->MotoOnGround = 1;
-    p->raat5b9 = 0;
+    p->MotoUnderwater = 0;
     p->MotoSpeed = 0;
     p->TiltStatus = 0;
-    p->raat5c1 = 0;
+    p->MotoDrink = 0;
     p->VBumpTarget = 0;
     p->VBumpNow  =0;
-    p->raat5c7 = 0;
+    p->MotoBumpFast = 0;
     p->TurbCount = 0;
-    p->raat5cd = 0;
-    p->raat5cf = 0;
+    p->MotoOnMud = 0;
+    p->MotoOnOil = 0;
     if (p->OnBoat)
     {
         p->OnBoat = 0;
@@ -330,15 +330,15 @@ void resetplayerstats(short snum)
         checkavailweapon(p);
     }
     p->NotOnWater = 0;
-    p->raat5d9 = 0;
+    p->ShowDebugInfo = 0;
     p->SeaSick = 0;
     p->raat5e1 = 0;
     p->nocheat = 0;
     p->DrugMode = 0;
-    p->raat5f1 = 0;
-    p->raat5f3 = 0;
-    p->raat5f5 = 0;
-    p->raat5f7 = 0;
+    p->DrugStat0 = 0;
+    p->DrugStat1 = 0;
+    p->DrugStat2 = 0;
+    p->DrugAspect = 0;
 #endif
     resetlanepics();
 #ifdef RRRA
@@ -393,7 +393,7 @@ void resetweapons(short snum)
         p->ammo_amount[weapon] = 0;
 
 #ifdef RRRA
-    p->raat605 = 0;
+    p->ChickenWeaponTimer = 0;
 #endif
     p->weapon_pos = 6;
     p->kickback_pic = 5;
@@ -414,9 +414,9 @@ void resetweapons(short snum)
     p->holster_weapon = 0;
 #ifdef RRRA
     p->OnMotorcycle = 0;
-    p->raat5b9 = 0;
+    p->MotoUnderwater = 0;
     p->OnBoat = 0;
-    p->raat60b = 0;
+    p->Lotag800Kill = 0;
 #endif
 }
 
@@ -461,17 +461,17 @@ void resetinventory(short snum)
     p->eatang = 1647;
     p->drink_amt = 0;
     p->eat = 0;
-    p->at58e = 0;
-    p->at592 = 0;
-    p->at596 = 1;
-    p->at597 = 1;
-    p->at598 = 0;
-    p->at599 = 0;
-    p->at59a = 0;
-    p->at57c = 0;
-    p->at57e = 0;
-    p->at59b = 0;
-    p->at59d = 0;
+    p->drink_timer = 0;
+    p->eat_timer = 0;
+    p->drink_changed = 1;
+    p->eat_changed = 1;
+    p->drunk = 0;
+    p->shotgun_state0 = 0;
+    p->shotgun_state1 = 0;
+    p->hbomb_time = 0;
+    p->hbomb_offset = 0;
+    p->recoil = 0;
+    p->yehaa_timer = 0;
     resetlanepics();
 
     if (numplayers < 2)
@@ -537,10 +537,10 @@ void resetprestat(short snum,char g)
 #ifdef RRRA
     WindTime = 0;
     WindDir = 0;
-    word_119BD8 = 0;
-    word_119BE2 = 0;
+    FakeBubbaCnt = 0;
+    RAendLevel = 0;
     BellTime = 0;
-    word_119BE0 = 0;
+    BellSprite = 0;
 #endif
 
     numinterpolations = 0;
@@ -560,14 +560,14 @@ void resetprestat(short snum,char g)
     p->timebeforeexit   = 0;
     p->customexitsound  = 0;
 
-    p->at280 = 0;
+    p->stairs = 0;
 #ifndef RRRA
     p->fogtype = 0;
 #endif
-    p->at286 = 131072;
-    p->at28a = 131072;
-    p->at28e = 0;
-    p->at290 = 0;
+    p->noise_x = 131072;
+    p->noise_y = 131072;
+    p->make_noise = 0;
+    p->noise_radius = 0;
 
     if (ud.multimode > 1 && ud.coop != 1)
     {
@@ -591,17 +591,17 @@ void resetprestat(short snum,char g)
     p->eatang = 1647;
     p->drink_amt = 0;
     p->eat = 0;
-    p->at58e = 0;
-    p->at592 = 0;
-    p->at596 = 1;
-    p->at597 = 1;
-    p->at598 = 0;
-    p->at599 = 0;
-    p->at59a = 0;
-    p->at57c = 0;
-    p->at57e = 0;
-    p->at59b = 0;
-    p->at59d = 0;
+    p->drink_timer = 0;
+    p->eat_timer = 0;
+    p->drink_changed = 1;
+    p->eat_changed = 1;
+    p->drunk = 0;
+    p->shotgun_state0 = 0;
+    p->shotgun_state1 = 0;
+    p->hbomb_time = 0;
+    p->hbomb_offset = 0;
+    p->recoil = 0;
+    p->yehaa_timer = 0;
     resetlanepics();
 
     if (numplayers < 2)
@@ -1111,23 +1111,23 @@ void prelevel(char g)
 #endif
 
 #ifdef RRRA
-    sub_86730(0);
+    setfog(0);
     p->fogtype = 0;
-    p->raat5dd = 0;
-    p->raat5fd = 0;
-    p->raat601 = 0;
+    p->SeaSickStat = 0;
+    p->UfoSpawnMinion = 0;
+    p->PistonSound = 0;
     p->SlotWin = 0;
-    p->raat607 = 0;
-    p->raat609 = 0;
-    word_119BDA = 15;
-    word_119BDC = 0;
-    word_119BE2 = 0;
+    p->ChangeEnemySize = 0;
+    p->LevelEndTimer = 0;
+    MamaSpawnCnt = 15;
+    BanjoSong = 0;
+    RAendLevel = 0;
     if (ud.level_number == 3 && ud.volume_number == 0)
-        word_119BDA = 5;
+        MamaSpawnCnt = 5;
     else if (ud.level_number == 2 && ud.volume_number == 1)
-        word_119BDA = 10;
+        MamaSpawnCnt = 10;
     else if (ud.level_number == 6 && ud.volume_number == 1)
-        word_119BDA = 15;
+        MamaSpawnCnt = 15;
     else if (ud.level_number == 4 && ud.volume_number == 1)
         ps[myconnectindex].steroids_amount = 0;
 #endif
@@ -1165,11 +1165,11 @@ void prelevel(char g)
 #ifdef RRRA
     WindTime = 0;
     WindDir = 0;
-    word_119BD8 = 0;
-    word_119BE2 = 0;
-    word_119BDA = 15;
+    FakeBubbaCnt = 0;
+    RAendLevel = 0;
+    MamaSpawnCnt = 15;
     BellTime = 0;
-    word_119BE0 = 0;
+    BellSprite = 0;
 
     for (j = 0; j < MAXSPRITES; j++)
     {
@@ -1870,7 +1870,7 @@ void genspriteremaps(void)
 #ifdef RRRA
     long j, fp;
     signed char look_pos;
-    short unk;
+    short col;
     char* lookfn = "lookup.dat";
     char numl;
     char table[768];
@@ -1880,7 +1880,7 @@ void genspriteremaps(void)
     char *lookfn = "lookup.dat";
     char numl;
     char table[768];
-    short unk;
+    short col;
 #endif
 
     fp = kopen4load(lookfn,loadfromgrouponly);
@@ -1928,11 +1928,11 @@ void genspriteremaps(void)
 #ifdef RRRA
     makepalookup(105,table,0,0,0,1);
 #endif
-    unk = 63;
+    col = 63;
     for (j = 64; j < 80; j++)
     {
-        unk--;
-        table[j] = unk;
+        col--;
+        table[j] = col;
         table[j + 16] = j - 24;
     }
     table[80] = 80;

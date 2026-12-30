@@ -238,13 +238,13 @@ short spawn( short j, short pn )
             case RRTILE7936:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                sub_86730(2);
+                setfog(2);
                 ps[screenpeek].fogtype = 2;
                 break;
             case RRTILE6144:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                ps[screenpeek].raat5dd = 1;
+                ps[screenpeek].SeaSickStat = 1;
                 break;
             case RRTILE8448:
                 sp->lotag = 1;
@@ -262,12 +262,12 @@ short spawn( short j, short pn )
             case RRTILE8192:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                ps[screenpeek].raat5fd = 1;
+                ps[screenpeek].UfoSpawnMinion = 1;
                 break;
             case RRTILE8193:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                ps[screenpeek].raat601 = 1;
+                ps[screenpeek].PistonSound = 1;
                 break;
             case RRTILE8165:
                 sp->lotag = 1;
@@ -1175,7 +1175,7 @@ short spawn( short j, short pn )
                         sp->yrepeat = 16;
                         sp->clipdist = mulscale7(sp->xrepeat,tilesizx[sp->picnum]);
 #ifdef RRRA
-                        if (ps[screenpeek].raat5fd)
+                        if (ps[screenpeek].UfoSpawnMinion)
                             sp->pal = 8;
 #endif
                         break;

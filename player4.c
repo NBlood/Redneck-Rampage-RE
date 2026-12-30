@@ -40,7 +40,7 @@ extern short fakejval;
 
 void processinput(short snum)
 {
-    long j, i, k, doubvel, fz, cz, hz, lz, truefdist, x, y, var60;
+    long j, i, k, doubvel, fz, cz, hz, lz, truefdist, x, y, sprite_num; // var60
     char shrunk;
     unsigned long sb_snum;
     short psect, psectlotag,*kb, tempsect, pi;
@@ -71,25 +71,25 @@ void processinput(short snum)
 #ifdef RRRA
     if (p->OnMotorcycle && s->extra > 0)
     {
-        int var64, var68, var6c, var70, var74, var78, var7c, var80;
-        short var84;
+        int brake, accel, reverse, left_key, turnl, right_key, turnr, reversing; // var64, var68, var6c, var70, var74, var78, var7c, var80
+        short ch; // var84
         if (p->MotoSpeed < 0)
             p->MotoSpeed = 0;
         if (sb_snum & 2)
         {
-            var64 = 1;
+            brake = 1;
             sb_snum &= ~2;
         }
         else
-            var64 = 0;
+            brake = 0;
 
         if (sb_snum & 1)
         {
-            var68 = 1;
+            accel = 1;
             sb_snum &= ~1;
             if (p->on_ground)
             {
-                if (p->MotoSpeed == 0 && var64)
+                if (p->MotoSpeed == 0 && brake)
                 {
                     if (Sound[187].num == 0)
                         spritesound(187,pi);
@@ -112,7 +112,7 @@ void processinput(short snum)
         }
         else
         {
-            var68 = 0;
+            accel = 0;
             if (Sound[214].num > 0)
             {
                 stopsound(Sound[214].num);
@@ -130,69 +130,69 @@ void processinput(short snum)
         }
         if (sb_snum & 8)
         {
-            var6c = 1;
+            reverse = 1;
             sb_snum &= ~8;
         }
         else
-            var6c = 0;
+            reverse = 0;
         if (sb_snum & 16)
         {
-            var70 = 1;
-            var74 = 1;
+            left_key = 1;
+            turnl = 1;
             sb_snum &= ~16;
         }
         else
         {
-            var70 = 0;
-            var74 = 0;
+            left_key = 0;
+            turnl = 0;
         }
         if (sb_snum & 64)
         {
-            var78 = 1;
-            var7c = 1;
+            right_key = 1;
+            turnr = 1;
             sb_snum &= ~64;
         }
         else
         {
-            var78 = 0;
-            var7c = 0;
+            right_key = 0;
+            turnr = 0;
         }
-        var80 = 0;
-        if (p->drink_amt > 88 && p->raat5c1 == 0)
+        reversing = 0;
+        if (p->drink_amt > 88 && p->MotoDrink == 0)
         {
-            var84 = TRAND & 63;
-            if (var84 == 1)
-                p->raat5c1 = -10;
-            else if (var84 == 2)
-                p->raat5c1 = 10;
+            ch = TRAND & 63;
+            if (ch == 1)
+                p->MotoDrink = -10;
+            else if (ch == 2)
+                p->MotoDrink = 10;
         }
-        else if (p->drink_amt > 99 && p->raat5c1 == 0)
+        else if (p->drink_amt > 99 && p->MotoDrink == 0)
         {
-            var84 = TRAND & 31;
-            if (var84 == 1)
-                p->raat5c1 = -20;
-            else if (var84 == 2)
-                p->raat5c1 = 20;
+            ch = TRAND & 31;
+            if (ch == 1)
+                p->MotoDrink = -20;
+            else if (ch == 2)
+                p->MotoDrink = 20;
         }
         if (p->on_ground == 1)
         {
-            if (var64 && p->MotoSpeed > 0)
+            if (brake && p->MotoSpeed > 0)
             {
-                if (p->raat5cf)
+                if (p->MotoOnOil)
                     p->MotoSpeed -= 2;
                 else
                     p->MotoSpeed -= 4;
                 if (p->MotoSpeed < 0)
                     p->MotoSpeed = 0;
                 p->VBumpTarget = -30;
-                p->raat5b5 = 1;
+                p->MotoDoBump = 1;
             }
-            else if (var68 && !var64)
+            else if (accel && !brake)
             {
                 if (p->MotoSpeed < 40)
                 {
                     p->VBumpTarget = 70;
-                    p->raat5c7 = 1;
+                    p->MotoBumpFast = 1;
                 }
                 p->MotoSpeed += 2;
                 if (p->MotoSpeed > 120)
@@ -203,19 +203,19 @@ void processinput(short snum)
             }
             else if (p->MotoSpeed > 0)
                 p->MotoSpeed--;
-            if (p->raat5b5 && (!var64 || p->MotoSpeed == 0))
+            if (p->MotoDoBump && (!brake || p->MotoSpeed == 0))
             {
                 p->VBumpTarget = 0;
-                p->raat5b5 = 0;
+                p->MotoDoBump = 0;
             }
-            if (var6c && p->MotoSpeed <= 0 && !var64)
+            if (reverse && p->MotoSpeed <= 0 && !brake)
             {
-                int var88;
+                int swap; // var88
                 p->MotoSpeed = -15;
-                var88 = var7c;
-                var7c = var74;
-                var74 = var88;
-                var80 = 1;
+                swap = turnr;
+                turnr = turnl;
+                turnl = swap;
+                reversing = 1;
             }
         }
         if (p->MotoSpeed != 0 && p->on_ground == 1)
@@ -223,15 +223,15 @@ void processinput(short snum)
             if (!p->VBumpNow)
                 if ((TRAND & 3) == 2)
                     p->VBumpTarget = (p->MotoSpeed>>4)*((TRAND&7)-4);
-            if (var74 || p->raat5c1 < 0)
+            if (turnl || p->MotoDrink < 0)
             {
-                if (p->raat5c1 < 0)
-                    p->raat5c1++;
+                if (p->MotoDrink < 0)
+                    p->MotoDrink++;
             }
-            else if (var7c || p->raat5c1 > 0)
+            else if (turnr || p->MotoDrink > 0)
             {
-                if (p->raat5c1 > 0)
-                    p->raat5c1--;
+                if (p->MotoDrink > 0)
+                    p->MotoDrink--;
             }
         }
         if (p->TurbCount)
@@ -247,12 +247,12 @@ void processinput(short snum)
             {
                 p->horiz = 100+((TRAND&15)-7);
                 p->TurbCount--;
-                p->raat5c1 = (TRAND&3)-2;
+                p->MotoDrink = (TRAND&3)-2;
             }
         }
         else if (p->VBumpTarget > p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow += 6;
             else
                 p->VBumpNow++;
@@ -262,7 +262,7 @@ void processinput(short snum)
         }
         else if (p->VBumpTarget < p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow -= 6;
             else
                 p->VBumpNow--;
@@ -273,84 +273,84 @@ void processinput(short snum)
         else
         {
             p->VBumpTarget = 0;
-            p->raat5c7 = 0;
+            p->MotoBumpFast = 0;
         }
-        if (p->MotoSpeed >= 20 && p->on_ground == 1 && (var74 || var7c))
+        if (p->MotoSpeed >= 20 && p->on_ground == 1 && (turnl || turnr))
         {
-            short var8c, var90, var94, var98;
-            var8c = p->MotoSpeed;
-            var90 = p->ang;
-            if (var74)
-                var94 = -10;
+            short speed, slide_ang, slide_dir, dang; // var8c, var90, var94, var98
+            speed = p->MotoSpeed;
+            slide_ang = p->ang;
+            if (turnl)
+                slide_dir = -10;
             else
-                var94 = 10;
-            if (var94 < 0)
-                var98 = 350;
+                slide_dir = 10;
+            if (slide_dir < 0)
+                dang = 350;
             else
-                var98 = -350;
-            if (p->raat5cd || p->raat5cf || !p->NotOnWater)
+                dang = -350;
+            if (p->MotoOnMud || p->MotoOnOil || !p->NotOnWater)
             {
-                if (p->raat5cf)
-                    var8c <<= 3;
+                if (p->MotoOnOil)
+                    speed <<= 3;
                 else
-                    var8c <<= 2;
-                if (p->raat5b5)
+                    speed <<= 2;
+                if (p->MotoDoBump)
                 {
-                    p->posxv += (var8c>>5)*(sintable[(var90+512+var94*-51)&2047]<<4);
-                    p->posyv += (var8c>>5)*(sintable[(var90+var94*-51)&2047]<<4);
-                    p->ang = (var90-(var98>>2))&2047;
+                    p->posxv += (speed>>5)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>5)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
+                    p->ang = (slide_ang-(dang>>2))&2047;
                 }
                 else
                 {
-                    p->posxv += (var8c>>7)*(sintable[(var90+512+var94*-51)&2047]<<4);
-                    p->posyv += (var8c>>7)*(sintable[(var90+var94*-51)&2047]<<4);
-                    p->ang = (var90-(var98>>6))&2047;
+                    p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
+                    p->ang = (slide_ang-(dang>>6))&2047;
                 }
-                p->raat5cd = 0;
-                p->raat5cf = 0;
+                p->MotoOnMud = 0;
+                p->MotoOnOil = 0;
             }
             else
             {
-                if (p->raat5b5)
+                if (p->MotoDoBump)
                 {
-                    p->posxv += (var8c>>5)*(sintable[(var90+512+var94*-51)&2047]<<4);
-                    p->posyv += (var8c>>5)*(sintable[(var90+var94*-51)&2047]<<4);
-                    p->ang = (var90-(var98>>4))&2047;
+                    p->posxv += (speed>>5)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>5)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
+                    p->ang = (slide_ang-(dang>>4))&2047;
                     if (Sound[220].num == 0)
                         spritesound(220,p->i);
                 }
                 else
                 {
-                    p->posxv += (var8c>>7)*(sintable[(var90+512+var94*-51)&2047]<<4);
-                    p->posyv += (var8c>>7)*(sintable[(var90+var94*-51)&2047]<<4);
-                    p->ang = (var90-(var98>>7))&2047;
+                    p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                    p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
+                    p->ang = (slide_ang-(dang>>7))&2047;
                 }
             }
         }
-        else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->raat5cd || p->raat5cf))
+        else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->MotoOnMud || p->MotoOnOil))
         {
-            short var9c, vara0, vara4, vara8;
-            var9c = p->MotoSpeed;
-            vara0 = p->ang;
-            var84 = TRAND&1;
-            if (var84 == 0)
-                vara4 = -10;
-            else if (var84 == 1)
-                vara4 = 10;
-            if (p->raat5cf)
-                var9c *= 10;
+            short speed, drift_ang, drift_dir; // var9c, vara0, vara4, vara8
+            speed = p->MotoSpeed;
+            drift_ang = p->ang;
+            ch = TRAND&1;
+            if (ch == 0)
+                drift_dir = -10;
+            else if (ch == 1)
+                drift_dir = 10;
+            if (p->MotoOnOil)
+                speed *= 10;
             else
-                var9c *= 5;
-            p->posxv += (var9c>>7)*(sintable[(vara0+512+vara4*-51)&2047]<<4);
-            p->posyv += (var9c>>7)*(sintable[(vara0+vara4*-51)&2047]<<4);
+                speed *= 5;
+            p->posxv += (speed>>7)*(sintable[(drift_ang+512+drift_dir*-51)&2047]<<4);
+            p->posyv += (speed>>7)*(sintable[(drift_ang+drift_dir*-51)&2047]<<4);
         }
-        p->raat5cd = 0;
-        p->raat5cf = 0;
+        p->MotoOnMud = 0;
+        p->MotoOnOil = 0;
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int vara8, varac, varb0, varb4, varb8, varbc, varc0, varc4, varc8;
-        short varcc;
+        int slow, accel, brake, reverse, left_key, turnl, right_key, turnr, reversing; // vara8, varac, varb0, varb4, varb8, varbc, varc0, varc4, varc8
+        short ch; // varcc
         if (p->NotOnWater)
         {
             if (p->MotoSpeed > 0)
@@ -368,17 +368,17 @@ void processinput(short snum)
             p->MotoSpeed = 0;
         if ((sb_snum&2) && (sb_snum&1))
         {
-            vara8 = 1;
-            varac = 0;
+            slow = 1;
+            accel = 0;
             sb_snum &= ~1;
-            varb0 = 0;
+            brake = 0;
             sb_snum &= ~2;
         }
         else
-            vara8 = 0;
+            slow = 0;
         if (sb_snum & 1)
         {
-            varac = 1;
+            accel = 1;
             sb_snum &= ~1;
             if (p->MotoSpeed == 0 && Sound[89].num == 0)
             {
@@ -393,7 +393,7 @@ void processinput(short snum)
         }
         else
         {
-            varac = 0;
+            accel = 0;
             if (Sound[89].num > 0)
             {
                 stopsound(Sound[89].num);
@@ -411,66 +411,66 @@ void processinput(short snum)
         }
         if (sb_snum & 2)
         {
-            varb0 = 1;
+            brake = 1;
             sb_snum &= ~2;
         }
         else
-            varb0 = 0;
+            brake = 0;
         if (sb_snum & 8)
         {
-            varb4 = 1;
+            reverse = 1;
             sb_snum &= ~8;
         }
-        else varb4 = 0;
+        else reverse = 0;
         if (sb_snum & 16)
         {
-            varb8 = 1;
-            varbc = 1;
+            left_key = 1;
+            turnl = 1;
             sb_snum &= ~16;
             if (Sound[91].num == 0 && p->MotoSpeed > 30 && !p->NotOnWater)
                 spritesound(91,pi);
         }
         else
         {
-            varb8 = 0;
-            varbc = 0;
+            left_key = 0;
+            turnl = 0;
         }
         if (sb_snum & 64)
         {
-            varc0 = 1;
-            varc4 = 1;
+            right_key = 1;
+            turnr = 1;
             sb_snum &= ~64;
             if (Sound[91].num == 0 && p->MotoSpeed > 30 && !p->NotOnWater)
                 spritesound(91,pi);
         }
         else
         {
-            varc0 = 0;
-            varc4 = 0;
+            right_key = 0;
+            turnr = 0;
         }
-        varc8 = 0;
+        reversing = 0;
         if (!p->NotOnWater)
         {
-            if (p->drink_amt > 88 && p->raat5c1 == 0)
+            if (p->drink_amt > 88 && p->MotoDrink == 0)
             {
-                varcc = TRAND & 63;
-                if (varcc == 1)
-                    p->raat5c1 = -10;
-                else if (varcc == 2)
-                    p->raat5c1 = 10;
+                ch = TRAND & 63;
+                if (ch == 1)
+                    p->MotoDrink = -10;
+                else if (ch == 2)
+                    p->MotoDrink = 10;
             }
-            else if (p->drink_amt > 99 && p->raat5c1 == 0)
+            else if (p->drink_amt > 99 && p->MotoDrink == 0)
             {
-                varcc = TRAND & 31;
-                if (varcc == 1)
-                    p->raat5c1 = -20;
-                else if (varcc == 2)
-                    p->raat5c1 = 20;
+                ch = TRAND & 31;
+                if (ch == 1)
+                    p->MotoDrink = -20;
+                else if (ch == 2)
+                    p->MotoDrink = 20;
             }
         }
         if (p->on_ground == 1)
         {
-            if (vara8)
+            if (slow)
             {
                 if (p->MotoSpeed <= 25)
                 {
@@ -484,24 +484,24 @@ void processinput(short snum)
                     if (p->MotoSpeed < 0)
                         p->MotoSpeed = 0;
                     p->VBumpTarget = 30;
-                    p->raat5b5 = 1;
+                    p->MotoDoBump = 1;
                 }
             }
-            else if (varb0 && p->MotoSpeed > 0)
+            else if (brake && p->MotoSpeed > 0)
             {
                 p->MotoSpeed -= 2;
                 if (p->MotoSpeed < 0)
                     p->MotoSpeed = 0;
                 p->VBumpTarget = 30;
-                p->raat5b5 = 1;
+                p->MotoDoBump = 1;
             }
-            else if (varac)
+            else if (accel)
             {
                 if (p->MotoSpeed < 40)
                     if (!p->NotOnWater)
                     {
                         p->VBumpTarget = -30;
-                        p->raat5c7 = 1;
+                        p->MotoBumpFast = 1;
                     }
                 p->MotoSpeed++;
                 if (p->MotoSpeed > 120)
@@ -509,22 +509,22 @@ void processinput(short snum)
             }
             else if (p->MotoSpeed > 0)
                 p->MotoSpeed--;
-            if (p->raat5b5 && (!varb0 || p->MotoSpeed == 0))
+            if (p->MotoDoBump && (!brake || p->MotoSpeed == 0))
             {
                 p->VBumpTarget = 0;
-                p->raat5b5 = 0;
+                p->MotoDoBump = 0;
             }
-            if (varb4 && p->MotoSpeed == 0 && !varb0)
+            if (reverse && p->MotoSpeed == 0 && !brake)
             {
-                int vard0;
+                int swap; // vard0
                 if (!p->NotOnWater)
                     p->MotoSpeed = -25;
                 else
                     p->MotoSpeed = -20;
-                vard0 = varc4;
-                varc4 = varbc;
-                varbc = vard0;
-                varc8 = 1;
+                swap = turnr;
+                turnr = turnl;
+                turnl = swap;
+                reversing = 1;
             }
         }
         if (p->MotoSpeed != 0 && p->on_ground == 1)
@@ -532,15 +532,15 @@ void processinput(short snum)
             if (!p->VBumpNow)
                 if ((TRAND & 15) == 14)
                     p->VBumpTarget = (p->MotoSpeed>>4)*((TRAND&3)-2);
-            if (varbc || p->raat5c1 < 0)
+            if (turnl || p->MotoDrink < 0)
             {
-                if (p->raat5c1 < 0)
-                    p->raat5c1++;
+                if (p->MotoDrink < 0)
+                    p->MotoDrink++;
             }
-            else if (varc4 || p->raat5c1 > 0)
+            else if (turnr || p->MotoDrink > 0)
             {
-                if (p->raat5c1 > 0)
-                    p->raat5c1--;
+                if (p->MotoDrink > 0)
+                    p->MotoDrink--;
             }
         }
         if (p->TurbCount)
@@ -556,12 +556,12 @@ void processinput(short snum)
             {
                 p->horiz = 100+((TRAND&15)-7);
                 p->TurbCount--;
-                p->raat5c1 = (TRAND&3)-2;
+                p->MotoDrink = (TRAND&3)-2;
             }
         }
         else if (p->VBumpTarget > p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow += 6;
             else
                 p->VBumpNow++;
@@ -571,7 +571,7 @@ void processinput(short snum)
         }
         else if (p->VBumpTarget < p->VBumpNow)
         {
-            if (p->raat5c7)
+            if (p->MotoBumpFast)
                 p->VBumpNow -= 6;
             else
                 p->VBumpNow--;
@@ -582,33 +582,33 @@ void processinput(short snum)
         else
         {
             p->VBumpTarget = 0;
-            p->raat5c7 = 0;
+            p->MotoBumpFast = 0;
         }
-        if (p->MotoSpeed > 0 && p->on_ground == 1 && (varbc || varc4))
+        if (p->MotoSpeed > 0 && p->on_ground == 1 && (turnl || turnr))
         {
-            short vard4, vard8, vardc, vare0;
-            vard4 = p->MotoSpeed;
-            vard8 = p->ang;
-            if (varbc)
-                vardc = -10;
+            short speed, slide_ang, slide_dir, dang; // vard4, vard8, vardc, vare0
+            speed = p->MotoSpeed;
+            slide_ang = p->ang;
+            if (turnl)
+                slide_dir = -10;
             else
-                vardc = 10;
-            if (vardc < 0)
-                vare0 = 350;
+                slide_dir = 10;
+            if (slide_dir < 0)
+                dang = 350;
             else
-                vare0 = -350;
-            vard4 <<= 2;
-            if (p->raat5b5)
+                dang = -350;
+            speed <<= 2;
+            if (p->MotoDoBump)
             {
-                p->posxv += (vard4>>6)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
-                p->posyv += (vard4>>6)*(sintable[(vard8+vardc*-51)&2047]<<4);
-                p->ang = (vard8-(vare0>>5))&2047;
+                p->posxv += (speed>>6)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                p->posyv += (speed>>6)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
+                p->ang = (slide_ang-(dang>>5))&2047;
             }
             else
             {
-                p->posxv += (vard4>>7)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
-                p->posyv += (vard4>>7)*(sintable[(vard8+vardc*-51)&2047]<<4);
-                p->ang = (vard8-(vare0>>6))&2047;
+                p->posxv += (speed>>7)*(sintable[(slide_ang+512+slide_dir*-51)&2047]<<4);
+                p->posyv += (speed>>7)*(sintable[(slide_ang+slide_dir*-51)&2047]<<4);
+                p->ang = (slide_ang-(dang>>6))&2047;
             }
         }
         if (p->NotOnWater)
@@ -709,9 +709,9 @@ void processinput(short snum)
         }
         if (sprite[hz].picnum == RRTILE3587)
         {
-            if (!p->at280)
+            if (!p->stairs)
             {
-                p->at280 = 10;
+                p->stairs = 10;
 #ifdef RRRA
                 if ((sb_snum & 1) && !p->OnMotorcycle)
 #else
@@ -723,7 +723,7 @@ void processinput(short snum)
                 }
             }
             else
-                p->at280--;
+                p->stairs--;
         }
     }
 
@@ -732,7 +732,7 @@ void processinput(short snum)
         j = lz&(MAXSPRITES-1);
 
 #ifdef RRRA
-        var60 = j&(MAXSPRITES-1);
+        sprite_num = j&(MAXSPRITES-1);
 #endif
 
         if( (sprite[j].cstat&33) == 33 )
@@ -743,18 +743,18 @@ void processinput(short snum)
         }
 #ifdef RRRA
         if (p->OnMotorcycle)
-            if (badguy(&sprite[var60]))
+            if (badguy(&sprite[sprite_num]))
             {
-                hittype[var60].picnum = MOTOHIT;
-                hittype[var60].extra = 2+(p->MotoSpeed>>1);
+                hittype[sprite_num].picnum = MOTOHIT;
+                hittype[sprite_num].extra = 2+(p->MotoSpeed>>1);
                 p->MotoSpeed -= p->MotoSpeed>>4;
             }
         if (p->OnBoat)
         {
-            if (badguy(&sprite[var60]))
+            if (badguy(&sprite[sprite_num]))
             {
-                hittype[var60].picnum = MOTOHIT;
-                hittype[var60].extra = 2+(p->MotoSpeed>>1);
+                hittype[sprite_num].picnum = MOTOHIT;
+                hittype[sprite_num].extra = 2+(p->MotoSpeed>>1);
                 p->MotoSpeed -= p->MotoSpeed>>4;
             }
         }
@@ -767,9 +767,9 @@ void processinput(short snum)
         }
         if (sprite[j].picnum == RRTILE3587)
         {
-            if (!p->at280)
+            if (!p->stairs)
             {
-                p->at280 = 10;
+                p->stairs = 10;
 #ifdef RRRA
                 if ((sb_snum & 2) && !p->OnMotorcycle)
 #else
@@ -782,7 +782,7 @@ void processinput(short snum)
                 }
             }
             else
-                p->at280--;
+                p->stairs--;
         }
         else if (sprite[j].picnum == TOILET || sprite[j].picnum == RRTILE2121)
         {
@@ -1195,7 +1195,7 @@ void processinput(short snum)
         else
             stopsound(432);
     }
-    if (p->raat5dd)
+    if (p->SeaSickStat)
     {
         p->pycount += 32;
         p->pycount &= 2047;
@@ -1387,7 +1387,7 @@ void processinput(short snum)
                     if (p->MotoOnGround)
                     {
                         p->VBumpTarget = 80;
-                        p->raat5c7 = 1;
+                        p->MotoBumpFast = 1;
                         p->poszv -= gc*(p->MotoSpeed>>4);
                         p->MotoOnGround = 0;
                         if (Sound[188].num > 0)
@@ -1776,14 +1776,14 @@ void processinput(short snum)
         {
             if (p->OnMotorcycle)
                 if (p->on_ground)
-                    p->raat5cf = 1;
+                    p->MotoOnOil = 1;
         }
         else if (sector[psect].floorpicnum == RRTILE7889)
         {
             if (p->OnMotorcycle)
             {
                 if (p->on_ground)
-                    p->raat5cd = 1;
+                    p->MotoOnMud = 1;
             }
             else if (p->boot_amount > 0)
                 p->boot_amount--;
@@ -1861,19 +1861,19 @@ void processinput(short snum)
             p->hurt_delay2--;
 #endif
 
-        var60 = j&(MAXWALLS-1);
-        var60 = wall[j&(MAXWALLS-1)].lotag;
+        sprite_num = j&(MAXWALLS-1);
+        sprite_num = wall[j&(MAXWALLS-1)].lotag;
 
         if ((j & 49152) == 32768)
         {
 #ifdef RRRA
             if (p->OnMotorcycle)
             {
-                short var104, var108, var10c;
-                var104 = 0;
+                short damage, wall_ang, dang; // var104, var108, var10c
+                damage = 0;
                 j &= (MAXWALLS-1);
-                var108 = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
-                var10c = abs(p->ang-var108);
+                wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
+                dang = abs(p->ang-wall_ang);
                 switch (TRAND&1)
                 {
                     case 0:
@@ -1883,35 +1883,35 @@ void processinput(short snum)
                         p->ang -= p->MotoSpeed>>1;
                         break;
                 }
-                if (var10c >= 441 && var10c <= 581)
+                if (dang >= 441 && dang <= 581)
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>8;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>8;
                     p->MotoSpeed = 0;
                     if (Sound[238].num == 0)
                         spritesound(238,p->i);
                 }
-                else if (var10c >= 311 && var10c <= 711)
+                else if (dang >= 311 && dang <= 711)
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>11;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>11;
                     p->MotoSpeed -= (p->MotoSpeed>>1)+(p->MotoSpeed>>2);
                     if (Sound[238].num == 0)
                         spritesound(238,p->i);
                 }
-                else if (var10c >= 111 && var10c <= 911)
+                else if (dang >= 111 && dang <= 911)
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>14;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>14;
                     p->MotoSpeed -= (p->MotoSpeed>>1);
                     if (Sound[239].num == 0)
                         spritesound(239,p->i);
                 }
                 else
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>15;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>15;
                     p->MotoSpeed -= (p->MotoSpeed>>3);
                     if (Sound[240].num == 0)
                         spritesound(240,p->i);
                 }
-                s->extra -= var104;
+                s->extra -= damage;
                 if (s->extra <= 0)
                 {
                     spritesound(SQUISHED,pi);
@@ -1920,15 +1920,15 @@ void processinput(short snum)
                     p->pals[2] = 0;
                     p->pals_time = 63;
                 }
-                else if (var104)
+                else if (damage)
                     spritesound(DUKE_LAND_HURT,pi);
             }
             else if (p->OnBoat)
             {
-                short var114, var118, var11c;
+                short wall_ang, dang; // var114, var118, var11c
                 j &= (MAXWALLS-1);
-                var114 = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
-                var118 = abs(p->ang-var114);
+                wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
+                dang = abs(p->ang-wall_ang);
                 switch (TRAND&1)
                 {
                     case 0:
@@ -1938,21 +1938,21 @@ void processinput(short snum)
                         p->ang -= p->MotoSpeed>>2;
                         break;
                 }
-                if (var118 >= 441 && var118 <= 581)
+                if (dang >= 441 && dang <= 581)
                 {
                     p->MotoSpeed = ((p->MotoSpeed>>1)+(p->MotoSpeed>>2))>>2;
                     if (psectlotag == 1)
                         if (Sound[178].num == 0)
                             spritesound(178,p->i);
                 }
-                else if (var118 >= 311 && var118 <= 711)
+                else if (dang >= 311 && dang <= 711)
                 {
                     p->MotoSpeed -= ((p->MotoSpeed>>1)+(p->MotoSpeed>>2))>>3;
                     if (psectlotag == 1)
                         if (Sound[179].num == 0)
                             spritesound(179,p->i);
                 }
-                else if (var118 >= 111 && var118 <= 911)
+                else if (dang >= 111 && dang <= 911)
                 {
                     p->MotoSpeed -= (p->MotoSpeed>>4);
                     if (psectlotag == 1)
@@ -1987,40 +1987,40 @@ void processinput(short snum)
 
         if ((j & 49152) == 49152)
         {
-            var60 = j&(MAXSPRITES-1);
+            sprite_num = j&(MAXSPRITES-1);
 #ifdef RRRA
             if (p->OnMotorcycle)
             {
-                if (badguy(&sprite[var60]) || sprite[var60].picnum == APLAYER)
+                if (badguy(&sprite[sprite_num]) || sprite[sprite_num].picnum == APLAYER)
                 {
-                    if (sprite[var60].picnum != APLAYER)
+                    if (sprite[sprite_num].picnum != APLAYER)
                     {
                         if (numplayers == 1)
                         {
-                            movesprite(var60,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>8,
-                                sintable[(p->ang+p->TiltStatus*20)&2047]>>8,sprite[var60].zvel,CLIPMASK0);
+                            movesprite(sprite_num,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>8,
+                                sintable[(p->ang+p->TiltStatus*20)&2047]>>8,sprite[sprite_num].zvel,CLIPMASK0);
                         }
                     }
                     else
-                        hittype[var60].owner = p->i;
-                    hittype[var60].picnum = MOTOHIT;
-                    hittype[var60].extra = p->MotoSpeed>>1;
+                        hittype[sprite_num].owner = p->i;
+                    hittype[sprite_num].picnum = MOTOHIT;
+                    hittype[sprite_num].extra = p->MotoSpeed>>1;
                     p->MotoSpeed -= p->MotoSpeed>>2;
                     p->TurbCount = 6;
                 }
-                else if ((sprite[var60].picnum == RRTILE2431 || sprite[var60].picnum == RRTILE2443 || sprite[var60].picnum == RRTILE2451 || sprite[var60].picnum == RRTILE2455)
-                    && (sprite[var60].picnum != ACTIVATORLOCKED && p->MotoSpeed > 45))
+                else if ((sprite[sprite_num].picnum == RRTILE2431 || sprite[sprite_num].picnum == RRTILE2443 || sprite[sprite_num].picnum == RRTILE2451 || sprite[sprite_num].picnum == RRTILE2455)
+                    && (sprite[sprite_num].picnum != ACTIVATORLOCKED && p->MotoSpeed > 45))
                 {
-                    spritesound(SQUISHED,var60);
-                    if (sprite[var60].picnum == RRTILE2431 || sprite[var60].picnum == RRTILE2451)
+                    spritesound(SQUISHED,sprite_num);
+                    if (sprite[sprite_num].picnum == RRTILE2431 || sprite[sprite_num].picnum == RRTILE2451)
                     {
-                        if (sprite[var60].lotag != 0)
+                        if (sprite[sprite_num].lotag != 0)
                         {
                             for(j = 0; j < MAXSPRITES; j++)
                             {
                                 if ((sprite[j].picnum == RRTILE2431 || sprite[j].picnum == RRTILE2451) && sprite[j].pal == 4)
                                 {
-                                    if (sprite[var60].lotag == sprite[j].lotag)
+                                    if (sprite[sprite_num].lotag == sprite[j].lotag)
                                     {
                                         sprite[j].xrepeat = 0;
                                         sprite[j].yrepeat = 0;
@@ -2028,62 +2028,62 @@ void processinput(short snum)
                                 }
                             }
                         }
-                        guts(&sprite[var60],RRTILE2460,12,myconnectindex);
-                        guts(&sprite[var60],RRTILE2465,3,myconnectindex);
+                        guts(&sprite[sprite_num],RRTILE2460,12,myconnectindex);
+                        guts(&sprite[sprite_num],RRTILE2465,3,myconnectindex);
                     }
                     else
-                        guts(&sprite[var60],RRTILE2465,3,myconnectindex);
-                    guts(&sprite[var60],RRTILE2465,3,myconnectindex);
-                    sprite[var60].xrepeat = 0;
-                    sprite[var60].yrepeat = 0;
+                        guts(&sprite[sprite_num],RRTILE2465,3,myconnectindex);
+                    guts(&sprite[sprite_num],RRTILE2465,3,myconnectindex);
+                    sprite[sprite_num].xrepeat = 0;
+                    sprite[sprite_num].yrepeat = 0;
                 }
             }
             else if (p->OnBoat)
             {
-                if (badguy(&sprite[var60]) || sprite[var60].picnum == APLAYER)
+                if (badguy(&sprite[sprite_num]) || sprite[sprite_num].picnum == APLAYER)
                 {
-                    if (sprite[var60].picnum != APLAYER)
+                    if (sprite[sprite_num].picnum != APLAYER)
                     {
                         if (numplayers == 1)
                         {
-                            movesprite(var60,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>9,
-                                sintable[(p->ang+p->TiltStatus*20)&2047]>>9,sprite[var60].zvel,CLIPMASK0);
+                            movesprite(sprite_num,sintable[(p->ang+512+p->TiltStatus*20)&2047]>>9,
+                                sintable[(p->ang+p->TiltStatus*20)&2047]>>9,sprite[sprite_num].zvel,CLIPMASK0);
                         }
                     }
                     else
-                        hittype[var60].owner = p->i;
-                    hittype[var60].picnum = MOTOHIT;
-                    hittype[var60].extra = p->MotoSpeed>>2;
+                        hittype[sprite_num].owner = p->i;
+                    hittype[sprite_num].picnum = MOTOHIT;
+                    hittype[sprite_num].extra = p->MotoSpeed>>2;
                     p->MotoSpeed -= p->MotoSpeed>>2;
                     p->TurbCount = 6;
                 }
             }
             else
 #endif
-            if (badguy(&sprite[var60]))
+            if (badguy(&sprite[sprite_num]))
             {
-                if (sprite[var60].statnum != 1)
+                if (sprite[sprite_num].statnum != 1)
                 {
-                    hittype[var60].timetosleep = 0;
-                    if (sprite[var60].picnum == BILLYRAY)
-                        spritesound(404,var60);
+                    hittype[sprite_num].timetosleep = 0;
+                    if (sprite[sprite_num].picnum == BILLYRAY)
+                        spritesound(404,sprite_num);
                     else
-                        check_fta_sounds(var60);
-                    changespritestat(var60,1);
+                        check_fta_sounds(sprite_num);
+                    changespritestat(sprite_num,1);
                 }
             }
 #ifndef RRRA
             else
 #endif
-            if(sprite[var60].picnum == RRTILE3410)
+            if(sprite[sprite_num].picnum == RRTILE3410)
             {
                 quickkill(p);
                 spritesound(446,pi);
             }
 #ifdef RRRA
-            else if (sprite[var60].picnum == RRTILE2443 && sprite[var60].pal == 19)
+            else if (sprite[sprite_num].picnum == RRTILE2443 && sprite[sprite_num].pal == 19)
             {
-                sprite[var60].pal = 0;
+                sprite[sprite_num].pal = 0;
                 p->DrugMode = 5;
                 sprite[ps[snum].i].extra = max_player_health;
             }
@@ -2096,7 +2096,7 @@ void processinput(short snum)
             if( s->xvel > 16 )
             {
 #ifdef RRRA
-                if( psectlotag != 1 && psectlotag != 2 && p->on_ground && !p->raat5dd )
+                if( psectlotag != 1 && psectlotag != 2 && p->on_ground && !p->SeaSickStat )
 #else
                 if( psectlotag != 1 && psectlotag != 2 && p->on_ground )
 #endif
@@ -2108,7 +2108,7 @@ void processinput(short snum)
                 }
             }
 #ifdef RRRA
-            else if( psectlotag != 2 && psectlotag != 1 && !p->raat5dd)
+            else if( psectlotag != 2 && psectlotag != 1 && !p->SeaSickStat)
 #else
             else if( psectlotag != 2 && psectlotag != 1 )
 #endif
@@ -2119,13 +2119,13 @@ void processinput(short snum)
         setsprite(pi,p->posx,p->posy,p->posz+PHEIGHT);
 
 #ifdef RRRA
-        if (psectlotag == 800 && !p->raat60b)
+        if (psectlotag == 800 && !p->Lotag800Kill)
 #else
         if (psectlotag == 800)
 #endif
         {
 #ifdef RRRA
-            p->raat60b = 1;
+            p->Lotag800Kill = 1;
 #endif
             quickkill(p);
             return;
@@ -2223,12 +2223,12 @@ void processinput(short snum)
             if( sb_snum&(1<<5) ) p->horiz -= 6;
             p->horiz -= 6;
         }
-        if (p->at59b && p->kickback_pic == 0)
+        if (p->recoil && p->kickback_pic == 0)
         {
-            short d = p->at59b >> 1;
+            short d = p->recoil >> 1;
             if (!d)
                 d = 1;
-            p->at59b -= d;
+            p->recoil -= d;
             p->horiz -= d;
         }
         else if(p->return_to_center > 0)
@@ -2246,7 +2246,7 @@ void processinput(short snum)
 
         if(p->aim_mode)
             p->horiz += sync[snum].horz>>1;
-        else if (!p->at59b)
+        else if (!p->recoil)
         {
              if( p->horiz > 95 && p->horiz < 105) p->horiz = 100;
              if( p->horizoff > -5 && p->horizoff < 5) p->horizoff = 0;
@@ -2332,14 +2332,14 @@ void processinput(short snum)
 
     SHOOTINCODE:
     
-    if (p->at57e > 0)
+    if (p->hbomb_offset > 0)
     {
         if (ud.god)
         {
-            p->at57c = 45;
-            p->at57e = 0;
+            p->hbomb_time = 45;
+            p->hbomb_offset = 0;
         }
-        else if (p->at57c <= 0 && (*kb) < 5)
+        else if (p->hbomb_time <= 0 && (*kb) < 5)
         {
             sound(14);
             quickkill(p);
@@ -2515,8 +2515,8 @@ void processinput(short snum)
                     p->curr_weapon = HANDREMOTE_WEAPON;
                     p->last_weapon = -1;
                     p->weapon_pos = 10;
-                    p->at57c = 45;
-                    p->at57e = 1;
+                    p->hbomb_time = 45;
+                    p->hbomb_offset = 1;
                     sound(402);
                 }
 
@@ -2527,7 +2527,7 @@ void processinput(short snum)
 
                 (*kb)++;
 
-                if (p->at57c < 0)
+                if (p->hbomb_time < 0)
                 {
                     p->hbomb_on = 0;
                 }
@@ -2535,7 +2535,7 @@ void processinput(short snum)
                 if ((*kb) == 39)
                 {
                     p->hbomb_on = 0;
-                    p->at290 = 8192;
+                    p->noise_radius = 8192;
                     madenoise(snum);
                 }
                 if ((*kb) == 12)
@@ -2588,8 +2588,8 @@ void processinput(short snum)
                     (*kb) = 0;
                     p->curr_weapon = HANDBOMB_WEAPON;
                     p->last_weapon = -1;
-                    p->at57e = 0;
-                    p->at57c = 45;
+                    p->hbomb_offset = 0;
+                    p->hbomb_time = 45;
                     if(p->ammo_amount[HANDBOMB_WEAPON] > 0)
                     {
                         addweapon(p,HANDBOMB_WEAPON);
@@ -2604,7 +2604,7 @@ void processinput(short snum)
                 {
                     shoot(pi,SHOTSPARK1);
                     spritesound(PISTOL_FIRE,pi);
-                    p->at290 = 8192;
+                    p->noise_radius = 8192;
                     madenoise(snum);
 
                     lastvisinc = totalclock+32;
@@ -2661,10 +2661,10 @@ void processinput(short snum)
                 (*kb)++;
 
                 if ((*kb) == 6)
-                    if (p->at599 == 0)
+                    if (p->shotgun_state0 == 0)
                         if (p->ammo_amount[SHOTGUN_WEAPON] > 1)
                             if (sb_snum & 4)
-                    p->at59a = 1;
+                    p->shotgun_state1 = 1;
 
                 if(*kb == 4)
                 {
@@ -2683,7 +2683,7 @@ void processinput(short snum)
 
                     spritesound(SHOTGUN_FIRE,pi);
 
-                    p->at290 = 8192;
+                    p->noise_radius = 8192;
                     madenoise(snum);
 
                     lastvisinc = totalclock+32;
@@ -2692,7 +2692,7 @@ void processinput(short snum)
                 
                 if(*kb == 7)
                 {
-                    if (p->at59a)
+                    if (p->shotgun_state1)
                     {
                         shoot(pi,SHOTGUN);
                         shoot(pi,SHOTGUN);
@@ -2722,7 +2722,7 @@ void processinput(short snum)
                     }
                 }
 
-                if (p->at599)
+                if (p->shotgun_state0)
                 {
                     switch (*kb)
                     {
@@ -2734,12 +2734,12 @@ void processinput(short snum)
                             break;
                         case 28:
                             *kb = 0;
-                            p->at599 = 0;
-                            p->at59a = 0;
+                            p->shotgun_state0 = 0;
+                            p->shotgun_state1 = 0;
                             return;
                     }
                 }
-                else if (p->at59a)
+                else if (p->shotgun_state1)
                 {
                     switch (*kb)
                     {
@@ -2751,8 +2751,8 @@ void processinput(short snum)
                             break;
                         case 38:
                             *kb = 0;
-                            p->at599 = 0;
-                            p->at59a = 0;
+                            p->shotgun_state0 = 0;
+                            p->shotgun_state1 = 0;
                             return;
                     }
                 }
@@ -2763,8 +2763,8 @@ void processinput(short snum)
                         case 16:
                             checkavailweapon(p);
                             (*kb)=0;
-                            p->at599 = 1;
-                            p->at59a = 0;
+                            p->shotgun_state0 = 1;
+                            p->shotgun_state1 = 0;
                             return;
                     }
                 }
@@ -2774,7 +2774,7 @@ void processinput(short snum)
 
                 (*kb)++;
                 p->horiz++;
-                p->at59b++;
+                p->recoil++;
 
                 if( (*kb) <= 12 )
                 {
@@ -2795,7 +2795,7 @@ void processinput(short snum)
 
                         spritesound(CHAINGUN_FIRE,pi);
                         shoot(pi,CHAINGUN);
-                        p->at290 = 8192;
+                        p->noise_radius = 8192;
                         madenoise(snum);
                         lastvisinc = totalclock+32;
                         p->visibility = 0;
@@ -2832,7 +2832,7 @@ void processinput(short snum)
                         *kb = 0;
                         if( screenpeek == snum ) pus = 1;
                         shoot(pi,GROWSPARK);
-                        p->at290 = 1024;
+                        p->noise_radius = 1024;
                         madenoise(snum);
                         checkavailweapon(p);
                     }
@@ -2860,7 +2860,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     spritesound(CHAINGUN_FIRE,pi);
                     shoot(pi,SHOTSPARK1);
-                    p->at290 = 16384;
+                    p->noise_radius = 16384;
                     madenoise(snum);
                     p->ammo_amount[DEVISTATOR_WEAPON]--;
                     checkavailweapon(p);
@@ -2887,7 +2887,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     spritesound(CHAINGUN_FIRE,pi);
                     shoot(pi,CHAINGUN);
-                    p->at290 = 16384;
+                    p->noise_radius = 16384;
                     madenoise(snum);
                     p->ammo_amount[RA13_WEAPON]--;
                     if (p->ammo_amount[RA13_WEAPON] <= 0)
@@ -2941,7 +2941,7 @@ void processinput(short snum)
                 if( (*kb) == 5 )
                 {
                     spritesound(CAT_FIRE,pi);
-                    p->at290 = 2048;
+                    p->noise_radius = 2048;
                     madenoise(snum);
                 }
                 else if ((*kb) == 9)
@@ -2956,7 +2956,7 @@ void processinput(short snum)
                     p->posxv -= sintable[(p->ang+512)&2047]<<4;
                     p->posyv -= sintable[p->ang&2047]<<4;
                     p->horiz += 20;
-                    p->at59b += 20;
+                    p->recoil += 20;
                 }
                 if ((*kb) > 20)
                     (*kb) = 0;
@@ -3006,7 +3006,7 @@ void processinput(short snum)
                         p->ammo_amount[BOWLING_WEAPON]--;
                         spritesound(354,pi);
                         shoot(pi,BOWLINGBALL);
-                        p->at290 = 1024;
+                        p->noise_radius = 1024;
                         madenoise(snum);
                     }
                     if ((*kb) < 30)
@@ -3030,7 +3030,7 @@ void processinput(short snum)
                 if( (*kb) == 12)
                 {
                     shoot(pi,KNEE);
-                    p->at290 = 1024;
+                    p->noise_radius = 1024;
                     madenoise(snum);
                 }
                 else if( (*kb) == 16)
@@ -3047,7 +3047,7 @@ void processinput(short snum)
                 if( (*kb) == 8)
                 {
                     shoot(pi,SLINGBLADE);
-                    p->at290 = 1024;
+                    p->noise_radius = 1024;
                     madenoise(snum);
                 }
                 else if( (*kb) == 16)
@@ -3068,7 +3068,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     p->visibility = 0;
                     shoot(pi,RPG);
-                    p->at290 = 32768;
+                    p->noise_radius = 32768;
                     madenoise(snum);
                     checkavailweapon(p);
                 }
@@ -3086,7 +3086,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     p->visibility = 0;
                     shoot(pi,RPG2);
-                    p->at290 = 32768;
+                    p->noise_radius = 32768;
                     madenoise(snum);
                     checkavailweapon(p);
                 }

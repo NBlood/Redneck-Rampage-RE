@@ -187,7 +187,7 @@ unsigned long mtol(unsigned long a);
 
 void rbPlayTrack(long track)
 {
-    long tm, hi, mi, v4;
+    long tm, hi, mi, frames;
     if (!cdon)
         return;
     if (!rbCheckMediaChange())
@@ -202,7 +202,7 @@ void rbPlayTrack(long track)
     tm %= 4500;
     mi = tm / 75;
     tm %= 75;
-    v4 = tm;
+    frames = tm;
     cdromtime = (hi * 60 + mi) * 30;
     rbSendRequest((char*)&PlayReq,0,0);
 }
@@ -280,7 +280,7 @@ static unsigned long mtol(unsigned long a)
 }
 
 #ifdef RRRA
-extern short word_1D7EF8;
+extern short cdmenuopened;
 #endif
 
 void initcdrom(void)
@@ -306,7 +306,7 @@ void initcdrom(void)
         oldtrack = -1;
 #ifdef RRRA
         cdon = 0;
-        word_1D7EF8 = 0;
+        cdmenuopened = 0;
 #else
         cdon = 1;
 #endif

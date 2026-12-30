@@ -412,7 +412,7 @@ void Logo(void)
 #ifdef RRRA
     if (numplayers == 1)
     {
-        sub_86730(0);
+        setfog(0);
         ps[screenpeek].fogtype = 0;
         if (!KB_KeyWaiting())
         {

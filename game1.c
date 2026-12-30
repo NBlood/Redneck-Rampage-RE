@@ -970,7 +970,7 @@ void checksync(void)
       }
 #ifdef RRRA
       p = &ps[screenpeek];
-      if (p->raat5d9)
+      if (p->ShowDebugInfo)
       {
           char tbuf[40];
           sprintf(tbuf, "drink_amt = %d", p->drink_amt);

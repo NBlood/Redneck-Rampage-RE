@@ -183,16 +183,16 @@ int dpmiInit(void)
 void dpmiUninit(void)
 {
     union REGS regs;
-    unsigned short v8, v4;
+    unsigned short v8, selector;
     if (dpmiDosSelector)
     {
         dpmiDosBuffer = 0;
         dpmiDosSelector = 0;
     }
-    v4 = v8 = stackSelector;
+    selector = v8 = stackSelector;
     memset(&regs, 0, sizeof(regs));
     regs.x.eax = 0x101;
-    regs.x.ebx = v4;
+    regs.x.ebx = selector;
     int386(0x31, &regs, &regs);
 }
 

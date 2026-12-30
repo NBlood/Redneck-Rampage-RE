@@ -65,7 +65,7 @@ extern FILE *frecfilep;
 
 void main(int argc,char **argv)
 {
-    long i, var_10, k, l;
+    long i, j, k, l; // var_10
 #ifdef RRRA
     int playmve_ = 1;
 #endif
@@ -246,14 +246,14 @@ void cdecl MVE_gfxMode(short);
         if (numplayers > 1)
         {
             printf("Attemptin' to load multiplayer slot #%ld.\n", ud.warp_on - 2);
-            var_10 = loadplayer(-ud.warp_on + 1);
+            j = loadplayer(-ud.warp_on + 1);
         }
         else
         {
             printf("Attemptin' to load single player slot #%ld.\n", ud.warp_on - 2);
-            var_10 = loadplayer(ud.warp_on - 2);
+            j = loadplayer(ud.warp_on - 2);
         }
-        if (var_10 == -1)
+        if (j == -1)
         {
             printf("Error loadin' slot # %ld.\n", ud.warp_on - 2);
             ud.warp_on = 0;

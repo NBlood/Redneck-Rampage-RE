@@ -1,31 +1,27 @@
-
-
-#define dword_1DC1C8 dword_a
-#define dword_1DC1CC dword_b
-#define dword_1DC1D0 dword_c
-#define dword_1DC1D4 dword_d
-#define dword_1DC1D8 dword_e
-
-char* dword_1DC1C8, * dword_1DC1CC, * dword_1DC1D0, * dword_1DC1D4, * dword_1DC1D8;
+char* lut0; // dword_1DC1C8
+char* lut30; // dword_1DC1CC
+char* lut33; // dword_1DC1D0
+char* lut23; // dword_1DC1D4
+char* lut8_store; // dword_1DC1D8
 signed char byte_11A3E0[] = {
     0, 0, 1, 1, 1, 32, 16, 24, 12, 12, 12, 24, 24, 24, 32,
     32, 32, 32, 0, 0, 0, 0, 0, 0, 0, 0
 }; // fixme
 #include "duke3d.h"
 
-void sub_86730(short unk)
+void setfog(short fogtype) // sub_86730
 {
-    static char byte_11A3FA = 0;
-    if (!byte_11A3FA)
+    static char make_tables = 0; // byte_11A3FA
+    if (!make_tables)
     {
         short i;
         char table[768];
-        byte_11A3FA = 1;
-        dword_1DC1C8 = palookup[0];
-        dword_1DC1CC = palookup[30];
-        dword_1DC1D0 = palookup[33];
-        dword_1DC1D4 = palookup[23];
-        dword_1DC1D8 = palookup[8];
+        make_tables = 1;
+        lut0 = palookup[0];
+        lut30 = palookup[30];
+        lut33 = palookup[33];
+        lut23 = palookup[23];
+        lut8_store = palookup[8];
         for (i = 0; i < 256; i++)
         {
             table[i] = i;
@@ -33,15 +29,15 @@ void sub_86730(short unk)
         makepalookup(50,table,byte_11A3E0[8],byte_11A3E0[9],byte_11A3E0[10], 1);
         makepalookup(51,table,byte_11A3E0[8],byte_11A3E0[9],byte_11A3E0[10], 1);
     }
-    if (!unk)
+    if (!fogtype)
     {
-        palookup[0] = dword_1DC1C8;
-        palookup[30] = dword_1DC1CC;
-        palookup[33] = dword_1DC1D0;
-        palookup[23] = dword_1DC1D4;
-        palookup[8] = dword_1DC1D8;
+        palookup[0] = lut0;
+        palookup[30] = lut30;
+        palookup[33] = lut33;
+        palookup[23] = lut23;
+        palookup[8] = lut8_store;
     }
-    else if (unk == 2)
+    else if (fogtype == 2)
     {
         palookup[0] = palookup[50];
         palookup[30] = palookup[51];

@@ -422,7 +422,7 @@ void getinputmotorcycle(short snum)
     if (bike_turn < 0)
         turnl = 1;
 
-    if (!p->raat5b9)
+    if (!p->MotoUnderwater)
     {
         if (BUTTON(gamefunc_Move_Forward) || BUTTON(gamefunc_Strafe))
             loc.bits |= 1;
@@ -456,7 +456,7 @@ void getinputmotorcycle(short snum)
     }
     else
     {
-        if (turnl || p->raat5c1 < 0)
+        if (turnl || p->MotoDrink < 0)
         {
             turnheldtime += tics;
             p->TiltStatus--;
@@ -497,7 +497,7 @@ void getinputmotorcycle(short snum)
                 }
             }
         }
-        else if (turnr || p->raat5c1 > 0)
+        else if (turnr || p->MotoDrink > 0)
         {
             turnheldtime += tics;
             p->TiltStatus++;
@@ -549,7 +549,7 @@ void getinputmotorcycle(short snum)
         }
     }
 
-    if (p->raat5b9)
+    if (p->MotoUnderwater)
         p->MotoSpeed = 0;
 
     vel += p->MotoSpeed;
@@ -678,7 +678,7 @@ void getinputboat(short snum)
 
     if (p->MotoSpeed)
     {
-        if (turnl || p->raat5c1 < 0)
+        if (turnl || p->MotoDrink < 0)
         {
             turnheldtime += tics;
             if (!p->NotOnWater)
@@ -722,7 +722,7 @@ void getinputboat(short snum)
                 }
             }
         }
-        else if (turnr || p->raat5c1 > 0)
+        else if (turnr || p->MotoDrink > 0)
         {
             turnheldtime += tics;
             if (!p->NotOnWater)
@@ -890,15 +890,15 @@ char doincrements(struct player_struct *p)
     {
         BellTime--;
         if (BellTime == 0)
-            sprite[word_119BE0].picnum++;
+            sprite[BellSprite].picnum++;
     }
-    if (p->raat605 > 0)
-        p->raat605--;
+    if (p->ChickenWeaponTimer > 0)
+        p->ChickenWeaponTimer--;
     if (p->SeaSick)
     {
         p->SeaSick--;
         if (p->SeaSick == 0)
-            p->raat5dd = 0;
+            p->SeaSickStat = 0;
     }
 #endif
 
@@ -907,8 +907,8 @@ char doincrements(struct player_struct *p)
 //    p->weapon_ang = -(j/5);
 
     p->player_par++;
-    if (p->at59d)
-        p->at59d--;
+    if (p->yehaa_timer)
+        p->yehaa_timer--;
 
 
 #ifdef RRRA
@@ -928,39 +928,39 @@ char doincrements(struct player_struct *p)
         }
     }
 
-    if (p->at57e > 0)
+    if (p->hbomb_offset > 0)
     {
-        p->at57e++;
-        p->at57c--;
+        p->hbomb_offset++;
+        p->hbomb_time--;
     }
-    p->at58e--;
-    if (p->at58e <= 0)
+    p->drink_timer--;
+    if (p->drink_timer <= 0)
     {
-        p->at596 = 1;
-        p->at58e = 1024;
+        p->drink_changed = 1;
+        p->drink_timer = 1024;
         if (p->drink_amt)
         {
             p->drink_amt--;
-            p->at598 = 0;
+            p->drunk = 0;
         }
     }
-    p->at592--;
-    if (p->at592 <= 0)
+    p->eat_timer--;
+    if (p->eat_timer <= 0)
     {
-        p->at597 = 1;
-        p->at592 = 1024;
+        p->eat_changed = 1;
+        p->eat_timer = 1024;
         if (p->eat)
             p->eat--;
     }
     if (p->drink_amt > 89)
         if (p->drink_amt == 100)
     {
-        p->at598 = 1;
+        p->drunk = 1;
         if (Sound[420].num == 0)
             spritesound(420, p->i);
         p->drink_amt -= 9;
         p->eat >>= 1;
-        p->at596 = p->at597 = 1;
+        p->drink_changed = p->eat_changed = 1;
     }
     p->eatang = (1647+p->eat*8)&2047;
 
@@ -987,7 +987,7 @@ char doincrements(struct player_struct *p)
         }
         if (numplayers < 2)
         {
-            p->at290 = 16384;
+            p->noise_radius = 16384;
             madenoise(screenpeek);
             p->posxv += sintable[(p->ang+512)&2047]<<4;
             p->posyv += sintable[p->ang&2047]<<4;
@@ -1051,7 +1051,7 @@ char doincrements(struct player_struct *p)
             checkavailinven(p);
             p->eat = p->drink_amt = 0;
             p->eatang = p->drunkang = 1647;
-            p->at597 = p->at596 = 1;
+            p->eat_changed = p->drink_changed = 1;
         }
         if( !(p->steroids_amount&14) )
             if(snum == screenpeek || ud.coop == 1)
@@ -1238,10 +1238,10 @@ void checkweapons(struct player_struct *p)
         p->OnMotorcycle = 0;
         p->gotweapon[RA13_WEAPON] = 0;
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
-        p->raat5c1 = 0;
+        p->MotoDrink = 0;
         p->VBumpTarget = 0;
         p->VBumpNow = 0;
         p->TurbCount = 0;
@@ -1254,10 +1254,10 @@ void checkweapons(struct player_struct *p)
         p->OnBoat = 0;
         p->gotweapon[RA14_WEAPON] = 0;
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
-        p->raat5c1 = 0;
+        p->MotoDrink = 0;
         p->VBumpTarget = 0;
         p->VBumpNow = 0;
         p->TurbCount = 0;

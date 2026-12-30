@@ -530,7 +530,7 @@ void animatewalls(void)
     long i, j, p, t;
 
 #ifdef RRRA
-    if (ps[screenpeek].raat5dd == 1)
+    if (ps[screenpeek].SeaSickStat == 1)
     {
         for (i = 0; i < MAXWALLS; i++)
         {

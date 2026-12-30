@@ -249,17 +249,17 @@ void ShowMotorcycle(long x, long y, short tilenum, signed char shade, char orien
     rotatesprite(x<<16,y<<16,34816L,a,tilenum,shade,p,2|orientation,windowx1,windowy1,windowx2,windowy2);
 }
 
-void OnMotorcycle(struct player_struct *p, int unk)
+void OnMotorcycle(struct player_struct *p, int sprite_num)
 {
     if (!p->OnMotorcycle && !(sector[p->cursectnum].lotag == 2))
     {
-        if (unk)
+        if (sprite_num)
         {
-            p->posx = sprite[unk].x;
-            p->posy = sprite[unk].y;
-            p->ang = sprite[unk].ang;
-            p->ammo_amount[RA13_WEAPON] = sprite[unk].owner;
-            deletesprite(unk);
+            p->posx = sprite[sprite_num].x;
+            p->posy = sprite[sprite_num].y;
+            p->ang = sprite[sprite_num].ang;
+            p->ammo_amount[RA13_WEAPON] = sprite[sprite_num].owner;
+            deletesprite(sprite_num);
         }
         p->over_shoulder_on = 0;
         p->OnMotorcycle = 1;
@@ -294,10 +294,10 @@ void OffMotorcycle(struct player_struct *p)
         p->curr_weapon = p->last_full_weapon;
         checkavailweapon(p);
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
-        p->raat5c1 = 0;
+        p->MotoDrink = 0;
         p->VBumpTarget = 0;
         p->VBumpNow = 0;
         p->TurbCount = 0;
@@ -305,7 +305,7 @@ void OffMotorcycle(struct player_struct *p)
         p->posyv = 0;
         p->posxv -= sintable[(p->ang+512)&2047]<<7;
         p->posyv -= sintable[p->ang&2047]<<7;
-        p->raat5b9 = 0;
+        p->MotoUnderwater = 0;
         j = spawn(p->i, EMPTYBIKE);
         sprite[j].ang = p->ang;
         sprite[j].xvel += sintable[(p->ang+512)&2047]<<7;
@@ -322,17 +322,17 @@ void ShowBoat(long x, long y, short tilenum, signed char shade, char orientation
     rotatesprite(x<<16,y<<16,66048L,a,tilenum,shade,p,2|orientation,windowx1,windowy1,windowx2,windowy2);
 }
 
-void OnBoat(struct player_struct *p, int unk)
+void OnBoat(struct player_struct *p, int sprite_num)
 {
     if (!p->OnBoat)
     {
-        if (unk)
+        if (sprite_num)
         {
-            p->posx = sprite[unk].x;
-            p->posy = sprite[unk].y;
-            p->ang = sprite[unk].ang;
-            p->ammo_amount[RA14_WEAPON] = sprite[unk].owner;
-            deletesprite(unk);
+            p->posx = sprite[sprite_num].x;
+            p->posy = sprite[sprite_num].y;
+            p->ang = sprite[sprite_num].ang;
+            p->ammo_amount[RA14_WEAPON] = sprite[sprite_num].owner;
+            deletesprite(sprite_num);
         }
         p->over_shoulder_on = 0;
         p->OnBoat = 1;
@@ -355,10 +355,10 @@ void OffBoat(struct player_struct *p)
         p->curr_weapon = p->last_full_weapon;
         checkavailweapon(p);
         p->horiz = 100;
-        p->raat5b5 = 0;
+        p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
-        p->raat5c1 = 0;
+        p->MotoDrink = 0;
         p->VBumpTarget = 0;
         p->VBumpNow = 0;
         p->TurbCount = 0;

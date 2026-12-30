@@ -572,7 +572,7 @@ void displayweapon(short snum)
                 {
                     if (ud.multimode < 2)
                     {
-                        if (p->raat605)
+                        if (p->ChickenWeaponTimer)
                         {
                             rdmyospal((weapon_xoffset+210)-(p->look_ang>>1),
                                       looking_arc+222-gun_pos,RPGGUN2+7,gs,o,pal);
@@ -582,7 +582,7 @@ void displayweapon(short snum)
                             spritesound(327,p->i);
                             rdmyospal((weapon_xoffset+210)-(p->look_ang>>1),
                                       looking_arc+222-gun_pos,RPGGUN2+7,gs,o,pal);
-                            p->raat605 = 6;
+                            p->ChickenWeaponTimer = 6;
                         }
                         else
                         {
@@ -624,7 +624,7 @@ void displayweapon(short snum)
                 short kb_oy[] = { 315,300,302,305,302,302,303,306,302,404,384 };
                 short tm;
                 tm = 180;
-                if (p->at59a)
+                if (p->shotgun_state1)
                 {
                     if ((*kb) < 26)
                     {
@@ -665,7 +665,7 @@ void displayweapon(short snum)
                 {
                     if ((*kb) < 16)
                     {
-                        if (p->at599)
+                        if (p->shotgun_state0)
                         {
                             if (kb_frames2[*kb] == 3 || kb_frames2[*kb] == 4)
                                 gs = 0;
@@ -684,7 +684,7 @@ void displayweapon(short snum)
                                     y+looking_arc-gun_pos,SHOTGUN+kb_frames3[*kb],gs,0,pal);
                         }
                     }
-                    else if (p->at599)
+                    else if (p->shotgun_state0)
                     {
                         if (kb_frames2[*kb] > 0)
                         {
@@ -862,7 +862,7 @@ void displayweapon(short snum)
                         if ((*kb) < 5)
                         {
                             rdmyospal(x+weapon_xoffset+190-(p->look_ang>>1)-dx,
-                                      looking_arc+258-gun_pos-64+p->at57e-dy,RRTILE1752,0,o,pal);
+                                      looking_arc+258-gun_pos-64+p->hbomb_offset-dy,RRTILE1752,0,o,pal);
                         }
                         rdmyospal(x+weapon_xoffset+190-(p->look_ang>>1),
                                   looking_arc+258-gun_pos-dy,HANDTHROW+remote_frames[*kb],gs,o,pal);
@@ -872,7 +872,7 @@ void displayweapon(short snum)
                         if ((*kb) < 5)
                         {
                             rdmyospal(x+weapon_xoffset+190-(p->look_ang>>1)-dx,
-                                      looking_arc+258-gun_pos-64+p->at57e-dy,RRTILE1752,0,o,pal);
+                                      looking_arc+258-gun_pos-64+p->hbomb_offset-dy,RRTILE1752,0,o,pal);
                         }
                         rdmyospal(x+weapon_xoffset+190-(p->look_ang>>1),
                                   looking_arc+258-gun_pos-dy,HANDTHROW+1,gs,o,pal);

@@ -32,9 +32,9 @@ int madenoise(short snum)
 {
     struct player_struct *p;
     p = &ps[snum];
-    p->at28e = 1;
-    p->at286 = p->posx;
-    p->at28a = p->posy;
+    p->make_noise = 1;
+    p->noise_x = p->posx;
+    p->noise_y = p->posy;
     return 1;
 }
 
@@ -43,7 +43,7 @@ int wakeup(short i, short snum)
     struct player_struct *p;
     long radius;
     p = &ps[snum];
-    if (!p->at28e)
+    if (!p->make_noise)
         return 0;
 #ifdef RRRA
     if (sprite[i].pal == 30 || sprite[i].pal == 32 || sprite[i].pal == 33 || sprite[i].pal == 8)
@@ -52,10 +52,10 @@ int wakeup(short i, short snum)
 #endif
         return 0;
 
-    radius = p->at290;
+    radius = p->noise_radius;
 
-    if (sprite[i].x > p->at286 - radius && sprite[i].x < p->at286 + radius
-        && sprite[i].y > p->at28a - radius && sprite[i].y < p->at28a + radius)
+    if (sprite[i].x > p->noise_x - radius && sprite[i].x < p->noise_x + radius
+        && sprite[i].y > p->noise_y - radius && sprite[i].y < p->noise_y + radius)
         return 1;
     return 0;
 }

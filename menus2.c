@@ -55,16 +55,16 @@ extern short lastsavedpos;
 long quittimer = 0;
 
 #ifdef RRRA
-short word_1D7EF8;
+short cdmenuopened; // word_1D7EF8
 #endif
 
 void menus(void)
 {
     short c,x;
     volatile long l;
-    int tenerr, unk, tx, ty;
+    int tenerr, loadsave, tx, ty;
 
-    unk = 0;
+    loadsave = 0;
 
     if(ControllerType == 1 && CONTROL_MousePresent)
     {
@@ -324,7 +324,7 @@ void menus(void)
         case 1007:
         case 1008:
         case 1009:
-            unk = 1;
+            loadsave = 1;
 
             rotatesprite(160<<16,200<<15,65536L,0,MENUSCREEN,16,0,10+64,0,0,xdim-1,ydim-1);
             rotatesprite(160<<16,19<<16,65536L,0,MENUBAR,16,0,10,0,0,xdim-1,ydim-1);
@@ -425,7 +425,7 @@ void menus(void)
         case 2007:
         case 2008:
         case 2009:
-            unk = 2;
+            loadsave = 2;
 
             rotatesprite(160<<16,200<<15,65536L,0,MENUSCREEN,16,0,10+64,0,0,xdim-1,ydim-1);
             rotatesprite(160<<16,19<<16,65536L,0,MENUBAR,16,0,10,0,0,xdim-1,ydim-1);
@@ -1314,9 +1314,9 @@ void menus(void)
             menutext(320>>1,24,0,0,"8 TRACK PLAYER");
             rotatesprite(320<<15,200<<15,32768L,0,CDPLAYER,16,0,10,0,0,xdim-1,ydim-1);
 #ifdef RRRA
-            if (word_1D7EF8 == 0)
+            if (cdmenuopened == 0)
             {
-                word_1D7EF8 = 1;
+                cdmenuopened = 1;
                 x = 9;
             }
 #endif

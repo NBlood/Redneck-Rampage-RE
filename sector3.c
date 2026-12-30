@@ -959,7 +959,7 @@ void allignwarpelevators(void)
 
 
 #ifdef RRRA
-int dword_119C08 = 0;
+int sound_played = 0; // dword_119C08
 #endif
 
 
@@ -1457,7 +1457,7 @@ void cheatkeys(short snum)
                     sprite[p->i].extra = max_player_health;
 
                 p->drink_amt += 5;
-                p->at596 = 1;
+                p->drink_changed = 1;
                 p->inven_icon = 3;
                 if (p->holoduke_amount == 0)
                     checkavailinven(p);
@@ -1471,11 +1471,11 @@ void cheatkeys(short snum)
         }
 
         if( (sb_snum&(1<<15)) && p->newowner == -1)
-            if (p->at59d == 0)
+            if (p->yehaa_timer == 0)
         {
-            p->at59d = 126;
+            p->yehaa_timer = 126;
             spritesound(390,p->i);
-            p->at290 = 16384;
+            p->noise_radius = 16384;
             madenoise(snum);
             if (sector[p->cursectnum].lotag == 857)
             {
@@ -1564,7 +1564,7 @@ void cheatkeys(short snum)
         if(sb_snum&(1<<28) && p->one_eighty_count == 0)
             p->one_eighty_count = -1024;
     }
-    if (p->at596 || p->at597)
+    if (p->drink_changed || p->eat_changed)
         gutmeter(screenpeek);
 }
 
@@ -1592,7 +1592,7 @@ void checksectors(short snum)
                 ps[i].gm = MODE_EOL;
             sector[p->cursectnum].lotag = 0;
 #ifdef RRRA
-            if (!word_119BE2)
+            if (!RAendLevel)
             {
                 if(ud.from_bonus)
                 {
@@ -1603,13 +1603,13 @@ void checksectors(short snum)
                 else
                 {
                     if (ud.level_number == 6 && ud.volume_number == 0)
-                        word_119BE4 = 1;
+                        RAendEpisode = 1;
                     ud.level_number++;
                     if( ud.level_number > 6 )
                         ud.level_number = 0;
                     ud.m_level_number = ud.level_number;
                 }
-                word_119BE2 = 1;
+                RAendLevel = 1;
             }
 #else
             if(ud.from_bonus)
@@ -1814,12 +1814,12 @@ void checksectors(short snum)
                 case RRTILE8704:
                     if (numplayers == 1)
                     {
-                        if (Sound[445].num == 0 && dword_119C08 == 0)
+                        if (Sound[445].num == 0 && sound_played == 0)
                         {
                             spritesound(445, neartagsprite);
-                            dword_119C08 = 1;
+                            sound_played = 1;
                         }
-                        else if (Sound[445].num == 0 && Sound[446].num == 0 && Sound[447].num == 0 && dword_119C08)
+                        else if (Sound[445].num == 0 && Sound[446].num == 0 && Sound[447].num == 0 && sound_played)
                         {
                             short snd = TRAND%2;
                             if (snd == 1)
@@ -2027,7 +2027,7 @@ void dofurniture(short wl, short sect, short snum)
     short startwall;
     short endwall;
     short i;
-    short var_C;
+    short inside_check; // var_C
     long x;
     long y;
     long max_x;
@@ -2035,12 +2035,12 @@ void dofurniture(short wl, short sect, short snum)
     long min_x;
     long min_y;
     long ins;
-    long var_cx;
+    long speed; // var_cx
 #else
     short startwall;
     short endwall;
     short i;
-    short var_C;
+    short inside_check; // var_C
     long x; 
     long y;
     long min_x;
@@ -2048,19 +2048,19 @@ void dofurniture(short wl, short sect, short snum)
     long max_x;
     long max_y;
     long ins;
-    long var_cx;
+    long speed; // var_cx
 #endif
 
     startwall = sector[wall[wl].nextsector].wallptr;;
     endwall = startwall + sector[wall[wl].nextsector].wallnum;
-    var_C = 1;
+    inside_check = 1;
     max_x = max_y = -0x20000;
     min_x = min_y = 0x20000;
-    var_cx = sector[sect].hitag;
-    if (var_cx > 16)
-        var_cx = 16;
-    else if (var_cx == 0)
-        var_cx = 4;
+    speed = sector[sect].hitag;
+    if (speed > 16)
+        speed = 16;
+    else if (speed == 0)
+        speed = 4;
     for (i = startwall; i < endwall; i++)
     {
         x = wall[i].x;
@@ -2074,23 +2074,23 @@ void dofurniture(short wl, short sect, short snum)
         if (y < min_y)
             min_y = y;
     }
-    max_x += var_cx+1;
-    max_y += var_cx+1;
-    min_x -= var_cx+1;
-    min_y -= var_cx+1;
+    max_x += speed+1;
+    max_y += speed+1;
+    min_x -= speed+1;
+    min_y -= speed+1;
     ins = inside(max_x, max_y, sect);
     if (!ins)
-        var_C = 0;
+        inside_check = 0;
     ins = inside(max_x, min_y, sect);
     if (!ins)
-        var_C = 0;
+        inside_check = 0;
     ins = inside(min_x, min_y, sect);
     if (!ins)
-        var_C = 0;
+        inside_check = 0;
     ins = inside(min_x, max_y, sect);
     if (!ins)
-        var_C = 0;
-    if (var_C)
+        inside_check = 0;
+    if (inside_check)
     {
         if (Sound[389].num == 0)
             callsound2(389,snum);
@@ -2101,19 +2101,19 @@ void dofurniture(short wl, short sect, short snum)
             switch (wall[wl].lotag)
             {
                 case 42:
-                    y = wall[i].y + var_cx;
+                    y = wall[i].y + speed;
                     dragpoint(i,x,y);
                     break;
                 case 41:
-                    x = wall[i].x - var_cx;
+                    x = wall[i].x - speed;
                     dragpoint(i,x,y);
                     break;
                 case 40:
-                    y = wall[i].y - var_cx;
+                    y = wall[i].y - speed;
                     dragpoint(i,x,y);
                     break;
                 case 43:
-                    x = wall[i].x + var_cx;
+                    x = wall[i].x + speed;
                     dragpoint(i,x,y);
                     break;
             }
@@ -2128,19 +2128,19 @@ void dofurniture(short wl, short sect, short snum)
             switch (wall[wl].lotag)
             {
                 case 42:
-                    y = wall[i].y - (var_cx-2);
+                    y = wall[i].y - (speed-2);
                     dragpoint(i,x,y);
                     break;
                 case 41:
-                    x = wall[i].x + (var_cx-2);
+                    x = wall[i].x + (speed-2);
                     dragpoint(i,x,y);
                     break;
                 case 40:
-                    y = wall[i].y + (var_cx-2);
+                    y = wall[i].y + (speed-2);
                     dragpoint(i,x,y);
                     break;
                 case 43:
-                    x = wall[i].x - (var_cx-2);
+                    x = wall[i].x - (speed-2);
                     dragpoint(i,x,y);
                     break;
             }
