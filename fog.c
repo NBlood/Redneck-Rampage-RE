@@ -11,12 +11,12 @@ signed char byte_11A3E0[] = {
 
 void sub_86730(short unk)
 {
-    static char byte_11A3FA = 0;
-    if (!byte_11A3FA)
+    static char make_tables = 0; // byte_11A3FA
+    if (!make_tables)
     {
         short i;
         char table[768];
-        byte_11A3FA = 1;
+        make_tables = 1;
         lut0 = palookup[0];
         lut30 = palookup[30];
         lut33 = palookup[33];
