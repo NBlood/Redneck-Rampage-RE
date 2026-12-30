@@ -267,7 +267,7 @@ void playmve(char *a1, char *a2, char a3)
 {
     int v1;
     int v2;
-    static int dword_11A94C = 0;
+    static int sound_initialized = 0; // dword_11A94C
     if (_dos_open(a1, 512, &v1))
         return;
 
@@ -280,7 +280,7 @@ void playmve(char *a1, char *a2, char a3)
         strcpy(buf, drive);
         strcat(buf, dir);
 
-        if (!dword_11A94C)
+        if (!sound_initialized)
         {
             switch (FXDevice)
             {
@@ -305,7 +305,7 @@ void playmve(char *a1, char *a2, char a3)
                 break;
             }
 
-            dword_11A94C = 1;
+            sound_initialized = 1;
         }
     }
 
