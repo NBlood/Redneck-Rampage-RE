@@ -265,10 +265,10 @@ extern int FXDevice;
 
 void playmve(char *filename, char *exepath, char uninit)
 {
-    int v1;
+    int handle;
     int v2;
     static int sound_initialized = 0; // dword_11A94C
-    if (_dos_open(filename, 512, &v1))
+    if (_dos_open(filename, 512, &handle))
         return;
 
     {
@@ -314,9 +314,9 @@ void playmve(char *filename, char *exepath, char uninit)
 
     dword_32D3A0[4] = 0;
 
-    v2 = MVE_RunMovie(v1, -1, -1, 0);
+    v2 = MVE_RunMovie(handle, -1, -1, 0);
     MVE_ReleaseMem();
     if (uninit)
         func_A88DC();
-    _dos_close(v1);
+    _dos_close(handle);
 }
