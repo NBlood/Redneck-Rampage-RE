@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int slow, varac, varb0, varb4, left_key, varbc, right_key, varc4, reversing; // vara8, varb8, varc0, varc8
+        int slow, accel, varb0, varb4, left_key, varbc, right_key, varc4, reversing; // vara8, varac, varb8, varc0, varc8
         short varcc;
         if (p->NotOnWater)
         {
@@ -369,7 +369,7 @@ void processinput(short snum)
         if ((sb_snum&2) && (sb_snum&1))
         {
             slow = 1;
-            varac = 0;
+            accel = 0;
             sb_snum &= ~1;
             varb0 = 0;
             sb_snum &= ~2;
@@ -378,7 +378,7 @@ void processinput(short snum)
             slow = 0;
         if (sb_snum & 1)
         {
-            varac = 1;
+            accel = 1;
             sb_snum &= ~1;
             if (p->MotoSpeed == 0 && Sound[89].num == 0)
             {
@@ -393,7 +393,7 @@ void processinput(short snum)
         }
         else
         {
-            varac = 0;
+            accel = 0;
             if (Sound[89].num > 0)
             {
                 stopsound(Sound[89].num);
@@ -495,7 +495,7 @@ void processinput(short snum)
                 p->VBumpTarget = 30;
                 p->MotoDoBump = 1;
             }
-            else if (varac)
+            else if (accel)
             {
                 if (p->MotoSpeed < 40)
                     if (!p->NotOnWater)
