@@ -59,7 +59,7 @@ void xyzmirror(short i,short wn)
 
 void vscrn(void)
 {
-     long i, j, ss, x1, x2, y1, y2, unk;
+     long i, j, ss, x1, x2, y1, y2, margin;
 
 	 if(ud.screen_size < 0) ud.screen_size = 0;
 	 else if(ud.screen_size > 63) ud.screen_size = 64;
@@ -69,14 +69,14 @@ void vscrn(void)
      if(ud.screen_size == 12)
      {
 	    ss = max(ud.screen_size-10,0);
-        unk = 0;
+        margin = 0;
      }
      else
 	    ss = max(ud.screen_size-8,0);
 
 
      if (ud.screen_size == 12)
-         x1 = scale(unk,xdim,160);
+         x1 = scale(margin,xdim,160);
      else
 	     x1 = scale(ss,xdim,160);
 	 x2 = xdim-x1;
