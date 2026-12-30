@@ -1026,7 +1026,7 @@ void moveactors(void)
                             RANDOMSCRAP;
                         spritesound(LASERTRIP_EXPLODE,i);
 #ifdef RRRA
-                        if (ps[myconnectindex].raat5fd)
+                        if (ps[myconnectindex].UfoSpawnMinion)
                             spawn(i,MINION);
                         else
 #endif

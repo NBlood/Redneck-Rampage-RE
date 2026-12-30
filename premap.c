@@ -1114,7 +1114,7 @@ void prelevel(char g)
     sub_86730(0);
     p->fogtype = 0;
     p->SeaSickStat = 0;
-    p->raat5fd = 0;
+    p->UfoSpawnMinion = 0;
     p->raat601 = 0;
     p->SlotWin = 0;
     p->raat607 = 0;
