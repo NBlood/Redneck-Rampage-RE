@@ -349,7 +349,7 @@ void processinput(short snum)
     }
     else if (p->OnBoat && s->extra > 0)
     {
-        int slow, accel, varb0, varb4, left_key, varbc, right_key, varc4, reversing; // vara8, varac, varb8, varc0, varc8
+        int slow, accel, brake, varb4, left_key, varbc, right_key, varc4, reversing; // vara8, varac, varb0, varb8, varc0, varc8
         short varcc;
         if (p->NotOnWater)
         {
@@ -371,7 +371,7 @@ void processinput(short snum)
             slow = 1;
             accel = 0;
             sb_snum &= ~1;
-            varb0 = 0;
+            brake = 0;
             sb_snum &= ~2;
         }
         else
@@ -411,11 +411,11 @@ void processinput(short snum)
         }
         if (sb_snum & 2)
         {
-            varb0 = 1;
+            brake = 1;
             sb_snum &= ~2;
         }
         else
-            varb0 = 0;
+            brake = 0;
         if (sb_snum & 8)
         {
             varb4 = 1;
@@ -487,7 +487,7 @@ void processinput(short snum)
                     p->MotoDoBump = 1;
                 }
             }
-            else if (varb0 && p->MotoSpeed > 0)
+            else if (brake && p->MotoSpeed > 0)
             {
                 p->MotoSpeed -= 2;
                 if (p->MotoSpeed < 0)
@@ -509,12 +509,12 @@ void processinput(short snum)
             }
             else if (p->MotoSpeed > 0)
                 p->MotoSpeed--;
-            if (p->MotoDoBump && (!varb0 || p->MotoSpeed == 0))
+            if (p->MotoDoBump && (!brake || p->MotoSpeed == 0))
             {
                 p->VBumpTarget = 0;
                 p->MotoDoBump = 0;
             }
-            if (varb4 && p->MotoSpeed == 0 && !varb0)
+            if (varb4 && p->MotoSpeed == 0 && !brake)
             {
                 int vard0;
                 if (!p->NotOnWater)
