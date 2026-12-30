@@ -244,7 +244,7 @@ short spawn( short j, short pn )
             case RRTILE6144:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                ps[screenpeek].raat5dd = 1;
+                ps[screenpeek].SeaSickStat = 1;
                 break;
             case RRTILE8448:
                 sp->lotag = 1;

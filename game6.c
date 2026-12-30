@@ -675,14 +675,14 @@ void cheats(void)
                         KB_FlushKeyboardQueue();
                         return;
                     case 34:
-                        if (ps[myconnectindex].raat5dd)
+                        if (ps[myconnectindex].SeaSickStat)
                         {
-                            ps[myconnectindex].raat5dd = 0;
+                            ps[myconnectindex].SeaSickStat = 0;
                             FTA(129,&ps[myconnectindex]);
                         }
                         else
                         {
-                            ps[myconnectindex].raat5dd = 1;
+                            ps[myconnectindex].SeaSickStat = 1;
                             FTA(137, &ps[myconnectindex]);
                         }
                         ps[myconnectindex].cheat_phase = 0;

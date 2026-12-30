@@ -898,7 +898,7 @@ char doincrements(struct player_struct *p)
     {
         p->SeaSick--;
         if (p->SeaSick == 0)
-            p->raat5dd = 0;
+            p->SeaSickStat = 0;
     }
 #endif
 

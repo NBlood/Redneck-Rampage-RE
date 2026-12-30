@@ -1113,7 +1113,7 @@ void prelevel(char g)
 #ifdef RRRA
     sub_86730(0);
     p->fogtype = 0;
-    p->raat5dd = 0;
+    p->SeaSickStat = 0;
     p->raat5fd = 0;
     p->raat601 = 0;
     p->SlotWin = 0;

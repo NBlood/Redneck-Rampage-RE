@@ -1195,7 +1195,7 @@ void processinput(short snum)
         else
             stopsound(432);
     }
-    if (p->raat5dd)
+    if (p->SeaSickStat)
     {
         p->pycount += 32;
         p->pycount &= 2047;
@@ -2096,7 +2096,7 @@ void processinput(short snum)
             if( s->xvel > 16 )
             {
 #ifdef RRRA
-                if( psectlotag != 1 && psectlotag != 2 && p->on_ground && !p->raat5dd )
+                if( psectlotag != 1 && psectlotag != 2 && p->on_ground && !p->SeaSickStat )
 #else
                 if( psectlotag != 1 && psectlotag != 2 && p->on_ground )
 #endif
@@ -2108,7 +2108,7 @@ void processinput(short snum)
                 }
             }
 #ifdef RRRA
-            else if( psectlotag != 2 && psectlotag != 1 && !p->raat5dd)
+            else if( psectlotag != 2 && psectlotag != 1 && !p->SeaSickStat)
 #else
             else if( psectlotag != 2 && psectlotag != 1 )
 #endif
