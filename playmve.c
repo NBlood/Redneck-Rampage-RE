@@ -117,7 +117,7 @@ void * cdecl mvealloc(unsigned int size) // func_A8570
     return malloc(size);
 }
 
-void cdecl func_A8594(void* ptr)
+void cdecl mvefree(void* ptr) // func_A8594
 {
     free(ptr);
 }
@@ -275,7 +275,7 @@ void playmve(char *filename, char *exepath, char uninit)
         char drive[4];
         char buf[144];
         char dir[132];
-        MVE_memCallbacks(mvealloc, func_A8594);
+        MVE_memCallbacks(mvealloc, mvefree);
         _splitpath(exepath, drive, dir, NULL, NULL);
         strcpy(buf, drive);
         strcat(buf, dir);
