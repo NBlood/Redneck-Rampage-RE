@@ -238,7 +238,7 @@ void uninitsound(void) // func_A88DC
 }
 
 
-unsigned int cdecl func_A8930(int handle, void *buf, unsigned int count)
+unsigned int cdecl mveread(int handle, void *buf, unsigned int count) // func_A8930
 {
     unsigned int bytesread;
     int err;
@@ -309,7 +309,7 @@ void playmve(char *filename, char *exepath, char uninit)
         }
     }
 
-    MVE_ioCallbacks(func_A8930);
+    MVE_ioCallbacks(mveread);
     MVE_rmCallbacks(func_A8984);
 
     dword_32D3A0[4] = 0;
