@@ -296,7 +296,7 @@ void resetplayerstats(short snum)
     p->at598 = 0;
     p->at599 = 0;
     p->at59a = 0;
-    p->at57c = 0;
+    p->hbomb_time = 0;
     p->at57e = 0;
     p->at59b = 0;
     p->at59d = 0;
@@ -468,7 +468,7 @@ void resetinventory(short snum)
     p->at598 = 0;
     p->at599 = 0;
     p->at59a = 0;
-    p->at57c = 0;
+    p->hbomb_time = 0;
     p->at57e = 0;
     p->at59b = 0;
     p->at59d = 0;
@@ -598,7 +598,7 @@ void resetprestat(short snum,char g)
     p->at598 = 0;
     p->at599 = 0;
     p->at59a = 0;
-    p->at57c = 0;
+    p->hbomb_time = 0;
     p->at57e = 0;
     p->at59b = 0;
     p->at59d = 0;

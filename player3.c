@@ -931,7 +931,7 @@ char doincrements(struct player_struct *p)
     if (p->at57e > 0)
     {
         p->at57e++;
-        p->at57c--;
+        p->hbomb_time--;
     }
     p->at58e--;
     if (p->at58e <= 0)

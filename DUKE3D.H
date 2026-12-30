@@ -423,7 +423,7 @@ typedef struct player_struct
     short max_actors_killed,actors_killed;
     char return_to_center;
     short keys[5];
-    short at57c; // hbomb_time
+    short hbomb_time; // at57c
     long at57e; // hbomb_offset
     long at582; // unused ?
     short drunkang, eatang, drink_amt, eat;

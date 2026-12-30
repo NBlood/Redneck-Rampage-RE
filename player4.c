@@ -2336,10 +2336,10 @@ void processinput(short snum)
     {
         if (ud.god)
         {
-            p->at57c = 45;
+            p->hbomb_time = 45;
             p->at57e = 0;
         }
-        else if (p->at57c <= 0 && (*kb) < 5)
+        else if (p->hbomb_time <= 0 && (*kb) < 5)
         {
             sound(14);
             quickkill(p);
@@ -2515,7 +2515,7 @@ void processinput(short snum)
                     p->curr_weapon = HANDREMOTE_WEAPON;
                     p->last_weapon = -1;
                     p->weapon_pos = 10;
-                    p->at57c = 45;
+                    p->hbomb_time = 45;
                     p->at57e = 1;
                     sound(402);
                 }
@@ -2527,7 +2527,7 @@ void processinput(short snum)
 
                 (*kb)++;
 
-                if (p->at57c < 0)
+                if (p->hbomb_time < 0)
                 {
                     p->hbomb_on = 0;
                 }
@@ -2589,7 +2589,7 @@ void processinput(short snum)
                     p->curr_weapon = HANDBOMB_WEAPON;
                     p->last_weapon = -1;
                     p->at57e = 0;
-                    p->at57c = 45;
+                    p->hbomb_time = 45;
                     if(p->ammo_amount[HANDBOMB_WEAPON] > 0)
                     {
                         addweapon(p,HANDBOMB_WEAPON);
