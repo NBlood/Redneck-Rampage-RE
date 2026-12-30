@@ -162,7 +162,7 @@ void func_A8688(void)
     exit(1);
 }
 
-void func_A86DC(char *cardname, char *a2)
+void func_A86DC(char *cardname, char *driverdir)
 {
     unsigned short v1;
     unsigned short v2;
@@ -180,7 +180,7 @@ void func_A86DC(char *cardname, char *a2)
         return;
     }
 
-    v2 = sosDIGIDetectInit(a2);
+    v2 = sosDIGIDetectInit(driverdir);
     if (v2)
     {
         printf("Error: %s", sosGetErrorString(v2));
@@ -207,7 +207,7 @@ void func_A86DC(char *cardname, char *a2)
         exit(1);
     }
     sosDIGIDetectUnInit();
-    sosDIGIInitSystem(a2, 0);
+    sosDIGIInitSystem(driverdir, 0);
     v2 = sosDIGIInitDriver(&sosDriver, &sosDriverHandle);
     if (v2)
     {
