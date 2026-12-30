@@ -329,7 +329,7 @@ void processinput(short snum)
         }
         else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->MotoOnMud || p->MotoOnOil))
         {
-            short speed, drift_ang, drift_dir, vara8; // var9c, vara0, vara4
+            short speed, drift_ang, drift_dir; // var9c, vara0, vara4, vara8
             speed = p->MotoSpeed;
             drift_ang = p->ang;
             ch = TRAND&1;
@@ -1925,7 +1925,7 @@ void processinput(short snum)
             }
             else if (p->OnBoat)
             {
-                short wall_ang, dang, var11c; // var114, var118
+                short wall_ang, dang; // var114, var118, var11c
                 j &= (MAXWALLS-1);
                 wall_ang = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
                 dang = abs(p->ang-wall_ang);
