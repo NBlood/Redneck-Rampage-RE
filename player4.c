@@ -1869,8 +1869,8 @@ void processinput(short snum)
 #ifdef RRRA
             if (p->OnMotorcycle)
             {
-                short var104, var108, var10c;
-                var104 = 0;
+                short damage, var108, var10c; // var104
+                damage = 0;
                 j &= (MAXWALLS-1);
                 var108 = getangle(wall[wall[j].point2].x-wall[j].x,wall[wall[j].point2].y-wall[j].y);
                 var10c = abs(p->ang-var108);
@@ -1885,33 +1885,33 @@ void processinput(short snum)
                 }
                 if (var10c >= 441 && var10c <= 581)
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>8;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>8;
                     p->MotoSpeed = 0;
                     if (Sound[238].num == 0)
                         spritesound(238,p->i);
                 }
                 else if (var10c >= 311 && var10c <= 711)
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>11;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>11;
                     p->MotoSpeed -= (p->MotoSpeed>>1)+(p->MotoSpeed>>2);
                     if (Sound[238].num == 0)
                         spritesound(238,p->i);
                 }
                 else if (var10c >= 111 && var10c <= 911)
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>14;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>14;
                     p->MotoSpeed -= (p->MotoSpeed>>1);
                     if (Sound[239].num == 0)
                         spritesound(239,p->i);
                 }
                 else
                 {
-                    var104 = (p->MotoSpeed*p->MotoSpeed)>>15;
+                    damage = (p->MotoSpeed*p->MotoSpeed)>>15;
                     p->MotoSpeed -= (p->MotoSpeed>>3);
                     if (Sound[240].num == 0)
                         spritesound(240,p->i);
                 }
-                s->extra -= var104;
+                s->extra -= damage;
                 if (s->extra <= 0)
                 {
                     spritesound(SQUISHED,pi);
@@ -1920,7 +1920,7 @@ void processinput(short snum)
                     p->pals[2] = 0;
                     p->pals_time = 63;
                 }
-                else if (var104)
+                else if (damage)
                     spritesound(DUKE_LAND_HURT,pi);
             }
             else if (p->OnBoat)
