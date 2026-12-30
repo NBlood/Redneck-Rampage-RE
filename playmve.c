@@ -240,11 +240,11 @@ void func_A88DC(void)
 
 unsigned int cdecl func_A8930(int handle, void *buf, unsigned int count)
 {
-    unsigned int v2;
+    unsigned int bytesread;
     int v1;
-    v1 = _dos_read(handle, buf, count, &v2);
+    v1 = _dos_read(handle, buf, count, &bytesread);
 
-    if (v1 || v2 != count)
+    if (v1 || bytesread != count)
         return 0;
     return 1;
 }
