@@ -1120,7 +1120,7 @@ void prelevel(char g)
     p->raat607 = 0;
     p->raat609 = 0;
     MamaSpawnCnt = 15;
-    word_119BDC = 0;
+    BanjoSong = 0;
     word_119BE2 = 0;
     if (ud.level_number == 3 && ud.volume_number == 0)
         MamaSpawnCnt = 5;

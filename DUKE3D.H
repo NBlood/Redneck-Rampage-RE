@@ -668,7 +668,7 @@ extern long WindTime;
 extern long WindDir;
 extern short FakeBubbaCnt;
 extern short MamaSpawnCnt;
-extern short word_119BDC;
+extern short BanjoSong;
 extern short BellTime;
 extern short word_119BE0;
 extern short word_119BE2;

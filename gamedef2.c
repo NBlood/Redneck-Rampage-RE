@@ -34,7 +34,7 @@ extern long WindTime;
 extern long WindDir;
 extern short FakeBubbaCnt;
 extern short MamaSpawnCnt;
-extern short word_119BDC;
+extern short BanjoSong;
 #endif
 
 static short g_i,g_p;
@@ -764,34 +764,34 @@ char parse(void)
             insptr++;
             break;
         case 143:
-            if (word_119BDC == 0)
+            if (BanjoSong == 0)
             {
                 short rnum = (TRAND&3)+1;
                 if (rnum == 4)
                 {
                     spritesound(262, g_i);
-                    word_119BDC = 262;
+                    BanjoSong = 262;
                 }
                 else if (rnum == 1)
                 {
                     spritesound(272, g_i);
-                    word_119BDC = 272;
+                    BanjoSong = 272;
                 }
                 else if (rnum == 2)
                 {
                     spritesound(273, g_i);
-                    word_119BDC = 273;
+                    BanjoSong = 273;
                 }
                 else
                 {
                     spritesound(273, g_i);
-                    word_119BDC = 273;
+                    BanjoSong = 273;
                 }
             }
             else
             {
-                if (Sound[word_119BDC].num == 0)
-                    spritesound(word_119BDC, g_i);
+                if (Sound[BanjoSong].num == 0)
+                    spritesound(BanjoSong, g_i);
             }
             insptr++;
             break;
