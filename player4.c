@@ -586,8 +586,8 @@ void processinput(short snum)
         }
         if (p->MotoSpeed > 0 && p->on_ground == 1 && (turnl || turnr))
         {
-            short vard4, vard8, vardc, vare0;
-            vard4 = p->MotoSpeed;
+            short speed, vard8, vardc, vare0; // vard4
+            speed = p->MotoSpeed;
             vard8 = p->ang;
             if (turnl)
                 vardc = -10;
@@ -597,17 +597,17 @@ void processinput(short snum)
                 vare0 = 350;
             else
                 vare0 = -350;
-            vard4 <<= 2;
+            speed <<= 2;
             if (p->MotoDoBump)
             {
-                p->posxv += (vard4>>6)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
-                p->posyv += (vard4>>6)*(sintable[(vard8+vardc*-51)&2047]<<4);
+                p->posxv += (speed>>6)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
+                p->posyv += (speed>>6)*(sintable[(vard8+vardc*-51)&2047]<<4);
                 p->ang = (vard8-(vare0>>5))&2047;
             }
             else
             {
-                p->posxv += (vard4>>7)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
-                p->posyv += (vard4>>7)*(sintable[(vard8+vardc*-51)&2047]<<4);
+                p->posxv += (speed>>7)*(sintable[(vard8+512+vardc*-51)&2047]<<4);
+                p->posyv += (speed>>7)*(sintable[(vard8+vardc*-51)&2047]<<4);
                 p->ang = (vard8-(vare0>>6))&2047;
             }
         }
