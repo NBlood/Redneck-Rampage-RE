@@ -1457,7 +1457,7 @@ void cheatkeys(short snum)
                     sprite[p->i].extra = max_player_health;
 
                 p->drink_amt += 5;
-                p->at596 = 1;
+                p->drink_changed = 1;
                 p->inven_icon = 3;
                 if (p->holoduke_amount == 0)
                     checkavailinven(p);
@@ -1564,7 +1564,7 @@ void cheatkeys(short snum)
         if(sb_snum&(1<<28) && p->one_eighty_count == 0)
             p->one_eighty_count = -1024;
     }
-    if (p->at596 || p->at597)
+    if (p->drink_changed || p->at597)
         gutmeter(screenpeek);
 }
 

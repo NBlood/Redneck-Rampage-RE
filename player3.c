@@ -936,7 +936,7 @@ char doincrements(struct player_struct *p)
     p->drink_timer--;
     if (p->drink_timer <= 0)
     {
-        p->at596 = 1;
+        p->drink_changed = 1;
         p->drink_timer = 1024;
         if (p->drink_amt)
         {
@@ -960,7 +960,7 @@ char doincrements(struct player_struct *p)
             spritesound(420, p->i);
         p->drink_amt -= 9;
         p->eat >>= 1;
-        p->at596 = p->at597 = 1;
+        p->drink_changed = p->at597 = 1;
     }
     p->eatang = (1647+p->eat*8)&2047;
 
@@ -1051,7 +1051,7 @@ char doincrements(struct player_struct *p)
             checkavailinven(p);
             p->eat = p->drink_amt = 0;
             p->eatang = p->drunkang = 1647;
-            p->at597 = p->at596 = 1;
+            p->at597 = p->drink_changed = 1;
         }
         if( !(p->steroids_amount&14) )
             if(snum == screenpeek || ud.coop == 1)

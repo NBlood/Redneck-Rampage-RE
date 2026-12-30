@@ -1286,7 +1286,7 @@ char parse(void)
             }
             if (ps[g_p].drink_amt > 100)
                 ps[g_p].drink_amt = 100;
-            ps[g_p].at596 = 1;
+            ps[g_p].drink_changed = 1;
 
             if (sprite[ps[g_p].i].extra >= max_player_health)
             {
