@@ -709,9 +709,9 @@ void processinput(short snum)
         }
         if (sprite[hz].picnum == RRTILE3587)
         {
-            if (!p->at280)
+            if (!p->stairs)
             {
-                p->at280 = 10;
+                p->stairs = 10;
 #ifdef RRRA
                 if ((sb_snum & 1) && !p->OnMotorcycle)
 #else
@@ -723,7 +723,7 @@ void processinput(short snum)
                 }
             }
             else
-                p->at280--;
+                p->stairs--;
         }
     }
 
@@ -767,9 +767,9 @@ void processinput(short snum)
         }
         if (sprite[j].picnum == RRTILE3587)
         {
-            if (!p->at280)
+            if (!p->stairs)
             {
-                p->at280 = 10;
+                p->stairs = 10;
 #ifdef RRRA
                 if ((sb_snum & 2) && !p->OnMotorcycle)
 #else
@@ -782,7 +782,7 @@ void processinput(short snum)
                 }
             }
             else
-                p->at280--;
+                p->stairs--;
         }
         else if (sprite[j].picnum == TOILET || sprite[j].picnum == RRTILE2121)
         {

@@ -374,7 +374,7 @@ typedef struct player_struct
     long player_par,visibility;
     long bobcounter,weapon_sway;
     long pals_time,randomflamex,crack_time;
-    long at280; // stairs
+    long stairs; // at280
     short fogtype; // unused
     long at286, at28a; // noisepos
     short at28e; // donoise

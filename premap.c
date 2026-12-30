@@ -259,7 +259,7 @@ void resetplayerstats(short snum)
     p->knee_incs         = 0;
     p->jetpack_on        = 0;
     setpal(p);
-    p->at280 = 0;
+    p->stairs = 0;
 #ifndef RRRA
     p->fogtype = 0;
 #endif
@@ -560,7 +560,7 @@ void resetprestat(short snum,char g)
     p->timebeforeexit   = 0;
     p->customexitsound  = 0;
 
-    p->at280 = 0;
+    p->stairs = 0;
 #ifndef RRRA
     p->fogtype = 0;
 #endif
