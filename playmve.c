@@ -263,7 +263,7 @@ int cdecl func_A8984(void)
 
 extern int FXDevice;
 
-void playmve(char *filename, char *exepath, char a3)
+void playmve(char *filename, char *exepath, char uninit)
 {
     int v1;
     int v2;
@@ -316,7 +316,7 @@ void playmve(char *filename, char *exepath, char a3)
 
     v2 = MVE_RunMovie(v1, -1, -1, 0);
     MVE_ReleaseMem();
-    if (a3)
+    if (uninit)
         func_A88DC();
     _dos_close(v1);
 }
