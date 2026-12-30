@@ -117,7 +117,7 @@ void moveactors(void)
         }
     }
     
-    if (ps[screenpeek].raat607 > 0)
+    if (ps[screenpeek].ChangeEnemySize > 0)
     {
         short ti;
         for (ti = 0; ti < MAXSPRITES; ti++)
@@ -162,13 +162,13 @@ void moveactors(void)
             case CHEERBOAT:
             case RABBIT:
             case MAMA:
-                if (ps[screenpeek].raat607 == 3)
+                if (ps[screenpeek].ChangeEnemySize == 3)
                 {
                     sprite[ti].xrepeat = sprite[ti].xrepeat<<1;
                     sprite[ti].yrepeat = sprite[ti].yrepeat<<1;
                     sprite[ti].clipdist = mulscale7(sprite[ti].xrepeat, tilesizx[sprite[ti].picnum]);
                 }
-                else if (ps[screenpeek].raat607 == 2)
+                else if (ps[screenpeek].ChangeEnemySize == 2)
                 {
                     sprite[ti].xrepeat = sprite[ti].xrepeat>>1;
                     sprite[ti].yrepeat = sprite[ti].yrepeat>>1;
@@ -177,7 +177,7 @@ void moveactors(void)
                 break;
             }
         }
-        ps[screenpeek].raat607 = 0;
+        ps[screenpeek].ChangeEnemySize = 0;
     }
 
     i = headspritestat[121];

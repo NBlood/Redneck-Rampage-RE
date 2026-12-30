@@ -607,11 +607,11 @@ void cheats(void)
                     case 39:
                         if (k == 27)
                         {
-                            ps[myconnectindex].raat607 = 2;
+                            ps[myconnectindex].ChangeEnemySize = 2;
                         }
                         else if (k == 39)
                         {
-                            ps[myconnectindex].raat607 = 3;
+                            ps[myconnectindex].ChangeEnemySize = 3;
                         }
                         else
                         {

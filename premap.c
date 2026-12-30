@@ -1117,7 +1117,7 @@ void prelevel(char g)
     p->UfoSpawnMinion = 0;
     p->PistonSound = 0;
     p->SlotWin = 0;
-    p->raat607 = 0;
+    p->ChangeEnemySize = 0;
     p->raat609 = 0;
     MamaSpawnCnt = 15;
     BanjoSong = 0;
