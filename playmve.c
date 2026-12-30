@@ -263,7 +263,7 @@ int cdecl func_A8984(void)
 
 extern int FXDevice;
 
-void playmve(char *filename, char *a2, char a3)
+void playmve(char *filename, char *exepath, char a3)
 {
     int v1;
     int v2;
@@ -276,7 +276,7 @@ void playmve(char *filename, char *a2, char a3)
         char buf[144];
         char dir[132];
         MVE_memCallbacks(func_A8570, func_A8594);
-        _splitpath(a2, drive, dir, NULL, NULL);
+        _splitpath(exepath, drive, dir, NULL, NULL);
         strcpy(buf, drive);
         strcat(buf, dir);
 
