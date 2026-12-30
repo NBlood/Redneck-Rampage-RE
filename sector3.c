@@ -1564,7 +1564,7 @@ void cheatkeys(short snum)
         if(sb_snum&(1<<28) && p->one_eighty_count == 0)
             p->one_eighty_count = -1024;
     }
-    if (p->drink_changed || p->at597)
+    if (p->drink_changed || p->eat_changed)
         gutmeter(screenpeek);
 }
 
