@@ -424,7 +424,7 @@ typedef struct player_struct
     char return_to_center;
     short keys[5];
     short hbomb_time; // at57c
-    long at57e; // hbomb_offset
+    long hbomb_offset; // at57e
     long at582; // unused ?
     short drunkang, eatang, drink_amt, eat;
     long at58e, at592; // drunk, eat timer

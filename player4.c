@@ -2332,12 +2332,12 @@ void processinput(short snum)
 
     SHOOTINCODE:
     
-    if (p->at57e > 0)
+    if (p->hbomb_offset > 0)
     {
         if (ud.god)
         {
             p->hbomb_time = 45;
-            p->at57e = 0;
+            p->hbomb_offset = 0;
         }
         else if (p->hbomb_time <= 0 && (*kb) < 5)
         {
@@ -2516,7 +2516,7 @@ void processinput(short snum)
                     p->last_weapon = -1;
                     p->weapon_pos = 10;
                     p->hbomb_time = 45;
-                    p->at57e = 1;
+                    p->hbomb_offset = 1;
                     sound(402);
                 }
 
@@ -2588,7 +2588,7 @@ void processinput(short snum)
                     (*kb) = 0;
                     p->curr_weapon = HANDBOMB_WEAPON;
                     p->last_weapon = -1;
-                    p->at57e = 0;
+                    p->hbomb_offset = 0;
                     p->hbomb_time = 45;
                     if(p->ammo_amount[HANDBOMB_WEAPON] > 0)
                     {
