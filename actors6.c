@@ -1923,7 +1923,7 @@ void moveeffectors(void)   //STATNUM 3
                     if(sc->ceilingz > sc->floorz)
                     {
                         sc->ceilingz = sc->floorz;
-                        if (ps[screenpeek].raat601)
+                        if (ps[screenpeek].PistonSound)
                             spritesound(371, i);
                     }
                 }
@@ -1933,7 +1933,7 @@ void moveeffectors(void)   //STATNUM 3
                     if(sc->ceilingz < t[4])
                     {
                         sc->ceilingz = t[4];
-                        if (ps[screenpeek].raat601)
+                        if (ps[screenpeek].PistonSound)
                             spritesound(167, i);
                     }
                 }

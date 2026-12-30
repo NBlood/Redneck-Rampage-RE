@@ -267,7 +267,7 @@ short spawn( short j, short pn )
             case RRTILE8193:
                 sp->xrepeat = 0;
                 sp->yrepeat = 0;
-                ps[screenpeek].raat601 = 1;
+                ps[screenpeek].PistonSound = 1;
                 break;
             case RRTILE8165:
                 sp->lotag = 1;
