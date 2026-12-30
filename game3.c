@@ -840,13 +840,13 @@ void displayrooms(short snum,long smoothratio)
                     if (oyrepeat * 3 < var_8c)
                     {
                         setaspect(oyrepeat * 3, yxaspect);
-                        p->raat5f7 = oyrepeat * 3;
+                        p->DrugAspect = oyrepeat * 3;
                         p->DrugStat0 = 2;
                     }
                     else
                     {
                         setaspect(var_8c, yxaspect);
-                        p->raat5f7 = var_8c;
+                        p->DrugAspect = var_8c;
                     }
                     setpal(p);
                 }
@@ -865,7 +865,7 @@ void displayrooms(short snum,long smoothratio)
                     else
                     {
                         setaspect(var_8c, yxaspect);
-                        p->raat5f7 = var_8c;
+                        p->DrugAspect = var_8c;
                     }
                     setpal(p);
                 }
@@ -879,7 +879,7 @@ void displayrooms(short snum,long smoothratio)
                     {
                         p->DrugStat2++;
                         setaspect(oyrepeat * 3 + p->DrugStat2 * 500, yxaspect);
-                        p->raat5f7 = oyrepeat * 3 + p->DrugStat2 * 500;
+                        p->DrugAspect = oyrepeat * 3 + p->DrugStat2 * 500;
                         setpal(p);
                     }
                 }
@@ -896,7 +896,7 @@ void displayrooms(short snum,long smoothratio)
                     {
                         p->DrugStat2--;
                         setaspect(oyrepeat * 3 + p->DrugStat2 * 500, yxaspect);
-                        p->raat5f7 = oyrepeat * 3 + p->DrugStat2 * 500;
+                        p->DrugAspect = oyrepeat * 3 + p->DrugStat2 * 500;
                         setpal(p);
                     }
                 }
@@ -904,7 +904,7 @@ void displayrooms(short snum,long smoothratio)
         }
         else if (p->DrugMode > 0)
         {
-            setaspect(p->raat5f7, yxaspect);
+            setaspect(p->DrugAspect, yxaspect);
             setpal(p);
         }
 #endif

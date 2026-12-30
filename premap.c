@@ -338,7 +338,7 @@ void resetplayerstats(short snum)
     p->DrugStat0 = 0;
     p->DrugStat1 = 0;
     p->DrugStat2 = 0;
-    p->raat5f7 = 0;
+    p->DrugAspect = 0;
 #endif
     resetlanepics();
 #ifdef RRRA
