@@ -959,7 +959,7 @@ void allignwarpelevators(void)
 
 
 #ifdef RRRA
-int dword_119C08 = 0;
+int sound_played = 0; // dword_119C08
 #endif
 
 
@@ -1814,12 +1814,12 @@ void checksectors(short snum)
                 case RRTILE8704:
                     if (numplayers == 1)
                     {
-                        if (Sound[445].num == 0 && dword_119C08 == 0)
+                        if (Sound[445].num == 0 && sound_played == 0)
                         {
                             spritesound(445, neartagsprite);
-                            dword_119C08 = 1;
+                            sound_played = 1;
                         }
-                        else if (Sound[445].num == 0 && Sound[446].num == 0 && Sound[447].num == 0 && dword_119C08)
+                        else if (Sound[445].num == 0 && Sound[446].num == 0 && Sound[447].num == 0 && sound_played)
                         {
                             short snd = TRAND%2;
                             if (snd == 1)
