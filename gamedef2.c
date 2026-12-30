@@ -32,7 +32,7 @@ extern short otherp;
 #ifdef RRRA
 extern long WindTime;
 extern long WindDir;
-extern short word_119BD8;
+extern short FakeBubbaCnt;
 extern short word_119BDA;
 extern short word_119BDC;
 #endif
@@ -718,8 +718,8 @@ char parse(void)
             insptr++;
             break;
         case 136:
-            word_119BD8++;
-            switch (word_119BD8)
+            FakeBubbaCnt++;
+            switch (FakeBubbaCnt)
             {
             default:
                 break;

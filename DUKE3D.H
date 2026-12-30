@@ -666,7 +666,7 @@ extern short cddrives;
 #ifdef RRRA
 extern long WindTime;
 extern long WindDir;
-extern short word_119BD8;
+extern short FakeBubbaCnt;
 extern short word_119BDA;
 extern short word_119BDC;
 extern short BellTime;

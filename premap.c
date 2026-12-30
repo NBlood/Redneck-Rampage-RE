@@ -537,7 +537,7 @@ void resetprestat(short snum,char g)
 #ifdef RRRA
     WindTime = 0;
     WindDir = 0;
-    word_119BD8 = 0;
+    FakeBubbaCnt = 0;
     word_119BE2 = 0;
     BellTime = 0;
     word_119BE0 = 0;
@@ -1165,7 +1165,7 @@ void prelevel(char g)
 #ifdef RRRA
     WindTime = 0;
     WindDir = 0;
-    word_119BD8 = 0;
+    FakeBubbaCnt = 0;
     word_119BE2 = 0;
     word_119BDA = 15;
     BellTime = 0;
