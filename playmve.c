@@ -122,7 +122,7 @@ void cdecl mvefree(void* ptr) // func_A8594
     free(ptr);
 }
 
-void func_A85B0(unsigned short port, unsigned short irq, unsigned short dma)
+void setblaster(unsigned short port, unsigned short irq, unsigned short dma) // func_A85B0
 {
     blaster[0] = port;
     blaster[2] = irq;
