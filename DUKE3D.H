@@ -378,7 +378,7 @@ typedef struct player_struct
     short fogtype; // unused
     long noise_x, noise_y; // at286, at28a
     short make_noise; // at28e
-    long at290; // noiseradius
+    long noise_radius; // at290
 
     short ang,oang,angvel,cursectnum,look_ang,last_extra;
     short ammo_amount[MAX_WEAPONS],wackedbyactor,frag,fraggedself;

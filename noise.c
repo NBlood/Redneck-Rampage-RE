@@ -52,7 +52,7 @@ int wakeup(short i, short snum)
 #endif
         return 0;
 
-    radius = p->at290;
+    radius = p->noise_radius;
 
     if (sprite[i].x > p->noise_x - radius && sprite[i].x < p->noise_x + radius
         && sprite[i].y > p->noise_y - radius && sprite[i].y < p->noise_y + radius)

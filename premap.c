@@ -266,7 +266,7 @@ void resetplayerstats(short snum)
     p->noise_x = 0;
     p->noise_y = 0;
     p->make_noise = 0;
-    p->at290 = 0;
+    p->noise_radius = 0;
     if (ud.multimode > 1 && ud.coop != 1)
     {
         p->keys[0] = 1;
@@ -567,7 +567,7 @@ void resetprestat(short snum,char g)
     p->noise_x = 131072;
     p->noise_y = 131072;
     p->make_noise = 0;
-    p->at290 = 0;
+    p->noise_radius = 0;
 
     if (ud.multimode > 1 && ud.coop != 1)
     {

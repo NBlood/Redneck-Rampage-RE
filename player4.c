@@ -2535,7 +2535,7 @@ void processinput(short snum)
                 if ((*kb) == 39)
                 {
                     p->hbomb_on = 0;
-                    p->at290 = 8192;
+                    p->noise_radius = 8192;
                     madenoise(snum);
                 }
                 if ((*kb) == 12)
@@ -2604,7 +2604,7 @@ void processinput(short snum)
                 {
                     shoot(pi,SHOTSPARK1);
                     spritesound(PISTOL_FIRE,pi);
-                    p->at290 = 8192;
+                    p->noise_radius = 8192;
                     madenoise(snum);
 
                     lastvisinc = totalclock+32;
@@ -2683,7 +2683,7 @@ void processinput(short snum)
 
                     spritesound(SHOTGUN_FIRE,pi);
 
-                    p->at290 = 8192;
+                    p->noise_radius = 8192;
                     madenoise(snum);
 
                     lastvisinc = totalclock+32;
@@ -2795,7 +2795,7 @@ void processinput(short snum)
 
                         spritesound(CHAINGUN_FIRE,pi);
                         shoot(pi,CHAINGUN);
-                        p->at290 = 8192;
+                        p->noise_radius = 8192;
                         madenoise(snum);
                         lastvisinc = totalclock+32;
                         p->visibility = 0;
@@ -2832,7 +2832,7 @@ void processinput(short snum)
                         *kb = 0;
                         if( screenpeek == snum ) pus = 1;
                         shoot(pi,GROWSPARK);
-                        p->at290 = 1024;
+                        p->noise_radius = 1024;
                         madenoise(snum);
                         checkavailweapon(p);
                     }
@@ -2860,7 +2860,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     spritesound(CHAINGUN_FIRE,pi);
                     shoot(pi,SHOTSPARK1);
-                    p->at290 = 16384;
+                    p->noise_radius = 16384;
                     madenoise(snum);
                     p->ammo_amount[DEVISTATOR_WEAPON]--;
                     checkavailweapon(p);
@@ -2887,7 +2887,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     spritesound(CHAINGUN_FIRE,pi);
                     shoot(pi,CHAINGUN);
-                    p->at290 = 16384;
+                    p->noise_radius = 16384;
                     madenoise(snum);
                     p->ammo_amount[RA13_WEAPON]--;
                     if (p->ammo_amount[RA13_WEAPON] <= 0)
@@ -2941,7 +2941,7 @@ void processinput(short snum)
                 if( (*kb) == 5 )
                 {
                     spritesound(CAT_FIRE,pi);
-                    p->at290 = 2048;
+                    p->noise_radius = 2048;
                     madenoise(snum);
                 }
                 else if ((*kb) == 9)
@@ -3006,7 +3006,7 @@ void processinput(short snum)
                         p->ammo_amount[BOWLING_WEAPON]--;
                         spritesound(354,pi);
                         shoot(pi,BOWLINGBALL);
-                        p->at290 = 1024;
+                        p->noise_radius = 1024;
                         madenoise(snum);
                     }
                     if ((*kb) < 30)
@@ -3030,7 +3030,7 @@ void processinput(short snum)
                 if( (*kb) == 12)
                 {
                     shoot(pi,KNEE);
-                    p->at290 = 1024;
+                    p->noise_radius = 1024;
                     madenoise(snum);
                 }
                 else if( (*kb) == 16)
@@ -3047,7 +3047,7 @@ void processinput(short snum)
                 if( (*kb) == 8)
                 {
                     shoot(pi,SLINGBLADE);
-                    p->at290 = 1024;
+                    p->noise_radius = 1024;
                     madenoise(snum);
                 }
                 else if( (*kb) == 16)
@@ -3068,7 +3068,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     p->visibility = 0;
                     shoot(pi,RPG);
-                    p->at290 = 32768;
+                    p->noise_radius = 32768;
                     madenoise(snum);
                     checkavailweapon(p);
                 }
@@ -3086,7 +3086,7 @@ void processinput(short snum)
                     lastvisinc = totalclock+32;
                     p->visibility = 0;
                     shoot(pi,RPG2);
-                    p->at290 = 32768;
+                    p->noise_radius = 32768;
                     madenoise(snum);
                     checkavailweapon(p);
                 }

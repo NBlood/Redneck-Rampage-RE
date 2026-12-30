@@ -1475,7 +1475,7 @@ void cheatkeys(short snum)
         {
             p->at59d = 126;
             spritesound(390,p->i);
-            p->at290 = 16384;
+            p->noise_radius = 16384;
             madenoise(snum);
             if (sector[p->cursectnum].lotag == 857)
             {

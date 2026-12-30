@@ -987,7 +987,7 @@ char doincrements(struct player_struct *p)
         }
         if (numplayers < 2)
         {
-            p->at290 = 16384;
+            p->noise_radius = 16384;
             madenoise(screenpeek);
             p->posxv += sintable[(p->ang+512)&2047]<<4;
             p->posyv += sintable[p->ang&2047]<<4;
