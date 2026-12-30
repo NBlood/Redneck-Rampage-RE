@@ -329,8 +329,8 @@ void processinput(short snum)
         }
         else if (p->MotoSpeed >= 20 && p->on_ground == 1 && (p->MotoOnMud || p->MotoOnOil))
         {
-            short var9c, vara0, vara4, vara8;
-            var9c = p->MotoSpeed;
+            short speed, vara0, vara4, vara8; // var9c
+            speed = p->MotoSpeed;
             vara0 = p->ang;
             ch = TRAND&1;
             if (ch == 0)
@@ -338,11 +338,11 @@ void processinput(short snum)
             else if (ch == 1)
                 vara4 = 10;
             if (p->MotoOnOil)
-                var9c *= 10;
+                speed *= 10;
             else
-                var9c *= 5;
-            p->posxv += (var9c>>7)*(sintable[(vara0+512+vara4*-51)&2047]<<4);
-            p->posyv += (var9c>>7)*(sintable[(vara0+vara4*-51)&2047]<<4);
+                speed *= 5;
+            p->posxv += (speed>>7)*(sintable[(vara0+512+vara4*-51)&2047]<<4);
+            p->posyv += (speed>>7)*(sintable[(vara0+vara4*-51)&2047]<<4);
         }
         p->MotoOnMud = 0;
         p->MotoOnOil = 0;
