@@ -305,7 +305,7 @@ void OffMotorcycle(struct player_struct *p)
         p->posyv = 0;
         p->posxv -= sintable[(p->ang+512)&2047]<<7;
         p->posyv -= sintable[p->ang&2047]<<7;
-        p->raat5b9 = 0;
+        p->MotoUnderwater = 0;
         j = spawn(p->i, EMPTYBIKE);
         sprite[j].ang = p->ang;
         sprite[j].xvel += sintable[(p->ang+512)&2047]<<7;

@@ -434,7 +434,7 @@ typedef struct player_struct
     long OnMotorcycle;
     long MotoOnGround;
     long MotoDoBump; // raat5b5
-    long raat5b9;
+    long MotoUnderwater; // raat5b9
     short MotoSpeed;
     short TiltStatus;
     short raat5c1;

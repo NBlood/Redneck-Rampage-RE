@@ -312,7 +312,7 @@ void resetplayerstats(short snum)
     p->raat60b = 0;
     p->MotoDoBump = 0;
     p->MotoOnGround = 1;
-    p->raat5b9 = 0;
+    p->MotoUnderwater = 0;
     p->MotoSpeed = 0;
     p->TiltStatus = 0;
     p->raat5c1 = 0;
@@ -414,7 +414,7 @@ void resetweapons(short snum)
     p->holster_weapon = 0;
 #ifdef RRRA
     p->OnMotorcycle = 0;
-    p->raat5b9 = 0;
+    p->MotoUnderwater = 0;
     p->OnBoat = 0;
     p->raat60b = 0;
 #endif

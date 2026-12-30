@@ -422,7 +422,7 @@ void getinputmotorcycle(short snum)
     if (bike_turn < 0)
         turnl = 1;
 
-    if (!p->raat5b9)
+    if (!p->MotoUnderwater)
     {
         if (BUTTON(gamefunc_Move_Forward) || BUTTON(gamefunc_Strafe))
             loc.bits |= 1;
@@ -549,7 +549,7 @@ void getinputmotorcycle(short snum)
         }
     }
 
-    if (p->raat5b9)
+    if (p->MotoUnderwater)
         p->MotoSpeed = 0;
 
     vel += p->MotoSpeed;
