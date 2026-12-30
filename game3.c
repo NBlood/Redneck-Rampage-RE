@@ -835,8 +835,8 @@ void displayrooms(short snum,long smoothratio)
                 int var_8c;
                 if (p->DrugStat0 == 0)
                 {
-                    p->raat5f3++;
-                    var_8c = oyrepeat + p->raat5f3 * 5000;
+                    p->DrugStat1++;
+                    var_8c = oyrepeat + p->DrugStat1 * 5000;
                     if (oyrepeat * 3 < var_8c)
                     {
                         setaspect(oyrepeat * 3, yxaspect);
@@ -852,15 +852,15 @@ void displayrooms(short snum,long smoothratio)
                 }
                 else if (p->DrugStat0 == 3)
                 {
-                    p->raat5f3--;
-                    var_8c = oyrepeat + p->raat5f3 * 5000;
+                    p->DrugStat1--;
+                    var_8c = oyrepeat + p->DrugStat1 * 5000;
                     if (var_8c < oyrepeat)
                     {
                         setaspect(oyrepeat, yxaspect);
                         p->DrugMode = 0;
                         p->DrugStat0 = 0;
                         p->raat5f5 = 0;
-                        p->raat5f3 = 0;
+                        p->DrugStat1 = 0;
                     }
                     else
                     {
