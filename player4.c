@@ -158,21 +158,21 @@ void processinput(short snum)
             var7c = 0;
         }
         var80 = 0;
-        if (p->drink_amt > 88 && p->raat5c1 == 0)
+        if (p->drink_amt > 88 && p->MotoDrink == 0)
         {
             var84 = TRAND & 63;
             if (var84 == 1)
-                p->raat5c1 = -10;
+                p->MotoDrink = -10;
             else if (var84 == 2)
-                p->raat5c1 = 10;
+                p->MotoDrink = 10;
         }
-        else if (p->drink_amt > 99 && p->raat5c1 == 0)
+        else if (p->drink_amt > 99 && p->MotoDrink == 0)
         {
             var84 = TRAND & 31;
             if (var84 == 1)
-                p->raat5c1 = -20;
+                p->MotoDrink = -20;
             else if (var84 == 2)
-                p->raat5c1 = 20;
+                p->MotoDrink = 20;
         }
         if (p->on_ground == 1)
         {
@@ -223,15 +223,15 @@ void processinput(short snum)
             if (!p->VBumpNow)
                 if ((TRAND & 3) == 2)
                     p->VBumpTarget = (p->MotoSpeed>>4)*((TRAND&7)-4);
-            if (var74 || p->raat5c1 < 0)
+            if (var74 || p->MotoDrink < 0)
             {
-                if (p->raat5c1 < 0)
-                    p->raat5c1++;
+                if (p->MotoDrink < 0)
+                    p->MotoDrink++;
             }
-            else if (var7c || p->raat5c1 > 0)
+            else if (var7c || p->MotoDrink > 0)
             {
-                if (p->raat5c1 > 0)
-                    p->raat5c1--;
+                if (p->MotoDrink > 0)
+                    p->MotoDrink--;
             }
         }
         if (p->TurbCount)
@@ -247,7 +247,7 @@ void processinput(short snum)
             {
                 p->horiz = 100+((TRAND&15)-7);
                 p->TurbCount--;
-                p->raat5c1 = (TRAND&3)-2;
+                p->MotoDrink = (TRAND&3)-2;
             }
         }
         else if (p->VBumpTarget > p->VBumpNow)
@@ -451,21 +451,21 @@ void processinput(short snum)
         varc8 = 0;
         if (!p->NotOnWater)
         {
-            if (p->drink_amt > 88 && p->raat5c1 == 0)
+            if (p->drink_amt > 88 && p->MotoDrink == 0)
             {
                 varcc = TRAND & 63;
                 if (varcc == 1)
-                    p->raat5c1 = -10;
+                    p->MotoDrink = -10;
                 else if (varcc == 2)
-                    p->raat5c1 = 10;
+                    p->MotoDrink = 10;
             }
-            else if (p->drink_amt > 99 && p->raat5c1 == 0)
+            else if (p->drink_amt > 99 && p->MotoDrink == 0)
             {
                 varcc = TRAND & 31;
                 if (varcc == 1)
-                    p->raat5c1 = -20;
+                    p->MotoDrink = -20;
                 else if (varcc == 2)
-                    p->raat5c1 = 20;
+                    p->MotoDrink = 20;
             }
         }
         if (p->on_ground == 1)
@@ -532,15 +532,15 @@ void processinput(short snum)
             if (!p->VBumpNow)
                 if ((TRAND & 15) == 14)
                     p->VBumpTarget = (p->MotoSpeed>>4)*((TRAND&3)-2);
-            if (varbc || p->raat5c1 < 0)
+            if (varbc || p->MotoDrink < 0)
             {
-                if (p->raat5c1 < 0)
-                    p->raat5c1++;
+                if (p->MotoDrink < 0)
+                    p->MotoDrink++;
             }
-            else if (varc4 || p->raat5c1 > 0)
+            else if (varc4 || p->MotoDrink > 0)
             {
-                if (p->raat5c1 > 0)
-                    p->raat5c1--;
+                if (p->MotoDrink > 0)
+                    p->MotoDrink--;
             }
         }
         if (p->TurbCount)
@@ -556,7 +556,7 @@ void processinput(short snum)
             {
                 p->horiz = 100+((TRAND&15)-7);
                 p->TurbCount--;
-                p->raat5c1 = (TRAND&3)-2;
+                p->MotoDrink = (TRAND&3)-2;
             }
         }
         else if (p->VBumpTarget > p->VBumpNow)

@@ -437,7 +437,7 @@ typedef struct player_struct
     long MotoUnderwater; // raat5b9
     short MotoSpeed;
     short TiltStatus;
-    short raat5c1;
+    short MotoDrink; // raat5c1
     short VBumpTarget;
     short VBumpNow;
     long raat5c7;

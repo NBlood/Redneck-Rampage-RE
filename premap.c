@@ -315,7 +315,7 @@ void resetplayerstats(short snum)
     p->MotoUnderwater = 0;
     p->MotoSpeed = 0;
     p->TiltStatus = 0;
-    p->raat5c1 = 0;
+    p->MotoDrink = 0;
     p->VBumpTarget = 0;
     p->VBumpNow  =0;
     p->raat5c7 = 0;

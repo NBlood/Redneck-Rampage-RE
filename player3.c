@@ -456,7 +456,7 @@ void getinputmotorcycle(short snum)
     }
     else
     {
-        if (turnl || p->raat5c1 < 0)
+        if (turnl || p->MotoDrink < 0)
         {
             turnheldtime += tics;
             p->TiltStatus--;
@@ -497,7 +497,7 @@ void getinputmotorcycle(short snum)
                 }
             }
         }
-        else if (turnr || p->raat5c1 > 0)
+        else if (turnr || p->MotoDrink > 0)
         {
             turnheldtime += tics;
             p->TiltStatus++;
@@ -678,7 +678,7 @@ void getinputboat(short snum)
 
     if (p->MotoSpeed)
     {
-        if (turnl || p->raat5c1 < 0)
+        if (turnl || p->MotoDrink < 0)
         {
             turnheldtime += tics;
             if (!p->NotOnWater)
@@ -722,7 +722,7 @@ void getinputboat(short snum)
                 }
             }
         }
-        else if (turnr || p->raat5c1 > 0)
+        else if (turnr || p->MotoDrink > 0)
         {
             turnheldtime += tics;
             if (!p->NotOnWater)
@@ -1241,7 +1241,7 @@ void checkweapons(struct player_struct *p)
         p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
-        p->raat5c1 = 0;
+        p->MotoDrink = 0;
         p->VBumpTarget = 0;
         p->VBumpNow = 0;
         p->TurbCount = 0;
@@ -1257,7 +1257,7 @@ void checkweapons(struct player_struct *p)
         p->MotoDoBump = 0;
         p->MotoSpeed = 0;
         p->TiltStatus = 0;
-        p->raat5c1 = 0;
+        p->MotoDrink = 0;
         p->VBumpTarget = 0;
         p->VBumpNow = 0;
         p->TurbCount = 0;
